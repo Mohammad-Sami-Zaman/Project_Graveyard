@@ -1,0 +1,203 @@
+
+{% extends 'master/base-form.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff/staff_form.css' %}">
+{% endblock %}
+
+{% block title %}
+    Staff Management | Digital Graveyard Management
+{% endblock %}
+
+
+{% block form_width %}form-wide{% endblock %}
+
+{% block navbar_action %}
+<a href="{% url 'dashboard' %}" class="btn btn-outline-success btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>
+    Back to Dashboard
+</a>
+{% endblock %}
+
+{% block form_content %}
+
+<!-- ==================== SECTION: Form Heading ==================== -->
+<section data-page-section="form-heading">
+    <div class="mb-4">
+        <h2 class="staff-heading">
+            <i class="bi bi-person-plus me-2"></i>
+            Staff Management
+        </h2>
+
+        <p class="staff-subtitle">
+            Create staff accounts and manage your registered staff members.
+        </p>
+    </div>
+</section>
+<!-- ==================== END SECTION: Form Heading ==================== -->
+
+<!-- ==================== SECTION: Flash Messages ==================== -->
+<section data-page-section="flash-messages">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+</section>
+<!-- ==================== END SECTION: Flash Messages ==================== -->
+
+<!-- ==================== SECTION: Create Staff Form ==================== -->
+<section data-page-section="create-staff-form">
+    <div class="section-heading">
+        <i class="bi bi-person-plus me-1"></i>
+        Create Staff Account
+    </div>
+
+    <form method="POST" class="staff-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.first_name.id_for_label }}" class="form-label">
+                    First Name *
+                </label>
+                {{ form.first_name }}
+
+                {% for error in form.first_name.errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.last_name.id_for_label }}" class="form-label">
+                    Last Name *
+                </label>
+                {{ form.last_name }}
+
+                {% for error in form.last_name.errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">
+                    Username *
+                </label>
+                {{ form.username }}
+
+                {% for error in form.username.errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.email.id_for_label }}" class="form-label">
+                    Email Address *
+                </label>
+                {{ form.email }}
+
+                {% for error in form.email.errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.password1.id_for_label }}" class="form-label">
+                    Password *
+                </label>
+                {{ form.password1 }}
+
+                {% for error in form.password1.errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.password2.id_for_label }}" class="form-label">
+                    Confirm Password *
+                </label>
+                {{ form.password2 }}
+
+                {% for error in form.password2.errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
+            <button type="submit" class="btn btn-success flex-grow-1">
+                <i class="bi bi-person-check me-2"></i>
+                Create Staff Account
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</section>
+<!-- ==================== END SECTION: Create Staff Form ==================== -->
+
+<!-- ==================== SECTION: Registered Staff Table ==================== -->
+<section data-page-section="staff-table">
+    <div class="section-heading">
+        <i class="bi bi-people me-1"></i>
+        Registered Staff Members
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover staff-table">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Account Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for staff in staff_members %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            {{ staff.get_full_name|default:staff.username }}
+                        </td>
+                        <td>{{ staff.username }}</td>
+                        <td>{{ staff.email }}</td>
+                        <td>
+                            {% if staff.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No staff accounts have been created yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+<!-- ==================== END SECTION: Registered Staff Table ==================== -->
+
+{% endblock %}

@@ -1,0 +1,280 @@
+/* ==========================================================================
+   master/base-form.html - stand-alone form shell (add/edit records).
+   A slim moonlit header, a single engraved form card, footer.
+   ========================================================================== */
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.form-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+    min-height: 76px;
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: rgba(26, 31, 36, 0.72);
+    border-bottom: 1px solid var(--gy-border);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    animation: gy-fade-in 0.8s ease both;
+}
+
+.form-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.5), transparent);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--gy-text);
+}
+
+.brand-icon {
+    width: 44px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--gy-radius-tomb);
+    background: linear-gradient(180deg, #3a4550, #1f272f);
+    border: 1px solid rgba(212, 176, 106, 0.45);
+    color: var(--gy-gold);
+    font-size: 21px;
+    animation: gy-candle-glow 3.5s ease-in-out infinite;
+    transition: transform var(--gy-mid) var(--gy-ease);
+}
+
+.brand:hover .brand-icon {
+    transform: translateY(-3px) rotate(-3deg);
+}
+
+.brand-title {
+    font-family: var(--gy-font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    color: #f1ece0;
+}
+
+.brand-subtitle {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gy-muted);
+}
+
+.navbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 176, 106, 0.35);
+    color: var(--gy-gold);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--gy-mid) ease, box-shadow var(--gy-mid) ease, transform var(--gy-mid) var(--gy-ease);
+}
+
+.navbar-link:hover {
+    color: #1a1408;
+    background: var(--gy-gold);
+    box-shadow: var(--gy-glow-gold);
+}
+
+.navbar-link:hover i {
+    transform: translateX(-3px);
+}
+
+.navbar-link i {
+    transition: transform var(--gy-mid) var(--gy-ease);
+}
+
+/* ---------- Main ---------- */
+.form-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 20px 230px;   /* leave room for the headstone skyline */
+}
+
+.form-container {
+    width: 100%;
+    max-width: 580px;
+}
+
+.form-container.form-wide {
+    max-width: 800px;
+}
+
+/* ---------- The form card: a slab of carved stone ---------- */
+.form-card {
+    position: relative;
+    padding: 36px;
+    border-radius: var(--gy-radius-lg);
+    border: 1px solid var(--gy-border-strong);
+    background:
+        linear-gradient(180deg, rgba(50, 59, 69, 0.9), rgba(32, 38, 44, 0.92));
+    box-shadow: var(--gy-shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    animation: gy-rise-from-mist 1s var(--gy-ease) both;
+    animation-delay: 0.1s;
+}
+
+/* animated gilded edge */
+.form-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent 20%, rgba(212, 176, 106, 0.7), transparent 45%, transparent 70%, rgba(143, 193, 232, 0.45), transparent 95%);
+    background-size: 300% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gy-border-trace 9s linear infinite;
+    pointer-events: none;
+}
+
+.form-icon {
+    width: 58px;
+    height: 66px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+    border-radius: var(--gy-radius-tomb);
+    background: linear-gradient(180deg, rgba(212, 176, 106, 0.2), rgba(212, 176, 106, 0.05));
+    border: 1px solid rgba(212, 176, 106, 0.4);
+    color: var(--gy-gold);
+    font-size: 25px;
+    animation: gy-float 5s var(--gy-ease-soft) infinite, gy-candle-glow 3.5s ease-in-out infinite;
+}
+
+.form-heading {
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.form-description {
+    margin-bottom: 26px;
+    font-family: var(--gy-font-serif);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--gy-muted);
+}
+
+.form-label {
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    min-height: 46px;
+    font-size: 14px;
+}
+
+textarea.form-control {
+    min-height: 110px;
+}
+
+.form-submit {
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.form-footer-text {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--gy-muted);
+}
+
+.form-footer-text a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-footer-text a:hover {
+    text-decoration: underline;
+}
+
+.errorlist {
+    margin: 5px 0 0;
+    font-size: 12px;
+}
+
+.field-error {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.helptext,
+.help-text {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+    position: relative;
+    z-index: 1;
+    padding: 18px 20px;
+    text-align: center;
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gy-faint);
+    background: rgba(19, 22, 25, 0.85);
+    border-top: 1px solid var(--gy-border);
+}
+
+@media (max-width: 575px) {
+    .form-navbar {
+        padding: 12px 16px;
+    }
+
+    .form-main {
+        padding: 25px 14px 160px;
+    }
+
+    .form-card {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+
+    .form-heading {
+        font-size: 22px;
+    }
+
+    .brand-title {
+        font-size: 13px;
+    }
+}

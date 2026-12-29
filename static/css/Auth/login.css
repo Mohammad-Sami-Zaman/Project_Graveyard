@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Auth/login.html - "Welcome Back" sign-in page.
+   ========================================================================== */
+
+[data-page-section="login-form"] .mb-3,
+[data-page-section="login-form"] .mb-4 {
+    animation: gy-fade-up 0.7s var(--gy-ease) both;
+}
+
+[data-page-section="login-form"] .mb-3 { animation-delay: 0.35s; }
+[data-page-section="login-form"] .mb-4 { animation-delay: 0.5s; }
+
+[data-page-section="login-form"] .btn-auth {
+    animation: gy-fade-up 0.7s var(--gy-ease) both;
+    animation-delay: 0.65s;
+}
+
+[data-page-section="auth-links"] {
+    animation: gy-fade-in 1s ease both;
+    animation-delay: 0.9s;
+}
+
+[data-page-section="auth-header"] p {
+    margin-bottom: 0;
+}
+
+/* a short epitaph line beneath the header */
+[data-page-section="auth-header"] .text-center::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 1px;
+    margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gy-gold), transparent);
+}

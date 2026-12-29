@@ -1,0 +1,157 @@
+
+{% extends 'master/base.html' %}
+
+{% block title %}My Salary History{% endblock %}
+{% block page_title %}My Salary History{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-0">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">My Salary History</h3>
+        <p class="text-muted mb-0">
+            View your fixed monthly salary and payment records.
+        </p>
+    </div>
+
+    <!-- CURRENT MONTHLY SALARY -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <p class="text-muted mb-2">Your Fixed Monthly Salary</p>
+
+            <h2 class="fw-bold text-success mb-1">
+                ৳ {{ monthly_salary|floatformat:2 }}
+            </h2>
+
+            <small class="text-muted">
+                Your assigned monthly salary amount.
+            </small>
+
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total Salary Records</p>
+                    <h3 class="fw-bold mb-0">{{ total_records }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Paid Records</p>
+                    <h3 class="fw-bold text-success mb-0">{{ paid_count }}</h3>
+                    <small class="text-muted">
+                        ৳ {{ total_paid|floatformat:2 }}
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Unpaid Records</p>
+                    <h3 class="fw-bold text-warning mb-0">{{ unpaid_count }}</h3>
+                    <small class="text-muted">
+                        ৳ {{ total_unpaid|floatformat:2 }}
+                    </small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SALARY HISTORY TABLE -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-transparent py-3">
+            <h5 class="fw-bold mb-0">Monthly Salary Records</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Salary Month</th>
+                            <th>Salary Amount</th>
+                            <th>Payment Status</th>
+                            <th>Payment Date</th>
+                            <th>Payment Method</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in salary_records %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                <strong>
+                                    {{ record.get_month_display }} {{ record.year }}
+                                </strong>
+                            </td>
+
+                            <td class="fw-semibold">
+                                ৳ {{ record.salary_amount|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                {% if record.status == 'Paid' %}
+                                    <span class="badge bg-success">Paid</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Unpaid</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if record.paid_date %}
+                                    {{ record.paid_date|date:"d M Y" }}
+                                {% else %}
+                                    <span class="text-muted">Not paid yet</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ record.payment_method|default:"—" }}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                No salary records are available yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

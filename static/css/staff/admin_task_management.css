@@ -1,0 +1,200 @@
+/* ==========================================================================
+   staff/admin_task_management.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.task-page {
+    padding: 25px 0 40px;
+    color: var(--gy-text);
+}
+
+.task-header {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-left: 5px solid var(--gy-gold);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.task-header h3 {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+.task-stat-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 10px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.14);
+}
+
+.task-stat-card h3 {
+    color: var(--gy-text);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.task-panel {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.14);
+}
+
+.task-panel h5 {
+    color: var(--gy-text);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.task-table th {
+    background: var(--gy-surface-2);
+    color: var(--gy-text);
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.task-table td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.task-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-pending {
+    background: hsla(44, 60%, 50%, 0.18);
+    color: hsl(40, 62%, 72%);
+}
+
+.status-progress {
+    background: hsla(215, 60%, 50%, 0.18);
+    color: hsl(216, 62%, 72%);
+}
+
+.status-completed {
+    background: hsla(141, 60%, 50%, 0.18);
+    color: hsl(143, 62%, 72%);
+}
+
+.priority {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.priority-urgent,
+.priority-high {
+    color: hsl(354, 62%, 72%);
+}
+
+.priority-medium {
+    color: hsl(36, 62%, 72%);
+}
+
+.priority-low {
+    color: var(--gy-text);
+}
+
+.task-submit-btn {
+    background: var(--gy-gold);
+    color: #1a1408;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.task-submit-btn:hover {
+    background: var(--gy-gold-strong);
+    color: #1a1408;
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.task-header,
+.task-stat-card,
+.task-panel {
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.86), rgba(32, 38, 44, 0.9));
+    border-color: var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.task-header {
+    border-left: 3px solid var(--gy-gold);
+}
+
+.task-header h3 {
+    font-family: var(--gy-font-display);
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+.task-stat-card {
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease;
+}
+
+.task-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 176, 106, 0.35);
+}
+
+.task-stat-card h3 {
+    font-family: var(--gy-font-display);
+}
+
+.task-panel h5 {
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+}
+
+.task-table th {
+    color: var(--gy-gold);
+    font-family: var(--gy-font-display);
+    letter-spacing: 0.1em;
+}
+
+.task-status::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+    vertical-align: middle;
+}
+
+.status-pending::before,
+.status-progress::before {
+    animation: gy-twinkle 1.4s ease-in-out infinite;
+}
+
+.priority-urgent,
+.priority-high {
+    text-shadow: 0 0 10px rgba(212, 106, 110, 0.5);
+}
+
+.task-submit-btn {
+    background: linear-gradient(180deg, #e0bf7a, var(--gy-gold) 55%, var(--gy-gold-strong));
+    color: #1a1408;
+    transition: box-shadow var(--gy-mid) ease, transform var(--gy-fast) ease;
+}
+
+.task-submit-btn:hover {
+    color: #1a1408;
+    box-shadow: 0 0 24px rgba(212, 176, 106, 0.35);
+    transform: translateY(-1px);
+}

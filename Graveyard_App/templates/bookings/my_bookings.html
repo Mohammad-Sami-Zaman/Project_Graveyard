@@ -1,0 +1,93 @@
+{% extends 'Auth/auth_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bookings/my_bookings.css' %}">
+{% endblock %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- ==================== SECTION: Page Heading ==================== -->
+    <section data-page-section="page-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="fw-bold mb-0">My Bookings</h2>
+            <div class="d-flex gap-2">
+                <a href="{% url 'booking_create' %}" class="btn btn-success btn-sm">New Booking</a>
+                <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Heading ==================== -->
+
+    <!-- ==================== SECTION: Flash Messages ==================== -->
+    <section data-page-section="flash-messages">
+        {% include 'master/messages.html' %}
+    </section>
+    <!-- ==================== END SECTION: Flash Messages ==================== -->
+
+    <!-- ==================== SECTION: My Bookings Table ==================== -->
+    <section data-page-section="bookings-table">
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">#</th>
+                            <th>Grave</th>
+                            <th>Deceased Person</th>
+                            <th>Burial Date</th>
+                            <th>Fee</th>
+                            <th>Status</th>
+                            <th>Message from Admin</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings %}
+                        <tr>
+                            <td class="ps-3">{{ b.pk }}</td>
+                            <td>{{ b.grave.grave_id }}</td>
+                            <td>{{ b.deceased_name }}</td>
+                            <td>{{ b.burial_date|date:"d M Y" }}</td>
+                            <td>{{ b.total_fee }}</td>
+                            <td>
+                                {% if b.status == 'Approved' %}
+                                    <span class="badge rounded-pill text-bg-success">Approved</span>
+                                {% elif b.status == 'Pending' %}
+                                    <span class="badge rounded-pill text-bg-warning">Pending</span>
+                                {% elif b.status == 'Rejected' %}
+                                    <span class="badge rounded-pill text-bg-danger">Rejected</span>
+                                {% else %}
+                                    <span class="badge rounded-pill text-bg-secondary">{{ b.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ b.admin_note|default:"—" }}</td>
+                            <td>
+                                {% if b.status == 'Pending' %}
+                                    <form method="post" action="{% url 'customer_booking_cancel' b.pk %}"
+                                          onsubmit="return confirm('Cancel this booking?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-5">
+                                You have no bookings yet.
+                                <a href="{% url 'booking_create' %}">Book a grave</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: My Bookings Table ==================== -->
+</div>
+{% endblock %}

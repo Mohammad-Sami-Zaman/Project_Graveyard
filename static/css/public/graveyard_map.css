@@ -1,0 +1,115 @@
+/* ==========================================================================
+   public/graveyard_map.html - public graveyard map (no login needed).
+   Uses the same tiles and panels as graves/customer_graveyard.css and adds
+   the "Booked" status, the status filter and the public notes.
+   ========================================================================== */
+
+
+/* ---------- Hidden things stay hidden, whatever their display rule ---------- */
+.public-map-page [hidden] {
+    display: none !important;
+}
+
+
+/* ---------- Header numbers ---------- */
+.public-map-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.public-map-stat {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--gy-text-soft);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--gy-border);
+}
+
+.public-map-stat strong {
+    font-family: var(--gy-font-display);
+    margin-right: 4px;
+    color: var(--gy-text);
+}
+
+.public-map-stat.available strong { color: var(--gy-moss); }
+.public-map-stat.booked strong    { color: var(--gy-ember); }
+.public-map-stat.occupied strong  { color: var(--gy-blood); }
+
+
+/* ---------- Legend + filter row ---------- */
+.public-map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.legend-booked {
+    background: var(--gy-ember);
+    box-shadow: 0 0 8px var(--gy-ember);
+}
+
+.public-map-filter {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filter-button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gy-text-soft);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--gy-border-strong);
+    transition: color var(--gy-mid) ease, border-color var(--gy-mid) ease, background var(--gy-mid) ease;
+}
+
+.filter-button:hover {
+    color: var(--gy-gold);
+    border-color: rgba(212, 176, 106, 0.45);
+}
+
+.filter-button.active {
+    color: #1a1408;
+    background: var(--gy-gold);
+    border-color: var(--gy-gold);
+}
+
+
+/* ---------- Booked grave tile (lamp flickers like on the admin map) ---------- */
+.grave-card.booked {
+    color: var(--gy-ember);
+    border-color: rgba(240, 162, 74, 0.4) !important;
+}
+
+.grave-card.booked::after {
+    animation: gy-flicker 3s ease-in-out infinite;
+}
+
+
+/* ---------- Details panel extras ---------- */
+.public-privacy-note {
+    margin: 18px 0 0;
+    font-size: 13px;
+    color: var(--gy-muted);
+}
+
+.public-detail-message {
+    flex-basis: 100%;
+    margin: 0 0 4px;
+    color: var(--gy-text-soft);
+}
+
+.public-login-hint {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--gy-muted);
+}

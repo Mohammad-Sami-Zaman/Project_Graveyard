@@ -1,0 +1,84 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff/staff_dashboard.css' %}">
+{% endblock %}
+
+{% block title %}Staff Dashboard | Digital Graveyard Management{% endblock %}
+{% block page_title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-0">
+
+    <!-- ==================== SECTION: Welcome Banner ==================== -->
+    <section data-page-section="welcome">
+        <!-- WELCOME SECTION -->
+        <div class="p-4 mb-4 bg-white rounded shadow-sm border">
+            <h3 class="mb-2" style="color: var(--gy-gold);">
+                Welcome, {{ staff_member.first_name|default:staff_member.username }}!
+            </h3>
+            <p class="text-muted mb-0">
+                Welcome to your Staff Dashboard. View your information
+                and assigned tasks here.
+            </p>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Welcome Banner ==================== -->
+
+    <!-- ==================== SECTION: Staff Information Cards ==================== -->
+    <section data-page-section="staff-info">
+        <!-- STAFF INFORMATION -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Staff Name</h6>
+                        <h5 class="mb-0">
+                            {{ staff_member.get_full_name|default:staff_member.username }}
+                        </h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Email Address</h6>
+                        <h5 class="mb-0">
+                            {{ staff_member.email|default:"Not provided" }}
+                        </h5>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Staff Information Cards ==================== -->
+
+    <!-- ==================== SECTION: Assigned Tasks ==================== -->
+    <section data-page-section="assigned-tasks">
+        <!-- ASSIGNED TASKS -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+
+                <h5 class="mb-2 fw-bold" style="color: var(--gy-gold);">
+                    My Assigned Tasks
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Your assigned tasks will appear here once the administrator
+                    starts assigning tasks.
+                </p>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Assigned Tasks ==================== -->
+
+</div>
+
+{% endblock %}

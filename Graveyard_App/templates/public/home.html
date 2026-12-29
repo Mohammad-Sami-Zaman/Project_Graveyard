@@ -1,0 +1,361 @@
+{% extends 'public/public_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/public/home.css' %}">
+{% endblock %}
+
+{% block title %}Digital Graveyard Management System{% endblock %}
+
+{% block content %}
+
+<!-- ==================== SECTION: Hero ==================== -->
+<section data-page-section="hero" class="public-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+                <span class="hero-eyebrow">
+                    <i class="bi bi-flower1 me-1"></i>
+                    Smart Burial Record System
+                </span>
+
+                <h1 class="hero-title">
+                    Digital Graveyard Management System
+                </h1>
+
+                <p class="hero-text">
+                    A respectful and organised way to find, book and look after
+                    graves. Explore the graveyard, learn about our services, and
+                    send your requests online whenever your family needs them.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'public_graveyard_map' %}" class="btn btn-auth btn-lg">
+                        <i class="bi bi-map me-2"></i>
+                        View Graveyard Map
+                    </a>
+
+                    <a href="#services" class="btn btn-outline-light btn-lg">
+                        Explore Services
+                    </a>
+                </div>
+
+                <p class="hero-note">
+                    {% if user.is_authenticated %}
+                        You are logged in as <strong>{{ user.username }}</strong>.
+                        <a href="{{ dashboard_url }}">Go to your dashboard</a>
+                    {% else %}
+                        New here?
+                        <a href="{% url 'register' %}">Create a free account</a>
+                        or
+                        <a href="{% url 'login' %}">log in</a>
+                        to use our services.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-stone" data-gy-reveal>
+                    <div class="hero-stone-title">Graveyard at a Glance</div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="hero-stat-value" data-gy-count>{{ stats.total_graves }}</span>
+                            <span class="hero-stat-label">Total Graves</span>
+                        </div>
+
+                        <div class="hero-stat available">
+                            <span class="hero-stat-value" data-gy-count>{{ stats.available_graves }}</span>
+                            <span class="hero-stat-label">Available</span>
+                        </div>
+
+                        <div class="hero-stat booked">
+                            <span class="hero-stat-value" data-gy-count>{{ stats.booked_graves }}</span>
+                            <span class="hero-stat-label">Booked</span>
+                        </div>
+
+                        <div class="hero-stat occupied">
+                            <span class="hero-stat-value" data-gy-count>{{ stats.occupied_graves }}</span>
+                            <span class="hero-stat-label">Occupied</span>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'public_graveyard_map' %}" class="hero-stone-link">
+                        See the full map
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ==================== END SECTION: Hero ==================== -->
+
+
+<!-- ==================== SECTION: About ==================== -->
+<section data-page-section="about" class="public-section" id="about">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+
+            <div class="col-lg-6">
+                <span class="section-eyebrow">About the System</span>
+                <h2 class="section-heading">Caring for every resting place</h2>
+
+                <p class="section-text">
+                    The Digital Graveyard Management System replaces paper registers
+                    with one secure online system. Every grave has its own ID,
+                    location and QR code. Every burial is recorded with its date,
+                    period, fees and payments, and every renewal is kept in the
+                    burial history.
+                </p>
+
+                <p class="section-text">
+                    Families can check which graves are free, send booking
+                    requests, reserve graves for the future and ask for
+                    maintenance, while the administration reviews and manages
+                    each request.
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row g-3">
+
+                    <div class="col-sm-6">
+                        <div class="about-card" data-gy-reveal>
+                            <i class="bi bi-shield-check"></i>
+                            <h3>Secure records</h3>
+                            <p>Personal information is only shown to the people who are allowed to see it.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="about-card" data-gy-reveal>
+                            <i class="bi bi-geo-alt"></i>
+                            <h3>Easy to find</h3>
+                            <p>Every grave has a section, row, column and QR code.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="about-card" data-gy-reveal>
+                            <i class="bi bi-clock-history"></i>
+                            <h3>Full history</h3>
+                            <p>Bookings, renewals and payments are kept for every grave.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="about-card" data-gy-reveal>
+                            <i class="bi bi-bell"></i>
+                            <h3>Timely alerts</h3>
+                            <p>Burial periods that are ending soon are flagged early.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ==================== END SECTION: About ==================== -->
+
+
+<!-- ==================== SECTION: Services ==================== -->
+<section data-page-section="services" class="public-section" id="services">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">Our Services</span>
+            <h2 class="section-heading">What you can do here</h2>
+            <p class="section-text mx-auto section-intro">
+                Anyone can read about our services and view the graveyard map.
+                Services marked <span class="service-lock-inline"><i class="bi bi-lock"></i> Login required</span>
+                ask you to log in or register first, and then take you straight
+                back to the service you chose.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for service in services %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card" data-gy-reveal>
+
+                        <div class="service-card-top">
+                            <span class="service-icon">
+                                <i class="bi {{ service.icon }}"></i>
+                            </span>
+
+                            {% if service.login_required %}
+                                <span class="service-badge locked">
+                                    <i class="bi bi-lock"></i>
+                                    Login required
+                                </span>
+                            {% else %}
+                                <span class="service-badge open">
+                                    <i class="bi bi-unlock"></i>
+                                    Open to everyone
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="service-title">{{ service.title }}</h3>
+
+                        <p class="service-text">{{ service.description }}</p>
+
+                        <div class="service-requirements">
+                            <div class="service-requirements-title">What you need</div>
+                            <ul>
+                                {% for requirement in service.requirements %}
+                                    <li>{{ requirement }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        {% if service.url %}
+                            <a href="{{ service.url }}" class="btn btn-auth w-100 service-button">
+                                {% if service.login_required and not user.is_authenticated %}
+                                    <i class="bi bi-lock me-1"></i>
+                                {% endif %}
+                                {{ service.button_text }}
+                            </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+<!-- ==================== END SECTION: Services ==================== -->
+
+
+<!-- ==================== SECTION: How It Works ==================== -->
+<section data-page-section="how-it-works" class="public-section" id="how-it-works">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">How It Works</span>
+            <h2 class="section-heading">Four simple steps</h2>
+        </div>
+
+        <div class="row g-4">
+            {% for step in steps %}
+                <div class="col-sm-6 col-lg-3">
+                    <div class="step-card" data-gy-reveal>
+                        <span class="step-number">{{ forloop.counter }}</span>
+                        <h3 class="step-title">{{ step.title }}</h3>
+                        <p class="step-text">{{ step.text }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+<!-- ==================== END SECTION: How It Works ==================== -->
+
+
+<!-- ==================== SECTION: Map Call To Action ==================== -->
+<section data-page-section="map-cta" class="public-section">
+    <div class="container">
+        <div class="map-cta" data-gy-reveal>
+            <div>
+                <h2 class="map-cta-title">Looking for an available grave?</h2>
+                <p class="map-cta-text">
+                    Open the graveyard map to see every section and which graves
+                    are available, booked or occupied. No account needed.
+                </p>
+            </div>
+
+            <a href="{% url 'public_graveyard_map' %}" class="btn btn-auth btn-lg">
+                <i class="bi bi-map me-2"></i>
+                Open the Map
+            </a>
+        </div>
+    </div>
+</section>
+<!-- ==================== END SECTION: Map Call To Action ==================== -->
+
+
+<!-- ==================== SECTION: Contact ==================== -->
+<section data-page-section="contact" class="public-section" id="contact">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">Contact</span>
+            <h2 class="section-heading">We are here to help</h2>
+            <p class="section-text mx-auto section-intro">
+                For questions about burials, renewals, fees or anything else,
+                please contact the {{ contact.office_name }}.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-card" data-gy-reveal>
+                    <i class="bi bi-geo-alt"></i>
+                    <h3>Address</h3>
+                    <p>{{ contact.address }}</p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-card" data-gy-reveal>
+                    <i class="bi bi-telephone"></i>
+                    <h3>Phone</h3>
+                    <p>{{ contact.phone }}</p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-card" data-gy-reveal>
+                    <i class="bi bi-envelope"></i>
+                    <h3>Email</h3>
+                    <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="contact-card" data-gy-reveal>
+                    <i class="bi bi-clock"></i>
+                    <h3>Office Hours</h3>
+                    <p>{{ contact.office_hours }}</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- ==================== END SECTION: Contact ==================== -->
+
+
+<!-- ==================== SECTION: Final Call To Action ==================== -->
+{% if not user.is_authenticated %}
+<section data-page-section="final-cta" class="public-section pb-0">
+    <div class="container text-center">
+        <h2 class="section-heading">Ready to get started?</h2>
+        <p class="section-text mx-auto section-intro">
+            Create an account to book graves, send requests and follow your
+            payments from your own dashboard.
+        </p>
+
+        <div class="hero-actions justify-content-center">
+            <a href="{% url 'register' %}" class="btn btn-auth btn-lg">
+                Create an Account
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                Login
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+<!-- ==================== END SECTION: Final Call To Action ==================== -->
+
+{% endblock %}

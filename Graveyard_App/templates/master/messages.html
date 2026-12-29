@@ -1,0 +1,11 @@
+<!-- ==================== SECTION: Flash Messages ==================== -->
+<section data-page-section="flash-messages">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+</section>
+<!-- ==================== END SECTION: Flash Messages ==================== -->

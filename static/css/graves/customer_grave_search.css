@@ -1,0 +1,154 @@
+/* ==========================================================================
+   graves/customer_grave_search.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.search-page {
+    padding: 30px 0;
+    color: var(--gy-text);
+}
+
+.search-card,
+.results-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.search-title {
+    color: var(--gy-text);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--gy-border);
+    border-radius: 8px;
+}
+
+.btn-green {
+    background: var(--gy-gold);
+    color: #1a1408;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.result-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--gy-border);
+}
+
+.result-item:last-child {
+    border-bottom: 0;
+}
+
+.result-item h3 {
+    color: var(--gy-text);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.muted {
+    color: var(--gy-muted);
+    line-height: 1.7;
+}
+
+.available {
+    color: hsl(152, 62%, 72%);
+    font-weight: 700;
+}
+
+.occupied {
+    color: hsl(354, 62%, 72%);
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .search-form {
+        flex-direction: column;
+    }
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.search-card,
+.results-card {
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.86), rgba(32, 38, 44, 0.9));
+    border-color: var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.search-title {
+    font-family: var(--gy-font-display);
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+.search-form input {
+    background: rgba(22, 26, 30, 0.6);
+    border-color: var(--gy-border-strong);
+    color: var(--gy-text);
+}
+
+.search-form input:focus {
+    border-color: var(--gy-gold);
+    box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.16);
+}
+
+.search-form button {
+    background: linear-gradient(180deg, #e0bf7a, var(--gy-gold) 55%, var(--gy-gold-strong));
+    color: #1a1408;
+    border-color: rgba(236, 208, 143, 0.6);
+}
+
+/* each result is a small memorial plaque */
+.result-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.025);
+    border-color: var(--gy-border);
+    animation: gy-fade-up 0.6s var(--gy-ease) both;
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease, background var(--gy-mid) ease;
+}
+
+.result-item:nth-child(2) { animation-delay: 0.08s; }
+.result-item:nth-child(3) { animation-delay: 0.16s; }
+.result-item:nth-child(4) { animation-delay: 0.24s; }
+.result-item:nth-child(n+5) { animation-delay: 0.32s; }
+
+.result-item:hover {
+    transform: translateX(6px);
+    border-color: rgba(212, 176, 106, 0.4);
+    background: rgba(212, 176, 106, 0.05);
+}
+
+.result-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--gy-gold);
+    opacity: 0;
+    transition: opacity var(--gy-mid) ease;
+}
+
+.result-item:hover::before {
+    opacity: 1;
+}

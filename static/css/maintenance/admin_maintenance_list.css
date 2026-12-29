@@ -1,0 +1,316 @@
+/* ==========================================================================
+   maintenance/admin_maintenance_list.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.maintenance-wrapper {
+    padding: 10px 0 35px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h4 {
+    font-weight: 700;
+    color: var(--gy-text);
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    color: var(--gy-muted);
+    margin-bottom: 0;
+}
+
+.stats-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.stats-card h6 {
+    color: var(--gy-muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.stats-card h3 {
+    color: var(--gy-text);
+    font-weight: 700;
+    margin: 0;
+}
+
+.stats-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--gy-surface-2);
+    color: var(--gy-text);
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.filter-card,
+.table-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.filter-card {
+    margin-top: 25px;
+    margin-bottom: 22px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--gy-text);
+    font-size: 13px;
+}
+
+.form-control,
+.form-select {
+    min-height: 42px;
+    border-color: var(--gy-border);
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gy-gold);
+    box-shadow: 0 0 0 3px hsla(150, 32%, 55%, 0.10);
+}
+
+.table thead th {
+    background: var(--gy-surface-2);
+    color: var(--gy-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--gy-border);
+}
+
+.table tbody td {
+    padding: 15px 12px;
+    vertical-align: middle;
+    color: var(--gy-muted);
+    font-size: 13px;
+}
+
+.table tbody tr:hover {
+    background: var(--gy-surface-2);
+}
+
+.request-id {
+    font-weight: 700;
+    color: var(--gy-text);
+}
+
+.customer-name {
+    font-weight: 600;
+    color: var(--gy-text);
+}
+
+.grave-name {
+    font-weight: 600;
+    color: var(--gy-text);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: hsla(44, 60%, 50%, 0.18);
+    color: hsl(40, 62%, 72%);
+}
+
+.status-approved {
+    background: hsla(212, 60%, 50%, 0.18);
+    color: hsl(218, 62%, 72%);
+}
+
+.status-in-progress {
+    background: hsla(256, 60%, 50%, 0.18);
+    color: hsl(258, 54%, 72%);
+}
+
+.status-completed {
+    background: hsla(141, 60%, 50%, 0.18);
+    color: hsl(142, 62%, 72%);
+}
+
+.status-rejected {
+    background: hsla(4, 60%, 50%, 0.18);
+    color: hsl(4, 62%, 72%);
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.view-btn {
+    background: var(--gy-surface-2);
+    color: var(--gy-text);
+    border-color: var(--gy-border);
+}
+
+.delete-btn {
+    background: hsla(4, 60%, 50%, 0.18);
+    color: hsl(6, 62%, 72%);
+    border-color: hsla(5, 60%, 58%, 0.35);
+}
+
+.view-btn:hover {
+    background: var(--gy-gold);
+    color: #1a1408;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    color: #fff;
+}
+
+.empty-state {
+    padding: 55px 15px;
+    text-align: center;
+    color: var(--gy-muted);
+}
+
+.empty-state i {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: var(--gy-muted);
+}
+
+.empty-state h5 {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+.results-count {
+    color: var(--gy-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .filter-card,
+    .table-card {
+        padding: 15px;
+    }
+
+    .table {
+        min-width: 950px;
+    }
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.page-heading h4 {
+    font-family: var(--gy-font-display);
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+.stats-card,
+.filter-card,
+.table-card {
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.86), rgba(32, 38, 44, 0.9));
+    border-color: var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.stats-card {
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 176, 106, 0.35);
+}
+
+.stats-card h3 {
+    font-family: var(--gy-font-display);
+}
+
+.stats-icon {
+    animation: gy-float 5s var(--gy-ease-soft) infinite;
+}
+
+.table thead th {
+    color: var(--gy-gold);
+}
+
+.request-id {
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+}
+
+/* status lamps */
+.status-badge::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+    vertical-align: middle;
+}
+
+.status-pending::before,
+.status-in-progress::before {
+    animation: gy-twinkle 1.4s ease-in-out infinite;
+}
+
+.action-btn {
+    transition: transform var(--gy-fast) ease, background var(--gy-mid) ease, color var(--gy-fast) ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.view-btn:hover {
+    color: #1a1408;
+    box-shadow: var(--gy-glow-gold);
+}
+
+.delete-btn:hover {
+    background: var(--gy-blood-deep);
+    box-shadow: 0 0 18px rgba(212, 106, 110, 0.35);
+}
+
+.empty-state i {
+    color: var(--gy-gold);
+    animation: gy-float 5s var(--gy-ease-soft) infinite;
+}

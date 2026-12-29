@@ -1,0 +1,396 @@
+{% extends 'public/public_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/graves/customer_graveyard.css' %}">
+<link rel="stylesheet" href="{% static 'css/public/graveyard_map.css' %}">
+{% endblock %}
+
+{% block title %}Graveyard Map | Digital Graveyard Management System{% endblock %}
+
+{% block content %}
+
+<div class="container customer-map-page public-map-page">
+
+    <!-- ==================== SECTION: Map Header ==================== -->
+    <section data-page-section="map-header" class="map-header">
+
+        <h1>Public Graveyard Map</h1>
+
+        <p>
+            Explore the graveyard by section and see which graves are available,
+            booked or occupied. Select a grave to see its location. To protect
+            families' privacy, no personal information is shown here.
+        </p>
+
+        <div class="public-map-stats">
+            <span class="public-map-stat">
+                <strong>{{ stats.total_graves }}</strong> Total
+            </span>
+            <span class="public-map-stat available">
+                <strong>{{ stats.available_graves }}</strong> Available
+            </span>
+            <span class="public-map-stat booked">
+                <strong>{{ stats.booked_graves }}</strong> Booked
+            </span>
+            <span class="public-map-stat occupied">
+                <strong>{{ stats.occupied_graves }}</strong> Occupied
+            </span>
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Map Header ==================== -->
+
+
+    <!-- ==================== SECTION: Graveyard Map by Section ==================== -->
+    <section data-page-section="graveyard-map" class="map-panel">
+
+        <h2>Explore Graves by Section</h2>
+
+        <div class="public-map-toolbar">
+
+            <div class="map-legend mb-0">
+
+                <span class="legend-item">
+                    <span class="legend-color legend-available"></span>
+                    Available
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-color legend-booked"></span>
+                    Booked
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-color legend-occupied"></span>
+                    Occupied
+                </span>
+
+            </div>
+
+            <div class="public-map-filter" role="group" aria-label="Filter graves by status">
+                <button type="button" class="filter-button active" data-filter="all">All</button>
+                <button type="button" class="filter-button" data-filter="Available">Available</button>
+                <button type="button" class="filter-button" data-filter="Booked">Booked</button>
+                <button type="button" class="filter-button" data-filter="Occupied">Occupied</button>
+            </div>
+
+        </div>
+
+
+        {% if section_list %}
+
+            {% for section in section_list %}
+
+                <div class="section-block">
+
+                    <h3 class="section-title">
+                        Section {{ section.grouper|default:"Unassigned" }}
+                    </h3>
+
+                    <div class="grave-grid">
+
+                        {% for item in section.list %}
+
+                            <button
+                                type="button"
+                                class="grave-card {% if item.map_status == 'Occupied' %}occupied{% elif item.map_status == 'Booked' %}booked{% else %}available{% endif %}"
+                                data-grave-pk="{{ item.pk }}"
+                                data-grave-id="{{ item.grave_id }}"
+                                data-section="{{ item.section|default:'Not specified' }}"
+                                data-row="{{ item.row|default:'Not specified' }}"
+                                data-column="{{ item.column|default:'Not specified' }}"
+                                data-status="{{ item.map_status }}"
+                                data-burial-date="{% if item.burial_date %}{{ item.burial_date|date:'d M Y' }}{% endif %}"
+                                data-period="{{ item.period_years|default:'' }}"
+                                aria-label="Grave {{ item.grave_id }}, {{ item.map_status }}"
+                            >
+
+                                <span class="grave-icon" aria-hidden="true">
+                                    {% if item.map_status == 'Occupied' %}
+                                        🪦
+                                    {% elif item.map_status == 'Booked' %}
+                                        🕯️
+                                    {% else %}
+                                        🌱
+                                    {% endif %}
+                                </span>
+
+                                <span class="grave-id">
+                                    {{ item.grave_id }}
+                                </span>
+
+                                <span class="grave-status">
+                                    {{ item.map_status }}
+                                </span>
+
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-section">
+                No graves are currently registered in the system.
+            </p>
+
+        {% endif %}
+
+    </section>
+    <!-- ==================== END SECTION: Graveyard Map by Section ==================== -->
+
+
+    <!-- ==================== SECTION: Grave Details ==================== -->
+    <section data-page-section="grave-details" class="details-panel" id="grave-details">
+
+        <h2>Grave Details</h2>
+
+        <p class="details-placeholder" id="details-placeholder">
+            Select any grave on the map to see its details here.
+        </p>
+
+        <div id="details-content" hidden>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Grave ID</span>
+                    <span class="detail-value" id="detail-grave-id">—</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value" id="detail-status">—</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Section</span>
+                    <span class="detail-value" id="detail-section">—</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Row / Column</span>
+                    <span class="detail-value" id="detail-location">—</span>
+                </div>
+
+                <!-- Shown only for occupied graves -->
+                <div class="detail-item" id="detail-burial-date-item" hidden>
+                    <span class="detail-label">Burial Date</span>
+                    <span class="detail-value" id="detail-burial-date">Not available</span>
+                </div>
+
+                <div class="detail-item" id="detail-period-item" hidden>
+                    <span class="detail-label">Burial Period</span>
+                    <span class="detail-value" id="detail-period">Not available</span>
+                </div>
+
+            </div>
+
+            <p class="public-privacy-note">
+                <i class="bi bi-shield-lock me-1"></i>
+                Personal details of the deceased and of families are private
+                and are not shown on the public map.
+            </p>
+
+            <div class="details-actions" id="detail-actions">
+
+                <p class="public-detail-message" id="detail-message"></p>
+
+                <a href="{% url 'booking_create' %}"
+                   class="map-button"
+                   id="detail-book-link"
+                   data-base-url="{% url 'booking_create' %}"
+                   hidden>
+                    {% if not user.is_authenticated %}<i class="bi bi-lock me-1"></i>{% endif %}
+                    Book this Grave
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Grave Details ==================== -->
+
+
+    <!-- ==================== SECTION: Bottom Action Buttons ==================== -->
+    <section data-page-section="map-actions">
+
+        <div class="details-actions">
+
+            <a href="{% url 'home' %}" class="map-button secondary">
+                Back to Home
+            </a>
+
+            <a href="{% url 'home' %}#services" class="map-button secondary">
+                Our Services
+            </a>
+
+            <a href="{% url 'booking_create' %}" class="map-button">
+                {% if not user.is_authenticated %}<i class="bi bi-lock me-1"></i>{% endif %}
+                Book a Grave
+            </a>
+
+        </div>
+
+        {% if not user.is_authenticated %}
+            <p class="public-login-hint">
+                Booking needs an account. You will be asked to log in or register,
+                and then taken straight to the booking form.
+            </p>
+        {% endif %}
+
+    </section>
+    <!-- ==================== END SECTION: Bottom Action Buttons ==================== -->
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    // Update a grave detail field.
+    function setDetail(id, value, fallback = "Not available") {
+
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return;
+        }
+
+        const cleanValue = (value || "").trim();
+
+        element.textContent = cleanValue || fallback;
+    }
+
+
+    // Display the selected grave's public details.
+    function showGraveDetails(button) {
+
+        document.querySelectorAll(".grave-card.selected").forEach(card => {
+            card.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        const status = button.dataset.status;
+
+        setDetail("detail-grave-id", button.dataset.graveId);
+        setDetail("detail-status", status);
+        setDetail("detail-section", button.dataset.section);
+
+        setDetail(
+            "detail-location",
+            "Row " + (button.dataset.row || "Not specified") +
+            " / Column " + (button.dataset.column || "Not specified")
+        );
+
+        // Burial date and period: occupied graves only.
+        const isOccupied = status === "Occupied";
+
+        document.getElementById("detail-burial-date-item").hidden = !isOccupied;
+        document.getElementById("detail-period-item").hidden = !isOccupied;
+
+        setDetail("detail-burial-date", button.dataset.burialDate);
+
+        setDetail(
+            "detail-period",
+            button.dataset.period
+                ? button.dataset.period + " year(s)"
+                : ""
+        );
+
+        // Message and booking button.
+        const bookLink = document.getElementById("detail-book-link");
+        const message = document.getElementById("detail-message");
+
+        if (status === "Available") {
+
+            bookLink.href =
+                bookLink.dataset.baseUrl +
+                "?grave=" + encodeURIComponent(button.dataset.gravePk);
+
+            bookLink.hidden = false;
+
+            message.textContent =
+                "This grave is available for booking.";
+
+        } else if (status === "Booked") {
+
+            bookLink.hidden = true;
+
+            message.textContent =
+                "This grave has already been booked. Please choose an available grave.";
+
+        } else {
+
+            bookLink.hidden = true;
+
+            message.textContent =
+                "This grave is occupied.";
+        }
+
+        document.getElementById("details-placeholder").hidden = true;
+        document.getElementById("details-content").hidden = false;
+
+        // On small screens, bring the details into view.
+        if (window.innerWidth < 992) {
+            document.getElementById("grave-details").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+
+    // Attach click events to grave cards.
+    document.querySelectorAll(".grave-card").forEach(button => {
+
+        button.addEventListener("click", function () {
+            showGraveDetails(this);
+        });
+
+    });
+
+
+    // Filter graves by status.
+    document.querySelectorAll(".filter-button").forEach(filterButton => {
+
+        filterButton.addEventListener("click", function () {
+
+            const filter = this.dataset.filter;
+
+            document.querySelectorAll(".filter-button").forEach(b => {
+                b.classList.toggle("active", b === this);
+            });
+
+            document.querySelectorAll(".section-block").forEach(block => {
+
+                let visibleCount = 0;
+
+                block.querySelectorAll(".grave-card").forEach(card => {
+
+                    const show =
+                        filter === "all" || card.dataset.status === filter;
+
+                    card.hidden = !show;
+
+                    if (show) {
+                        visibleCount += 1;
+                    }
+                });
+
+                block.hidden = visibleCount === 0;
+            });
+        });
+
+    });
+</script>
+{% endblock %}

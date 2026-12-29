@@ -1,0 +1,53 @@
+/* ==========================================================================
+   bookings/admin_booking_detail.html
+   ========================================================================== */
+/* Booking details (admin) */
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* labels in small engraved capitals, values in bone white */
+.card dt,
+.card .text-muted.small,
+.card strong {
+    letter-spacing: 0.04em;
+}
+
+.card dd,
+.card p {
+    color: var(--gy-text);
+}
+
+.card h4,
+.card h5 {
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+}
+
+.card .list-group-item {
+    background: transparent;
+    transition: background var(--gy-mid) ease;
+}
+
+.card .list-group-item:hover {
+    background: rgba(212, 176, 106, 0.04);
+}
+
+
+/* Uploaded Document Thumbnail */
+
+.booking-document-thumbnail {
+    width: 150px;
+    height: 110px;
+    object-fit: contain;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.booking-document-thumbnail:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

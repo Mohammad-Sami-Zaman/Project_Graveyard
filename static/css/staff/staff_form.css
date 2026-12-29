@@ -1,0 +1,93 @@
+/* ==========================================================================
+   staff/staff_form.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.staff-heading {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+.staff-subtitle {
+    color: var(--gy-muted);
+    font-size: 14px;
+}
+
+.staff-form .form-label {
+    font-weight: 600;
+    color: var(--gy-text);
+}
+
+.staff-form .form-control {
+    border-radius: 9px;
+    border-color: var(--gy-border);
+    padding: 10px 12px;
+}
+
+.staff-form .form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem hsla(152, 69%, 55%, 0.12);
+}
+
+.field-error {
+    color: hsl(354, 62%, 72%);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.section-heading {
+    color: hsl(152, 62%, 72%);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--gy-border);
+    padding-bottom: 9px;
+    margin: 22px 0 16px;
+}
+
+.staff-table th {
+    color: var(--gy-text);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.staff-table td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.staff-heading {
+    font-family: var(--gy-font-display);
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+.staff-subtitle {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 16px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+    letter-spacing: 0.06em;
+}
+
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 176, 106, 0.4), transparent);
+}
+
+.staff-table th {
+    color: var(--gy-gold);
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice">
+  <!-- Distant hills, church and stones: the misty back layer of the parallax skyline. -->
+  <g fill="#0e151c">
+    <path d="M0 150 C 200 120 360 140 520 128 C 700 114 820 140 1000 130 C 1180 120 1360 104 1600 126 L1600 200 L0 200 Z"/>
+    <!-- small chapel -->
+    <path d="M1180 124 v-40 h46 v40 z"/>
+    <path d="M1172 86 l31 -24 l31 24 z"/>
+    <path d="M1196 62 v-34 h14 v34 z"/>
+    <path d="M1192 30 l11 -22 l11 22 z"/>
+    <rect x="1201" y="2" width="4" height="10"/><rect x="1197" y="5" width="12" height="3"/>
+    <!-- far stones -->
+    <path d="M240 134 v-18 a9 9 0 0 1 18 0 v18 z"/>
+    <path d="M300 132 v-14 a7 7 0 0 1 14 0 v14 z"/>
+    <rect x="360" y="110" width="4" height="22"/><rect x="354" y="116" width="16" height="4"/>
+    <path d="M640 126 v-16 a8 8 0 0 1 16 0 v16 z"/>
+    <path d="M700 128 v-12 a6 6 0 0 1 12 0 v12 z"/>
+    <rect x="900" y="108" width="4" height="22"/><rect x="894" y="114" width="16" height="4"/>
+    <path d="M1400 120 v-16 a8 8 0 0 1 16 0 v16 z"/>
+    <!-- distant trees -->
+    <path d="M60 140 l18 -60 l18 60 z"/><path d="M90 140 l14 -46 l14 46 z"/>
+    <path d="M1500 124 l16 -54 l16 54 z"/><path d="M1530 124 l12 -40 l12 40 z"/>
+  </g>
+</svg>

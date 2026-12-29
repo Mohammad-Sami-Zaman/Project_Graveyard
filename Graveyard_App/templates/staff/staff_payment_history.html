@@ -1,0 +1,191 @@
+
+{% extends 'master/base.html' %}
+
+{% block title %}Staff Salary Payment History{% endblock %}
+{% block page_title %}Salary Payment History{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-0">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Salary Payment History</h3>
+            <p class="text-muted mb-0">
+                Review and filter historical staff salary records.
+            </p>
+        </div>
+
+        <a href="{% url 'staff_payment_management' %}"
+           class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Salary Payments
+        </a>
+    </div>
+
+    <!-- FILTER SECTION -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-transparent py-3">
+            <h5 class="fw-bold mb-0">Filter Salary Records</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="GET" class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Staff Member</label>
+
+                    <select name="staff" class="form-select">
+                        <option value="">All Staff Members</option>
+
+                        {% for staff in staff_members %}
+                            <option value="{{ staff.pk }}"
+                                {% if selected_staff == staff.pk|stringformat:"s" %}selected{% endif %}>
+                                {{ staff.get_full_name|default:staff.username }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Payment Status</label>
+
+                    <select name="status" class="form-select">
+                        <option value="">All Statuses</option>
+                        <option value="Paid" {% if selected_status == 'Paid' %}selected{% endif %}>
+                            Paid
+                        </option>
+                        <option value="Unpaid" {% if selected_status == 'Unpaid' %}selected{% endif %}>
+                            Unpaid
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Year</label>
+
+                    <input type="number"
+                           name="year"
+                           class="form-control"
+                           placeholder="Enter year"
+                           min="2000"
+                           max="2100"
+                           value="{{ selected_year|default:'' }}">
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-funnel me-1"></i>
+                        Filter
+                    </button>
+                </div>
+
+                <div class="col-12">
+                    <a href="{% url 'staff_payment_history' %}"
+                       class="btn btn-sm btn-outline-secondary">
+                        Clear Filters
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- HISTORY TABLE -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-transparent py-3">
+            <h5 class="fw-bold mb-0">Salary Records</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Staff Member</th>
+                            <th>Salary Month</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment Date</th>
+                            <th>Payment Method</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in salary_records %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                <strong>
+                                    {{ record.staff.get_full_name|default:record.staff.username }}
+                                </strong>
+                                <br>
+                                <small class="text-muted">
+                                    {{ record.staff.username }}
+                                </small>
+                            </td>
+
+                            <td>
+                                {{ record.get_month_display }} {{ record.year }}
+                            </td>
+
+                            <td class="fw-semibold">
+                                ৳ {{ record.salary_amount|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                {% if record.status == 'Paid' %}
+                                    <span class="badge bg-success">Paid</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Unpaid</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if record.paid_date %}
+                                    {{ record.paid_date|date:"d M Y" }}
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ record.payment_method|default:"—" }}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                No salary records match your filters.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

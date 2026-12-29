@@ -1,0 +1,142 @@
+/* ==========================================================================
+   maintenance/my_maintenance_requests.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.maintenance-page {
+    padding: 20px 0 40px;
+}
+
+.request-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+}
+
+.request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.request-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gy-text);
+    margin: 0;
+}
+
+.request-info {
+    color: var(--gy-muted);
+    margin-bottom: 9px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--gy-surface-2);
+    color: var(--gy-muted);
+}
+
+.status-pending {
+    background: hsla(44, 60%, 50%, 0.18);
+    color: hsl(40, 62%, 72%);
+}
+
+.status-approved {
+    background: hsla(142, 52%, 50%, 0.18);
+    color: hsl(151, 62%, 72%);
+}
+
+.status-in-progress {
+    background: hsla(211, 60%, 50%, 0.18);
+    color: hsl(211, 62%, 72%);
+}
+
+.status-completed {
+    background: hsla(150, 60%, 50%, 0.18);
+    color: hsl(153, 62%, 72%);
+}
+
+.status-rejected {
+    background: hsla(4, 60%, 50%, 0.18);
+    color: hsl(4, 62%, 72%);
+}
+
+.request-image {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    background: var(--gy-surface);
+    border: 1px dashed var(--gy-border);
+    border-radius: 12px;
+    padding: 55px 20px;
+}
+
+.empty-state h5 {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.request-card {
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.86), rgba(32, 38, 44, 0.9));
+    border-color: var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease, box-shadow var(--gy-mid) ease;
+}
+
+.request-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 176, 106, 0.4);
+    box-shadow: var(--gy-shadow-lg), 0 0 26px rgba(212, 176, 106, 0.08);
+}
+
+.request-header {
+    border-color: var(--gy-border);
+}
+
+.request-title {
+    font-family: var(--gy-font-display);
+    color: #f1ece0;
+}
+
+.status-badge::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+    vertical-align: middle;
+}
+
+.status-pending::before,
+.status-in-progress::before {
+    animation: gy-twinkle 1.4s ease-in-out infinite;
+}
+
+.request-image {
+    border: 1px solid var(--gy-border-strong);
+    filter: saturate(0.85);
+}

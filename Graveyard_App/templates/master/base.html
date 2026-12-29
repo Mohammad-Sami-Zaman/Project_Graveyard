@@ -1,0 +1,432 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Digital Graveyard Management System{% endblock %}</title>
+
+    <!-- Light / Dark Mode -->
+    <script>
+        (function () {
+            var theme = 'light';
+
+            try {
+                theme = localStorage.getItem('gy-theme') === 'dark'
+                    ? 'dark'
+                    : 'light';
+            } catch (e) {}
+
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{% static 'css/global/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/ambient.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/light-theme.css' %}">
+
+    <!-- Master Layout CSS -->
+    <link rel="stylesheet" href="{% static 'css/master/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/master/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/master/messages.css' %}">
+
+    <!-- First Visit Preloader -->
+    <script>
+        try {
+            if (!sessionStorage.getItem('gyVisited')) {
+                document.documentElement.classList.add('gy-show-loader');
+            }
+        } catch (e) {}
+    </script>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         PRELOADER
+    ========================================== -->
+
+    <div class="gy-preloader" aria-hidden="true">
+        <div class="gy-preloader-tomb">
+            <span class="gy-preloader-flame"></span>
+        </div>
+
+        <div class="gy-preloader-text">
+            Digital Graveyard
+        </div>
+    </div>
+
+
+    <div class="app-wrapper">
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================== -->
+
+        <section data-page-section="sidebar">
+
+            <aside class="sidebar" id="sidebar">
+
+                <!-- =====================================
+                     SIDEBAR BRAND / LOGO
+                ====================================== -->
+
+                <section data-page-section="sidebar-brand">
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.role == 'Admin' %}
+
+                            <a href="{% url 'dashboard' %}" class="brand">
+
+                        {% elif user.role == 'Staff' %}
+
+                            <a href="{% url 'staff_dashboard' %}" class="brand">
+
+                        {% elif user.role == 'Customer' %}
+
+                            <a href="{% url 'customer_dashboard' %}" class="brand">
+
+                        {% else %}
+
+                            <a href="{% url 'home' %}" class="brand">
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a href="{% url 'home' %}" class="brand">
+
+                    {% endif %}
+
+                        <div class="brand-icon">
+                            <i class="bi bi-flower1"></i>
+                        </div>
+
+                        <div>
+                            <div class="brand-title">
+                                Digital Graveyard
+                            </div>
+
+                            <div class="brand-subtitle">
+                                Management System
+                            </div>
+                        </div>
+
+                    </a>
+
+                </section>
+
+
+                <!-- =====================================
+                     SIDEBAR NAVIGATION
+                ====================================== -->
+
+                <section data-page-section="sidebar-navigation">
+
+                    {% include 'master/nav.html' %}
+
+                </section>
+
+
+                <!-- =====================================
+                     SIDEBAR FOOTER
+                ====================================== -->
+
+                <section data-page-section="sidebar-footer">
+
+                    <div class="sidebar-footer">
+
+                        <i class="bi bi-shield-check me-1"></i>
+
+                        Secure Graveyard Records
+
+                        <br>
+
+                        Digital Graveyard Management System
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Sidebar Overlay -->
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+        <!-- =========================================
+             MAIN AREA
+        ========================================== -->
+
+        <div class="main-area">
+
+
+            <!-- =====================================
+                 TOPBAR
+            ====================================== -->
+
+            <section data-page-section="topbar">
+
+                <header class="topbar">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <!-- Mobile Menu Button -->
+
+                        <button
+                            type="button"
+                            class="btn btn-light border mobile-menu-btn"
+                            id="menuToggle"
+                            aria-label="Toggle navigation">
+
+                            <i class="bi bi-list fs-5"></i>
+
+                        </button>
+
+
+                        <!-- Page Title -->
+
+                        <div>
+
+                            <h2 class="topbar-title">
+
+                                {% block page_title %}
+                                    Dashboard
+                                {% endblock %}
+
+                            </h2>
+
+                            <div class="topbar-subtitle">
+
+                                Digital Graveyard Management System
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         USER INFORMATION
+                    ================================== -->
+
+                    {% if user.is_authenticated %}
+
+                        <div class="user-info">
+
+                            <div class="user-avatar">
+
+                                {{ user.username|first|upper }}
+
+                            </div>
+
+                            <div class="user-details">
+
+                                <div class="user-name">
+
+                                    {{ user.get_full_name|default:user.username }}
+
+                                </div>
+
+                                <div class="user-role">
+
+                                    {{ user.get_role_display|default:"User" }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </header>
+
+            </section>
+
+
+            <!-- =========================================
+                 PAGE CONTENT AREA
+            ========================================== -->
+
+            <main class="page-content">
+
+
+                <!-- =====================================
+                     FLASH MESSAGES
+                ====================================== -->
+
+                <section data-page-section="flash-messages">
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div
+                                class="alert alert-{% if 'error' in message.tags %}danger{% elif 'success' in message.tags %}success{% elif 'warning' in message.tags %}warning{% else %}info{% endif %} alert-dismissible fade show"
+                                role="alert">
+
+                                {{ message }}
+
+                                <button
+                                    type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Close">
+                                </button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- =====================================
+                     CHILD TEMPLATE CONTENT
+                ====================================== -->
+
+                <section data-page-section="page-content">
+
+                    {% block content %}
+
+                    {% endblock %}
+
+                </section>
+
+            </main>
+
+
+            <!-- =========================================
+                 FOOTER
+            ========================================== -->
+
+            <section data-page-section="footer">
+
+                <footer class="app-footer">
+
+                    &copy; {% now "Y" %} Digital Graveyard Management System.
+
+                    All rights reserved.
+
+                </footer>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         BOOTSTRAP JAVASCRIPT
+    ========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- =========================================
+         SIDEBAR MOBILE MENU
+    ========================================== -->
+
+    <script>
+
+        const sidebar = document.getElementById('sidebar');
+
+        const menuToggle = document.getElementById('menuToggle');
+
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove('show');
+
+            sidebarOverlay.classList.remove('show');
+
+        }
+
+
+        menuToggle.addEventListener('click', function () {
+
+            sidebar.classList.toggle('show');
+
+            sidebarOverlay.classList.toggle('show');
+
+        });
+
+
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+
+        window.addEventListener('resize', function () {
+
+            if (window.innerWidth > 991) {
+
+                closeSidebar();
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- =========================================
+         GLOBAL GRAVEYARD JAVASCRIPT
+    ========================================== -->
+
+    <script src="{% static 'js/global/graveyard.js' %}" defer></script>
+
+
+    <!-- =========================================
+         LIGHT / DARK MODE JAVASCRIPT
+    ========================================== -->
+
+    <script src="{% static 'js/global/theme.js' %}" defer></script>
+
+
+    <!-- CHILD TEMPLATE JAVASCRIPT -->
+
+    {% block extra_js %}{% endblock %}
+
+
+</body>
+</html>

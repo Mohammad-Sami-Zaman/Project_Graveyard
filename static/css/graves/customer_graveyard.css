@@ -1,0 +1,534 @@
+/* ==========================================================================
+   graves/customer_graveyard.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.customer-map-page {
+    padding: 22px 0 35px;
+    color: var(--gy-text);
+}
+
+.map-header,
+.map-panel,
+.details-panel {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.map-header {
+    padding: 22px 25px;
+}
+
+.map-header h1 {
+    color: var(--gy-text);
+    font-size: 27px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.map-header p {
+    color: var(--gy-muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.map-panel h2,
+.details-panel h2 {
+    color: var(--gy-text);
+    font-size: 24px;
+    font-weight: 750;
+    margin: 0 0 18px;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.legend-available {
+    background: hsla(149, 60%, 50%, 0.18);
+    border: 1px solid #16a34a;
+}
+
+.legend-occupied {
+    background: hsla(0, 60%, 50%, 0.18);
+    border: 1px solid #ef4444;
+}
+
+.section-block {
+    border-top: 1px solid var(--gy-border);
+    padding-top: 18px;
+    margin-top: 18px;
+}
+
+.section-title {
+    color: var(--gy-text);
+    font-size: 19px;
+    font-weight: 750;
+    margin: 0 0 14px;
+}
+
+.grave-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 190px));
+    gap: 10px;
+    align-items: stretch;
+}
+
+.grave-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 112px;
+    padding: 12px 8px;
+    border: 1.5px solid;
+    border-radius: 11px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease,
+                box-shadow 0.15s ease,
+                border-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--gy-surface);
+}
+
+.grave-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.grave-card:focus-visible {
+    outline: 3px solid var(--gy-gold);
+    outline-offset: 3px;
+}
+
+.grave-card.available {
+    background: hsla(149, 60%, 50%, 0.18);
+    border-color: #16a34a;
+    color: hsl(144, 61%, 72%);
+}
+
+.grave-card.occupied {
+    background: hsla(0, 60%, 50%, 0.18);
+    border-color: #ef4444;
+    color: hsl(0, 62%, 72%);
+}
+
+.grave-card.selected {
+    outline: 3px solid var(--gy-gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px hsla(150, 32%, 55%, 0.12);
+}
+
+.grave-card.family-selected {
+    background: hsla(152, 60%, 50%, 0.18);
+    border: 2px solid var(--gy-moss);
+    outline: 3px solid var(--gy-gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px hsla(150, 32%, 55%, 0.18);
+}
+
+.grave-icon {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 7px;
+}
+
+.grave-id {
+    font-size: 15px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.grave-status {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.empty-section {
+    color: var(--gy-muted);
+    font-size: 14px;
+}
+
+.details-panel {
+    scroll-margin-top: 20px;
+}
+
+.details-placeholder {
+    color: var(--gy-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.detail-item {
+    background: var(--gy-surface-2);
+    border: 1px solid var(--gy-border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    min-width: 0;
+}
+
+.detail-label {
+    display: block;
+    color: var(--gy-muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    color: var(--gy-text);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.map-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid var(--gy-gold);
+    border-radius: 8px;
+    background: var(--gy-gold);
+    color: #1a1408;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.map-button:hover {
+    background: var(--gy-gold-strong);
+    color: #1a1408;
+}
+
+.map-button.secondary {
+    background: var(--gy-surface);
+    color: var(--gy-text);
+}
+
+.map-button.secondary:hover {
+    background: var(--gy-surface-2);
+}
+
+.map-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.family-selection-panel {
+    background: var(--gy-surface-2);
+    border: 1px solid #b7d5c1;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.family-selection-panel h3 {
+    color: var(--gy-text);
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.family-selection-panel p {
+    margin-bottom: 12px;
+    color: var(--gy-muted);
+}
+
+.family-selection-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.selected-count {
+    font-weight: 750;
+    color: var(--gy-text);
+}
+
+@media (max-width: 700px) {
+    .customer-map-page {
+        padding-top: 14px;
+    }
+
+    .map-header,
+    .map-panel,
+    .details-panel {
+        padding: 17px;
+    }
+
+    .map-header h1 {
+        font-size: 23px;
+    }
+
+    .map-panel h2,
+    .details-panel h2 {
+        font-size: 20px;
+    }
+
+    .grave-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .grave-card {
+        min-height: 100px;
+        padding: 9px 5px;
+    }
+
+    .grave-id {
+        font-size: 13px;
+    }
+
+    .grave-status {
+        font-size: 11px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .grave-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.map-header,
+.map-panel,
+.details-panel,
+.family-selection-panel {
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.86), rgba(32, 38, 44, 0.9));
+    border-color: var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.map-header h1 {
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+.map-header p {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 17px;
+}
+
+.section-title {
+    font-family: var(--gy-font-display);
+    letter-spacing: 0.06em;
+    color: var(--gy-gold);
+}
+
+.legend-available { background: var(--gy-moss); box-shadow: 0 0 8px var(--gy-moss); }
+.legend-occupied  { background: var(--gy-blood); box-shadow: 0 0 8px var(--gy-blood); }
+
+.legend-color {
+    border-radius: 50%;
+}
+
+/* grass line under each section */
+.grave-grid {
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(79, 143, 106, 0.22);
+}
+
+/* headstone cards */
+.grave-card {
+    position: relative;
+    border-width: 1px !important;
+    border-radius: 80px 80px 10px 10px / 46px 46px 10px 10px;
+    background: linear-gradient(180deg, #3a4550, #222a32 70%, #1a2027) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 22px -12px rgba(0, 0, 0, 0.9);
+    animation: gy-tomb-rise 0.8s var(--gy-ease) both;
+    transition: transform var(--gy-mid) var(--gy-ease), box-shadow var(--gy-mid) ease, border-color var(--gy-mid) ease;
+}
+
+.grave-card:nth-child(1) { animation-delay: 0.05s; }
+.grave-card:nth-child(2) { animation-delay: 0.12s; }
+.grave-card:nth-child(3) { animation-delay: 0.19s; }
+.grave-card:nth-child(4) { animation-delay: 0.26s; }
+.grave-card:nth-child(5) { animation-delay: 0.33s; }
+.grave-card:nth-child(6) { animation-delay: 0.40s; }
+.grave-card:nth-child(7) { animation-delay: 0.47s; }
+.grave-card:nth-child(8) { animation-delay: 0.54s; }
+.grave-card:nth-child(n+9) { animation-delay: 0.61s; }
+
+.grave-card::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 26px;
+    height: 3px;
+    margin-left: -13px;
+    border-radius: 3px;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.grave-card.available {
+    color: var(--gy-moss);
+    border-color: rgba(127, 191, 152, 0.35) !important;
+}
+
+.grave-card.occupied {
+    color: var(--gy-blood);
+    border-color: rgba(212, 106, 110, 0.4) !important;
+}
+
+.grave-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gy-spirit) !important;
+    box-shadow: var(--gy-glow-spirit), 0 18px 26px -12px rgba(0, 0, 0, 0.9);
+}
+
+.grave-card.selected {
+    outline: none;
+    border-color: var(--gy-spirit) !important;
+    background: linear-gradient(180deg, #3d5466, #24323e 70%, #1a242d) !important;
+    box-shadow: var(--gy-glow-spirit);
+    transform: translateY(-4px);
+}
+
+.grave-card.family-selected {
+    outline: none;
+    border-color: var(--gy-gold) !important;
+    background: linear-gradient(180deg, #4a4232, #2a261d 70%, #1d1a14) !important;
+    box-shadow: var(--gy-glow-gold);
+    animation: gy-candle-glow 2.6s ease-in-out infinite;
+}
+
+.grave-icon {
+    display: inline-block;
+    animation: gy-float 4s var(--gy-ease-soft) infinite;
+}
+
+.grave-card:nth-child(even) .grave-icon {
+    animation-delay: -2s;
+}
+
+.grave-id {
+    font-family: var(--gy-font-display);
+    letter-spacing: 0.04em;
+    color: #ece6d6;
+}
+
+.grave-status {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.details-panel {
+    border-color: var(--gy-border-strong);
+}
+
+.details-panel h2 {
+    color: var(--gy-gold);
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--gy-border);
+    transition: border-color var(--gy-mid) ease, background var(--gy-mid) ease;
+}
+
+.detail-item:hover {
+    border-color: rgba(212, 176, 106, 0.35);
+    background: rgba(212, 176, 106, 0.05);
+}
+
+.detail-label {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.detail-value {
+    color: var(--gy-text);
+}
+
+.map-button {
+    background: linear-gradient(180deg, #e0bf7a, var(--gy-gold) 55%, var(--gy-gold-strong));
+    border-color: rgba(236, 208, 143, 0.6);
+    color: #1a1408;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--gy-fast) ease, box-shadow var(--gy-mid) ease;
+}
+
+.map-button:hover {
+    color: #1a1408;
+    background: linear-gradient(180deg, #ecd08f, #dcb976 55%, var(--gy-gold));
+    box-shadow: 0 0 22px rgba(212, 176, 106, 0.3);
+    transform: translateY(-1px);
+}
+
+.map-button.secondary {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--gy-text-soft);
+    border-color: var(--gy-border-strong);
+}
+
+.map-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(212, 176, 106, 0.45);
+}
+
+.map-button:disabled {
+    filter: grayscale(0.8);
+    opacity: 0.5;
+}
+
+.family-selection-panel {
+    border-left: 3px solid var(--gy-gold);
+}
+
+.selected-count {
+    color: var(--gy-gold);
+    font-family: var(--gy-font-display);
+}

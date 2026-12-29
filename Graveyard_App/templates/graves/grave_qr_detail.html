@@ -1,0 +1,165 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/graves/grave_qr_detail.css' %}">
+{% endblock %}
+
+{% block title %}Grave Information{% endblock %}
+
+{% block page_title %}Grave Information{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <div class="card shadow-sm border-0">
+
+                <!-- ==================== SECTION: Card Header ==================== -->
+                <section data-page-section="card-header">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h4 class="mb-0 fw-bold">
+                            Grave Identification Information
+                        </h4>
+                    </div>
+                </section>
+                <!-- ==================== END SECTION: Card Header ==================== -->
+
+                <div class="card-body p-4">
+
+                    <!-- ==================== SECTION: Grave Details ==================== -->
+                    <section data-page-section="grave-details">
+                        <!-- Grave Information -->
+                        <h5 class="fw-bold text-primary mb-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            Grave Details
+                        </h5>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+
+                                <tr>
+                                    <th width="40%">Grave ID</th>
+                                    <td>{{ grave.grave_id }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Section</th>
+                                    <td>{{ grave.section }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Row</th>
+                                    <td>{{ grave.row }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Column</th>
+                                    <td>{{ grave.column }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Grave Status</th>
+                                    <td>
+                                        {% if grave.status == 'Occupied' %}
+                                            <span class="badge bg-danger">
+                                                Occupied
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-success">
+                                                Available
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </div>
+                    </section>
+                    <!-- ==================== END SECTION: Grave Details ==================== -->
+
+                    <hr>
+
+                    <!-- ==================== SECTION: Burial Information ==================== -->
+                    <section data-page-section="burial-info">
+                        <!-- Burial Information -->
+                        <h5 class="fw-bold text-primary mb-3">
+                            <i class="fas fa-user me-2"></i>
+                            Burial Information
+                        </h5>
+
+                        {% if burial %}
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+
+                                    <tr>
+                                        <th width="40%">Deceased Person</th>
+                                        <td>{{ person_name }}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Burial Date</th>
+                                        <td>
+                                            {{ burial_date|date:"d M Y" }}
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Burial Status</th>
+                                        <td>
+                                            <span class="badge bg-success">
+                                                {{ burial.status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Burial End Date</th>
+                                        <td>
+                                            {{ burial.end_date|date:"d M Y" }}
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+
+                        {% else %}
+
+                            <div class="alert alert-info text-center mb-0">
+                                <i class="fas fa-info-circle me-2"></i>
+                                No active burial record found for this grave.
+                            </div>
+
+                        {% endif %}
+                    </section>
+                    <!-- ==================== END SECTION: Burial Information ==================== -->
+
+                </div>
+
+                <!-- ==================== SECTION: Card Footer ==================== -->
+                <section data-page-section="card-footer">
+                    <div class="card-footer text-center bg-light">
+                        <small class="text-muted">
+                            Graveyard Management System
+                        </small>
+                        <br>
+                        <small class="text-muted">
+                            QR Code Identification
+                        </small>
+                    </div>
+                </section>
+                <!-- ==================== END SECTION: Card Footer ==================== -->
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+/* ==========================================================================
+   family_graves/family_grave_request_form.html
+   ========================================================================== */
+/* Family grave request form */
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* headings inside the form card */
+.form-card h2,
+.form-card h3,
+.card h2,
+.card h3 {
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+/* big header icons float like spirits */
+.form-card .bi[style*="font-size"],
+.card-body > .text-center .bi,
+.form-card .text-center .bi {
+    display: inline-block;
+    color: var(--gy-gold);
+    animation: gy-float 5s var(--gy-ease-soft) infinite;
+    filter: drop-shadow(0 0 12px rgba(212, 176, 106, 0.35));
+}
+
+/* fields rise one after another */
+form .mb-3,
+form .row > [class*="col"] {
+    animation: gy-fade-up 0.6s var(--gy-ease) both;
+}
+
+form .mb-3:nth-child(2), form .row > [class*="col"]:nth-child(2) { animation-delay: 0.06s; }
+form .mb-3:nth-child(3), form .row > [class*="col"]:nth-child(3) { animation-delay: 0.12s; }
+form .mb-3:nth-child(4), form .row > [class*="col"]:nth-child(4) { animation-delay: 0.18s; }
+form .mb-3:nth-child(5), form .row > [class*="col"]:nth-child(5) { animation-delay: 0.24s; }
+form .mb-3:nth-child(n+6), form .row > [class*="col"]:nth-child(n+6) { animation-delay: 0.30s; }

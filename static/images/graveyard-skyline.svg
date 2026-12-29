@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice">
+  <!-- Foreground cemetery silhouette: hill, headstones, crosses, a mausoleum,
+       an obelisk, a bare tree and an iron fence. Drawn for the Digital Graveyard theme. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121a22"/>
+      <stop offset="1" stop-color="#05080b"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <!-- rolling ground -->
+    <path d="M0 196 C 180 176 330 190 470 184 C 640 176 760 196 930 188 C 1100 180 1250 170 1400 182 C 1480 188 1550 186 1600 180 L1600 240 L0 240 Z"/>
+
+    <!-- bare tree (left) -->
+    <path d="M118 192 C 122 150 116 120 124 92 C 108 80 96 64 88 44 C 100 58 112 68 126 76 C 128 60 126 42 120 24 C 132 42 136 62 134 80 C 146 66 160 58 178 54 C 160 66 146 80 138 98 C 142 124 140 160 144 192 Z"/>
+    <path d="M124 92 C 104 96 88 92 70 82 C 88 88 104 88 122 84 Z"/>
+    <path d="M138 98 C 160 96 178 104 196 118 C 178 108 160 104 140 106 Z"/>
+
+    <!-- headstones row A -->
+    <path d="M210 192 v-34 a16 16 0 0 1 32 0 v34 z"/>
+    <path d="M262 192 v-24 a12 12 0 0 1 24 0 v24 z"/>
+    <rect x="300" y="160" width="6" height="32"/><rect x="290" y="168" width="26" height="6"/>
+    <path d="M336 192 v-40 a19 19 0 0 1 38 0 v40 z"/>
+    <path d="M396 190 v-22 l10 -10 l10 10 v22 z"/>
+
+    <!-- mausoleum -->
+    <path d="M470 186 v-58 h84 v58 z"/>
+    <path d="M460 130 l52 -34 l52 34 z"/>
+    <rect x="503" y="146" width="18" height="40" fill="#0b1015"/>
+    <rect x="476" y="134" width="6" height="52" fill="#0d1319"/>
+    <rect x="542" y="134" width="6" height="52" fill="#0d1319"/>
+    <rect x="509" y="78" width="6" height="22"/><rect x="502" y="84" width="20" height="5"/>
+
+    <!-- crosses & stones row B -->
+    <rect x="606" y="150" width="7" height="42"/><rect x="594" y="160" width="31" height="7"/>
+    <path d="M640 192 v-30 a14 14 0 0 1 28 0 v30 z"/>
+    <path d="M692 194 v-20 a10 10 0 0 1 20 0 v20 z"/>
+    <path d="M730 194 v-36 a17 17 0 0 1 34 0 v36 z"/>
+
+    <!-- obelisk -->
+    <path d="M800 192 l6 -96 l8 -12 l8 12 l6 96 z"/>
+    <rect x="794" y="184" width="40" height="10"/>
+
+    <!-- angel-ish monument -->
+    <path d="M880 190 v-28 h30 v28 z"/>
+    <circle cx="895" cy="142" r="8"/>
+    <path d="M884 162 c 2 -12 20 -12 22 0 z"/>
+    <path d="M884 154 c -16 -6 -22 -18 -20 -30 c 8 10 14 16 22 20 z"/>
+    <path d="M906 154 c 16 -6 22 -18 20 -30 c -8 10 -14 16 -22 20 z"/>
+
+    <!-- iron fence -->
+    <g>
+      <rect x="960" y="172" width="300" height="3"/>
+      <rect x="960" y="186" width="300" height="3"/>
+    </g>
+    <g>
+      <path d="M962 192 v-34 l3 -6 l3 6 v34 z"/><path d="M982 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1002 192 v-34 l3 -6 l3 6 v34 z"/><path d="M1022 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1042 192 v-34 l3 -6 l3 6 v34 z"/><path d="M1062 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1082 192 v-34 l3 -6 l3 6 v34 z"/><path d="M1102 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1122 192 v-34 l3 -6 l3 6 v34 z"/><path d="M1142 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1162 192 v-34 l3 -6 l3 6 v34 z"/><path d="M1182 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1202 192 v-34 l3 -6 l3 6 v34 z"/><path d="M1222 192 v-34 l3 -6 l3 6 v34 z"/>
+      <path d="M1242 192 v-34 l3 -6 l3 6 v34 z"/>
+    </g>
+
+    <!-- stones behind fence -->
+    <path d="M1290 186 v-30 a15 15 0 0 1 30 0 v30 z"/>
+    <rect x="1346" y="142" width="7" height="44"/><rect x="1334" y="152" width="31" height="7"/>
+    <path d="M1384 186 v-24 a12 12 0 0 1 24 0 v24 z"/>
+
+    <!-- bare tree (right) -->
+    <path d="M1490 186 C 1494 150 1488 118 1496 86 C 1478 74 1470 56 1466 36 C 1478 52 1490 62 1500 68 C 1500 48 1508 30 1520 16 C 1514 36 1512 54 1512 72 C 1526 58 1544 50 1566 50 C 1544 60 1526 74 1514 94 C 1516 124 1512 156 1516 186 Z"/>
+    <path d="M1498 104 C 1476 104 1458 96 1440 82 C 1460 92 1478 96 1498 96 Z"/>
+  </g>
+</svg>

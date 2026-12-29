@@ -1,0 +1,149 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/family_graves/my_family_grave_requests.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- ==================== SECTION: Page Heading ==================== -->
+    <section data-page-section="page-heading">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="mb-1">My Family Grave Requests</h3>
+                <p class="text-muted mb-0">
+                    View and manage your family grave requests.
+                </p>
+            </div>
+
+            <a href="{% url 'family_grave_request_create' %}"
+               class="btn btn-primary">
+                + New Request
+            </a>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Heading ==================== -->
+
+    <!-- ==================== SECTION: Flash Messages ==================== -->
+    <section data-page-section="flash-messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Flash Messages ==================== -->
+
+    <!-- ==================== SECTION: My Requests Table ==================== -->
+    <section data-page-section="requests-table">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+
+                {% if family_requests %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Family Name</th>
+                                    <th>Graves Requested</th>
+                                    <th>Preferred Section</th>
+                                    <th>Request Date</th>
+                                    <th>Status</th>
+                                    <th>Admin Note</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for request in family_requests %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ request.family_name }}</strong>
+                                        </td>
+
+                                        <td>{{ request.requested_graves }}</td>
+
+                                        <td>
+                                            {{ request.preferred_section|default:"Any Section" }}
+                                        </td>
+
+                                        <td>
+                                            {{ request.created_at|date:"d M Y" }}
+                                        </td>
+
+                                        <td>
+                                            {% if request.status == 'Pending' %}
+                                                <span class="badge bg-warning text-dark">
+                                                    Pending
+                                                </span>
+                                            {% elif request.status == 'Approved' %}
+                                                <span class="badge bg-success">
+                                                    Approved
+                                                </span>
+                                            {% elif request.status == 'Rejected' %}
+                                                <span class="badge bg-danger">
+                                                    Rejected
+                                                </span>
+                                            {% elif request.status == 'Cancelled' %}
+                                                <span class="badge bg-secondary">
+                                                    Cancelled
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">
+                                                    {{ request.status }}
+                                                </span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {{ request.admin_note|default:"—" }}
+                                        </td>
+
+                                        <td>
+                                            {% if request.status == 'Pending' %}
+                                                <form method="POST"
+                                                      action="{% url 'family_grave_request_cancel' request.pk %}"
+                                                      onsubmit="return confirm('Are you sure you want to cancel this request?');">
+                                                    {% csrf_token %}
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-danger">
+                                                        Cancel
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <span class="text-muted">—</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="text-center py-5">
+                        <h5>No Family Grave Requests Found</h5>
+                        <p class="text-muted">
+                            You have not submitted any family grave requests yet.
+                        </p>
+                        <a href="{% url 'family_grave_request_create' %}"
+                           class="btn btn-primary">
+                            Create Your First Request
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: My Requests Table ==================== -->
+
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Digital Graveyard Management System{% endblock %}</title>
+
+    <!-- Light / Dark mode: apply the saved choice before the page draws (light by default) -->
+    <script>
+        (function () {
+            var theme = 'light';
+            try { theme = localStorage.getItem('gy-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+    <!-- Fonts: Cinzel (engraved headings), Cormorant Garamond (epitaphs), Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Graveyard theme: global layer -->
+    <link rel="stylesheet" href="{% static 'css/global/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/ambient.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global/light-theme.css' %}">
+
+    <!-- Graveyard theme: layout layer -->
+    <link rel="stylesheet" href="{% static 'css/Auth/auth_base.css' %}">
+    <!-- Show the candle preloader only on the first page of a visit -->
+    <script>
+        try { if (!sessionStorage.getItem('gyVisited')) { document.documentElement.classList.add('gy-show-loader'); } } catch (e) {}
+    </script>
+
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- First-visit preloader (hidden by static/js/global/graveyard.js) -->
+    <div class="gy-preloader" aria-hidden="true">
+        <div class="gy-preloader-tomb"><span class="gy-preloader-flame"></span></div>
+        <div class="gy-preloader-text">Digital Graveyard</div>
+    </div>
+
+    <!-- ==================== SECTION: Auth Page Content ==================== -->
+    <section data-page-section="auth-main">
+        <main class="auth-wrapper">
+            {% block content %}{% endblock %}
+        </main>
+    </section>
+    <!-- ==================== END SECTION: Auth Page Content ==================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Graveyard ambient scene & animations -->
+<script src="{% static 'js/global/graveyard.js' %}" defer></script>
+<!-- Light / Dark mode switch -->
+<script src="{% static 'js/global/theme.js' %}" defer></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

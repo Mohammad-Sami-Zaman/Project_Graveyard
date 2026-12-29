@@ -1,0 +1,295 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/maintenance/maintenance_detail.css' %}">
+{% endblock %}
+
+{% block title %}Maintenance Request Details{% endblock %}
+{% block page_title %}Maintenance Request Details{% endblock %}
+
+
+
+{% block content %}
+<div class="container-fluid px-0">
+
+    <!-- ==================== SECTION: Page Heading ==================== -->
+    <section data-page-section="page-heading">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h4 class="fw-bold mb-1">
+                    Maintenance Request #{{ maintenance.pk }}
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Complete maintenance request information.
+                </p>
+            </div>
+
+            {% if is_admin %}
+                <a href="{% url 'admin_maintenance_list' %}"
+                   class="btn btn-outline-secondary">
+                    Back to Requests
+                </a>
+            {% else %}
+                <a href="{% url 'my_maintenance_requests' %}"
+                   class="btn btn-outline-secondary">
+                    Back to My Requests
+                </a>
+            {% endif %}
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Heading ==================== -->
+
+
+    <!-- ==================== SECTION: Flash Messages ==================== -->
+    <section data-page-section="flash-messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Flash Messages ==================== -->
+
+
+    <!-- ==================== SECTION: Request Information ==================== -->
+    <section data-page-section="request-info">
+        <!-- REQUEST INFORMATION -->
+        <div class="detail-card">
+
+            <h5 class="detail-heading">Request Information</h5>
+
+            <div class="detail-row">
+                <span class="detail-label">Request ID</span>
+                <span class="detail-value">#{{ maintenance.pk }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Category</span>
+                <span class="detail-value">
+                    {{ maintenance.get_category_display }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                <span class="detail-value">
+                    <span class="status-badge">
+                        {{ maintenance.get_status_display }}
+                    </span>
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Submitted</span>
+                <span class="detail-value">
+                    {{ maintenance.created_at|date:"d M Y, h:i A" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Last Updated</span>
+                <span class="detail-value">
+                    {{ maintenance.updated_at|date:"d M Y, h:i A" }}
+                </span>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Request Information ==================== -->
+
+
+    <!-- ==================== SECTION: Customer Information ==================== -->
+    <section data-page-section="customer-info">
+        <!-- CUSTOMER INFORMATION -->
+        <div class="detail-card">
+
+            <h5 class="detail-heading">Customer Information</h5>
+
+            <div class="detail-row">
+                <span class="detail-label">Username</span>
+                <span class="detail-value">
+                    {{ maintenance.customer.username }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value">
+                    {{ maintenance.customer.get_full_name|default:"Not provided" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Email</span>
+                <span class="detail-value">
+                    {{ maintenance.customer.email|default:"Not provided" }}
+                </span>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Customer Information ==================== -->
+
+
+    <!-- ==================== SECTION: Grave Information ==================== -->
+    <section data-page-section="grave-info">
+        <!-- GRAVE INFORMATION -->
+        <div class="detail-card">
+
+            <h5 class="detail-heading">Grave Information</h5>
+
+            <div class="detail-row">
+                <span class="detail-label">Grave ID</span>
+                <span class="detail-value">
+                    {{ maintenance.grave.grave_id }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Section</span>
+                <span class="detail-value">
+                    {{ maintenance.grave.section }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Row</span>
+                <span class="detail-value">
+                    {{ maintenance.grave.row }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Column</span>
+                <span class="detail-value">
+                    {{ maintenance.grave.column }}
+                </span>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Grave Information ==================== -->
+
+
+    <!-- ==================== SECTION: Problem Details ==================== -->
+    <section data-page-section="problem-details">
+        <!-- PROBLEM DETAILS -->
+        <div class="detail-card">
+
+            <h5 class="detail-heading">Maintenance Problem</h5>
+
+            <p class="text-muted mb-2">
+                Problem Description
+            </p>
+
+            <p class="mb-4">
+                {{ maintenance.description|linebreaksbr }}
+            </p>
+
+            {% if maintenance.image %}
+                <h6 class="fw-bold mb-3">Uploaded Problem Image</h6>
+
+                <a href="{{ maintenance.image.url }}" target="_blank">
+                    <img src="{{ maintenance.image.url }}"
+                         class="request-image"
+                         alt="Maintenance problem">
+                </a>
+            {% else %}
+                <p class="text-muted mb-0">
+                    No image uploaded.
+                </p>
+            {% endif %}
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Problem Details ==================== -->
+
+
+    <!-- ==================== SECTION: Admin Note ==================== -->
+    <section data-page-section="admin-note">
+        <!-- ADMIN NOTE -->
+        <div class="detail-card">
+
+            <h5 class="detail-heading">Admin Note</h5>
+
+            {% if maintenance.admin_note %}
+                <p class="mb-0">
+                    {{ maintenance.admin_note|linebreaksbr }}
+                </p>
+            {% else %}
+                <p class="text-muted mb-0">
+                    No admin note available.
+                </p>
+            {% endif %}
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Admin Note ==================== -->
+
+
+    <!-- ==================== SECTION: Admin Status Update Form ==================== -->
+    <section data-page-section="admin-update">
+        <!-- ADMIN STATUS UPDATE -->
+        {% if is_admin %}
+
+            <div class="detail-card">
+
+                <h5 class="detail-heading">
+                    Update Maintenance Request
+                </h5>
+
+                <form method="POST" class="admin-form">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Maintenance Status
+                        </label>
+
+                        <select name="status" class="form-select" required>
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}"
+                                    {% if maintenance.status == value %}
+                                        selected
+                                    {% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Admin Note
+                        </label>
+
+                        <textarea name="admin_note"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Write an update for the customer...">{{ maintenance.admin_note }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Update Request
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Admin Status Update Form ==================== -->
+
+</div>
+{% endblock %}

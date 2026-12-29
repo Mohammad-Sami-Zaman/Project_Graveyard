@@ -1,0 +1,93 @@
+/* ==========================================================================
+   family_graves/admin_family_grave_detail.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.detail-page {
+    padding: 25px 0 40px;
+    color: var(--gy-text);
+}
+
+.detail-header,
+.detail-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.14);
+}
+
+.detail-header {
+    border-left: 5px solid var(--gy-gold);
+}
+
+.detail-header h3,
+.detail-card h5 {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+.detail-label {
+    color: var(--gy-muted);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-weight: 600;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.grave-item {
+    display: inline-block;
+    background: var(--gy-surface-2);
+    color: var(--gy-text);
+    border: 1px solid var(--gy-border);
+    border-radius: 6px;
+    padding: 8px 13px;
+    margin: 4px;
+    font-weight: 600;
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.detail-header,
+.detail-card {
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.86), rgba(32, 38, 44, 0.9));
+    border-color: var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+}
+
+.detail-header {
+    border-left: 3px solid var(--gy-gold);
+}
+
+.detail-header h3,
+.detail-card h5 {
+    font-family: var(--gy-font-display);
+    color: #f1ece0;
+}
+
+.detail-label {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+/* each grave in the family plot is a little headstone chip */
+.grave-item {
+    border-radius: 40px 40px 8px 8px / 22px 22px 8px 8px;
+    background: linear-gradient(180deg, #3a4550, #222a32) !important;
+    border-color: rgba(212, 176, 106, 0.3) !important;
+    transition: transform var(--gy-mid) var(--gy-ease), box-shadow var(--gy-mid) ease;
+}
+
+.grave-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--gy-glow-gold);
+}

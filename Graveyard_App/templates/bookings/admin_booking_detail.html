@@ -1,0 +1,705 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bookings/admin_booking_detail.css' %}">
+{% endblock %}
+
+{% block title %}Booking #{{ booking.pk }}{% endblock %}
+{% block page_title %}Booking Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+
+    <!-- ==================== SECTION: Page Header ==================== -->
+    <section data-page-section="page-heading">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+            <div>
+                <h4 class="fw-bold mb-1">
+                    Booking #{{ booking.pk }}
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Submitted on {{ booking.created_at|date:"d M Y, H:i" }}
+                </p>
+            </div>
+
+            <a href="{% url 'booking_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Bookings
+            </a>
+
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Page Header ==================== -->
+
+
+    <!-- ==================== SECTION: Booking Status Badges ==================== -->
+    <section data-page-section="booking-status">
+
+        <div class="mb-4">
+
+            {% if booking.status == 'Pending' %}
+                <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+
+            {% elif booking.status == 'Approved' %}
+                <span class="badge bg-success px-3 py-2">Approved</span>
+
+            {% elif booking.status == 'Completed' %}
+                <span class="badge bg-primary px-3 py-2">Completed</span>
+
+            {% elif booking.status == 'Rejected' %}
+                <span class="badge bg-danger px-3 py-2">Rejected</span>
+
+            {% elif booking.status == 'Cancelled' %}
+                <span class="badge bg-secondary px-3 py-2">Cancelled</span>
+            {% endif %}
+
+
+            {% if booking.reservation_type == 'Future' %}
+
+                <span class="badge bg-info text-dark px-3 py-2 ms-1">
+                    Future Reservation
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-secondary px-3 py-2 ms-1">
+                    Regular Booking
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Booking Status Badges ==================== -->
+
+
+    <!-- ==================== SECTION: Booking Details ==================== -->
+    <section data-page-section="booking-details">
+
+        <div class="row g-4">
+
+            <!-- LEFT: BOOKING INFORMATION -->
+            <div class="col-lg-7">
+
+
+                <!-- ==================== SECTION: Customer Information ==================== -->
+                <section data-page-section="customer-info">
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-semibold">
+                                <i class="bi bi-person me-2"></i>
+                                Customer Information
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table table-borderless mb-0">
+
+                                <tr>
+                                    <td class="text-muted" width="35%">Customer</td>
+                                    <td class="fw-semibold">
+                                        {{ booking.customer.get_full_name|default:booking.customer.username }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Email</td>
+                                    <td>
+                                        {{ booking.customer.email|default:"No email" }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Phone</td>
+                                    <td>{{ booking.phone }}</td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- ==================== END SECTION: Customer Information ==================== -->
+
+
+                <!-- ==================== SECTION: Grave Information ==================== -->
+                <section data-page-section="grave-info">
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-semibold">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                Grave Information
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table table-borderless mb-0">
+
+                                <tr>
+                                    <td class="text-muted" width="35%">Grave ID</td>
+                                    <td class="fw-semibold">
+                                        {{ booking.grave.grave_id }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Section</td>
+                                    <td>{{ booking.grave.section }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Row</td>
+                                    <td>{{ booking.grave.row }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Column</td>
+                                    <td>{{ booking.grave.column }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Current Grave Status</td>
+                                    <td>
+                                        {% if booking.grave.status == 'Available' %}
+                                            <span class="badge bg-success">Available</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Occupied</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Reservation Type</td>
+                                    <td>
+                                        {% if booking.reservation_type == 'Future' %}
+                                            <span class="badge bg-info text-dark">
+                                                Future Reservation
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">
+                                                Regular Booking
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                                {% if booking.reservation_type == 'Future' %}
+                                    <tr>
+                                        <td class="text-muted">Reservation Expiry</td>
+                                        <td>
+                                            {{ booking.reservation_expiry|date:"d M Y"|default:"—" }}
+                                        </td>
+                                    </tr>
+                                {% endif %}
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- ==================== END SECTION: Grave Information ==================== -->
+
+
+                <!-- ==================== SECTION: Deceased Person Information ==================== -->
+                <section data-page-section="deceased-info">
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-semibold">
+                                <i class="bi bi-person-vcard me-2"></i>
+                                Deceased Person Information
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table table-borderless mb-0">
+
+                                <tr>
+                                    <td class="text-muted" width="35%">Full Name</td>
+                                    <td class="fw-semibold">
+                                        {{ booking.deceased_name }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Birth Date</td>
+                                    <td>
+                                        {{ booking.birth_date|date:"d M Y"|default:"—" }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Death Date</td>
+                                    <td>
+                                        {{ booking.death_date|date:"d M Y" }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Burial Date</td>
+                                    <td class="fw-semibold">
+                                        {{ booking.burial_date|date:"d M Y" }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Period</td>
+                                    <td>{{ booking.period_years }} year(s)</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Total Fee</td>
+                                    <td class="fw-bold text-success">
+                                        ৳{{ booking.total_fee }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="text-muted">Customer Notes</td>
+                                    <td>{{ booking.notes|default:"—" }}</td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- ==================== END SECTION: Deceased Person Information ==================== -->
+
+
+                <!-- ==================== SECTION: Uploaded Documents ==================== -->
+                <section data-page-section="booking-documents">
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-semibold">
+                                <i class="bi bi-file-earmark-text me-2"></i>
+                                Uploaded Documents
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            {% if booking.document or booking.extra_document %}
+
+                                <div class="row g-4">
+
+                                    <!-- MAIN DOCUMENT -->
+                                    {% if booking.document %}
+
+                                        <div class="col-12">
+
+                                            <p class="fw-semibold mb-2">
+                                                Main Document
+                                            </p>
+
+                                            {% with ext4=booking.document.name|lower|slice:"-4:" ext5=booking.document.name|lower|slice:"-5:" %}
+
+                                                {% if ext4 == ".jpg" or ext4 == ".png" or ext5 == ".jpeg" %}
+
+                                                    <a href="{% url 'booking_document' booking.pk 'main' %}"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer">
+
+                                                        <img
+                                                            src="{% url 'booking_document' booking.pk 'main' %}"
+                                                            class="booking-document-thumbnail"
+                                                            alt="Main uploaded document"
+                                                            title="Click to view full image">
+
+                                                    </a>
+
+                                                    <p class="text-muted small mt-2 mb-0">
+                                                        Click the image to view full size.
+                                                    </p>
+
+                                                {% else %}
+
+                                                    <a href="{% url 'booking_document' booking.pk 'main' %}"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer"
+                                                       class="btn btn-outline-primary btn-sm">
+
+                                                        <i class="bi bi-file-earmark-pdf me-1"></i>
+                                                        View Document
+
+                                                    </a>
+
+                                                {% endif %}
+
+                                            {% endwith %}
+
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <!-- EXTRA DOCUMENT -->
+                                    {% if booking.extra_document %}
+
+                                        <div class="col-12">
+
+                                            <p class="fw-semibold mb-2">
+                                                Extra Document
+                                            </p>
+
+                                            {% with ext4=booking.extra_document.name|lower|slice:"-4:" ext5=booking.extra_document.name|lower|slice:"-5:" %}
+
+                                                {% if ext4 == ".jpg" or ext4 == ".png" or ext5 == ".jpeg" %}
+
+                                                    <a href="{% url 'booking_document' booking.pk 'extra' %}"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer">
+
+                                                        <img
+                                                            src="{% url 'booking_document' booking.pk 'extra' %}"
+                                                            class="booking-document-thumbnail"
+                                                            alt="Extra uploaded document"
+                                                            title="Click to view full image">
+
+                                                    </a>
+
+                                                    <p class="text-muted small mt-2 mb-0">
+                                                        Click the image to view full size.
+                                                    </p>
+
+                                                {% else %}
+
+                                                    <a href="{% url 'booking_document' booking.pk 'extra' %}"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer"
+                                                       class="btn btn-outline-primary btn-sm">
+
+                                                        <i class="bi bi-file-earmark-pdf me-1"></i>
+                                                        View Document
+
+                                                    </a>
+
+                                                {% endif %}
+
+                                            {% endwith %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% else %}
+
+                                <p class="text-muted mb-0">
+                                    No document was uploaded with this booking.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- ==================== END SECTION: Uploaded Documents ==================== -->
+
+
+            </div>
+
+
+            <!-- RIGHT: ADMIN ACTIONS -->
+            <div class="col-lg-5">
+
+
+                <!-- ==================== SECTION: Admin Decision ==================== -->
+                <section data-page-section="admin-decision">
+
+                    {% if booking.status == 'Pending' %}
+
+                        <div class="card border-0 shadow-sm mb-4">
+
+                            <div class="card-header bg-white py-3">
+                                <h5 class="mb-0 fw-semibold">
+                                    <i class="bi bi-clipboard-check me-2"></i>
+                                    Admin Decision
+                                </h5>
+                            </div>
+
+                            <div class="card-body">
+
+                                {% if booking.reservation_type == 'Future' %}
+
+                                    <div class="alert alert-info small">
+
+                                        <strong>Future Reservation:</strong>
+
+                                        Approving this request will reserve the grave for
+                                        the selected future date. A burial record will
+                                        not be created until the reservation is completed.
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="alert alert-warning small">
+
+                                        <strong>Regular Booking:</strong>
+
+                                        Approving this request will create a deceased
+                                        person record and an active burial record.
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                {% if booking.reservation_type == 'Regular' and booking.grave.status != 'Available' %}
+
+                                    <div class="alert alert-danger small">
+                                        This grave is currently occupied.
+                                        Regular booking cannot be approved.
+                                    </div>
+
+                                {% endif %}
+
+
+                                <form method="post">
+
+                                    {% csrf_token %}
+
+                                    <label class="form-label fw-semibold">
+                                        Admin Note
+                                    </label>
+
+                                    <textarea
+                                        name="admin_note"
+                                        rows="4"
+                                        class="form-control mb-3"
+                                        placeholder="Write a note for the customer..."
+                                    ></textarea>
+
+
+                                    <div class="d-grid gap-2">
+
+                                        <button
+                                            type="submit"
+                                            formaction="{% url 'booking_approve' booking.pk %}"
+                                            class="btn btn-success"
+                                            {% if booking.reservation_type == 'Regular' and booking.grave.status != 'Available' %}
+                                                disabled
+                                            {% endif %}
+                                        >
+
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            Approve Booking
+
+                                        </button>
+
+
+                                        <button
+                                            type="submit"
+                                            formaction="{% url 'booking_reject' booking.pk %}"
+                                            class="btn btn-outline-danger"
+                                        >
+
+                                            <i class="bi bi-x-circle me-1"></i>
+                                            Reject Booking
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </section>
+                <!-- ==================== END SECTION: Admin Decision ==================== -->
+
+
+                <!-- ==================== SECTION: Future Reservation ==================== -->
+                <section data-page-section="future-reservation">
+
+                    {% if booking.status == 'Approved' and booking.reservation_type == 'Future' and not booking.burial %}
+
+                        <div class="card border-0 shadow-sm mb-4">
+
+                            <div class="card-header bg-white py-3">
+                                <h5 class="mb-0 fw-semibold">
+                                    <i class="bi bi-calendar-check me-2"></i>
+                                    Future Reservation
+                                </h5>
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="alert alert-info">
+
+                                    <strong>Reservation Approved</strong>
+
+                                    <p class="small mb-0 mt-2">
+                                        This grave is reserved for
+                                        {{ booking.burial_date|date:"d M Y" }}.
+                                        No burial record has been created yet.
+                                    </p>
+
+                                </div>
+
+
+                                {% if booking.burial_date <= today %}
+
+                                    <p class="small text-success">
+                                        The scheduled reservation date has arrived.
+                                        You can now complete this reservation.
+                                    </p>
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'reservation_complete' booking.pk %}"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="bi bi-check2-circle me-1"></i>
+                                            Complete Reservation
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <div class="text-center py-3">
+
+                                        <i class="bi bi-calendar-event fs-1 text-info"></i>
+
+                                        <h6 class="fw-bold mt-3">
+                                            {{ booking.burial_date|date:"d M Y" }}
+                                        </h6>
+
+                                        <p class="text-muted small mb-0">
+                                            Reservation completion will be available
+                                            on or after this date.
+                                        </p>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </section>
+                <!-- ==================== END SECTION: Future Reservation ==================== -->
+
+
+                <!-- ==================== SECTION: Booking Result ==================== -->
+                <section data-page-section="booking-result">
+
+                    {% if booking.status != 'Pending' %}
+
+                        <div class="card border-0 shadow-sm mb-4">
+
+                            <div class="card-header bg-white py-3">
+                                <h5 class="mb-0 fw-semibold">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    Booking Result
+                                </h5>
+                            </div>
+
+                            <div class="card-body">
+
+                                <p>
+                                    <strong>Status:</strong>
+
+                                    {% if booking.status == 'Approved' %}
+                                        <span class="badge bg-success">Approved</span>
+
+                                    {% elif booking.status == 'Completed' %}
+                                        <span class="badge bg-primary">Completed</span>
+
+                                    {% elif booking.status == 'Rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+
+                                    {% elif booking.status == 'Cancelled' %}
+                                        <span class="badge bg-secondary">Cancelled</span>
+                                    {% endif %}
+
+                                </p>
+
+
+                                <p>
+                                    <strong>Admin Note:</strong><br>
+                                    {{ booking.admin_note|default:"No admin note provided." }}
+                                </p>
+
+
+                                {% if booking.burial %}
+
+                                    <div class="alert alert-success small">
+                                        Burial record has been created successfully.
+                                    </div>
+
+                                    <a
+                                        href="{% url 'burial_detail' booking.burial.pk %}"
+                                        class="btn btn-outline-success w-100"
+                                    >
+                                        <i class="bi bi-box-arrow-up-right me-1"></i>
+                                        Open Burial Record
+                                    </a>
+
+
+                                {% elif booking.reservation_type == 'Future' and booking.status == 'Approved' %}
+
+                                    <div class="alert alert-info small mb-0">
+                                        Reservation is approved, but the burial record
+                                        has not been created yet.
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </section>
+                <!-- ==================== END SECTION: Booking Result ==================== -->
+
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Booking Details ==================== -->
+
+</div>
+{% endblock %}

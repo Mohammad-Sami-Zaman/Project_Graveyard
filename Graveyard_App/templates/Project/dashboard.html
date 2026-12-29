@@ -1,0 +1,621 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Project/dashboard.css' %}">
+{% endblock %}
+
+{% block title %}Admin Dashboard - Graveyard Management{% endblock %}
+
+{% block page_title %}Admin Dashboard{% endblock %}
+
+
+
+{% block content %}
+<div class="container-fluid py-3">
+
+    <!-- ==================== SECTION: Welcome ==================== -->
+    <section data-page-section="welcome">
+        <!-- Welcome -->
+        <div class="mb-4">
+            <h2 class="dashboard-heading">
+                Welcome, {{ request.user.first_name|default:request.user.username }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage graveyard records and monitor burial information.
+            </p>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Welcome ==================== -->
+
+
+    <!-- ==================== SECTION: Things that Need Attention ==================== -->
+    <section data-page-section="attention-alerts">
+        <!-- Things that need attention -->
+        {% if pending_bookings or overdue_burials or ending_soon %}
+        <div class="row g-3 mb-4">
+
+            {% if pending_bookings %}
+            <div class="col-md-4">
+                <a href="{% url 'booking_list' %}?status=Pending"
+                   class="alert alert-warning d-block mb-0 text-decoration-none">
+
+                    <strong>{{ pending_bookings }}</strong>
+                    booking request(s) waiting for review
+
+                </a>
+            </div>
+            {% endif %}
+
+
+            {% if overdue_burials %}
+            <div class="col-md-4">
+                <a href="{% url 'burial_list' %}"
+                   class="alert alert-danger d-block mb-0 text-decoration-none">
+
+                    <strong>{{ overdue_burials }}</strong>
+                    burial period(s) already ended
+
+                </a>
+            </div>
+            {% endif %}
+
+
+            {% if ending_soon %}
+            <div class="col-md-4">
+                <a href="{% url 'burial_list' %}"
+                   class="alert alert-info d-block mb-0 text-decoration-none">
+
+                    <strong>{{ ending_soon }}</strong>
+                    burial period(s) ending within 90 days
+
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Things that Need Attention ==================== -->
+
+
+    <!-- ==================== SECTION: Interactive Graveyard Map ==================== -->
+    <section data-page-section="graveyard-map">
+        <!-- Graveyard Map -->
+        <div class="map-section">
+
+            <!-- ==================== SECTION: Map Title and Legend ==================== -->
+            <section data-page-section="map-header">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+
+                    <div>
+                        <h4 class="section-title mb-1">
+                            Interactive Graveyard Map
+                        </h4>
+
+                        <p class="text-muted small mb-0">
+                            Select a grave to view its details.
+                        </p>
+                    </div>
+
+
+                    <!-- Map Legend -->
+                    <div class="map-legend">
+
+                        <span>
+                            <span class="legend-dot" style="background:var(--gy-moss);"></span>
+                            Available
+                        </span>
+
+                        <span>
+                            <span class="legend-dot" style="background:var(--gy-blood);"></span>
+                            Occupied
+                        </span>
+
+                        <span>
+                            <span class="legend-dot" style="background:var(--gy-ember);"></span>
+                            Booked
+                        </span>
+
+                        <span>
+                            <span class="legend-dot" style="background:var(--gy-spirit);"></span>
+                            Hover / Selected
+                        </span>
+
+                    </div>
+
+                </div>
+            </section>
+            <!-- ==================== END SECTION: Map Title and Legend ==================== -->
+
+
+            {% if grave_map %}
+
+                {% regroup grave_map by grave.section as section_list %}
+
+                <div class="row g-4">
+
+                    <!-- Grave Map -->
+                    <div class="col-xl-7">
+
+                        <!-- ==================== SECTION: Grave Map Grid ==================== -->
+                        <section data-page-section="map-grid">
+                            {% for section in section_list %}
+
+                                <div class="mb-4">
+
+                                    <h6 class="fw-bold mb-3">
+                                        Section {{ section.grouper|default:"Unassigned" }}
+                                    </h6>
+
+
+                                    <div class="grave-grid">
+
+                                        {% for item in section.list %}
+
+                                            <button
+                                                type="button"
+
+                                                class="grave-tile {% if item.map_status == 'Occupied' %}occupied{% elif item.map_status == 'Booked' %}booked{% else %}available{% endif %}"
+
+                                                data-grave-id="{{ item.grave.grave_id }}"
+
+                                                data-section="{{ item.grave.section }}"
+
+                                                data-row="{{ item.grave.row }}"
+
+                                                data-column="{{ item.grave.column }}"
+
+                                                data-status="{{ item.map_status }}"
+
+                                                data-person="{% if item.burial %}{{ item.burial.deceased_person.full_name }}{% endif %}"
+
+                                                data-birth="{% if item.burial and item.burial.deceased_person.birth_date %}{{ item.burial.deceased_person.birth_date|date:'d M Y' }}{% endif %}"
+
+                                                data-death="{% if item.burial %}{{ item.burial.deceased_person.death_date|date:'d M Y' }}{% endif %}"
+
+                                                data-burial-date="{% if item.burial %}{{ item.burial.burial_date|date:'d M Y' }}{% endif %}"
+
+                                                data-period="{% if item.burial %}{{ item.burial.period_years }}{% endif %}"
+
+                                                data-end-date="{% if item.burial %}{{ item.burial.end_date|date:'d M Y' }}{% endif %}"
+
+                                                data-remaining="{% if item.remaining_days != None %}{{ item.remaining_days }}{% endif %}"
+
+                                                data-notes="{{ item.grave.notes }}"
+
+                                                data-grave-pk="{{ item.grave.pk }}"
+
+                                                data-burial-pk="{% if item.burial %}{{ item.burial.pk }}{% endif %}"
+
+                                                onclick="showGraveDetails(this)">
+
+
+                                                <span class="grave-id">
+                                                    {{ item.grave.grave_id }}
+                                                </span>
+
+                                                <span class="grave-status">
+                                                    {{ item.map_status }}
+                                                </span>
+
+                                            </button>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+                        </section>
+                        <!-- ==================== END SECTION: Grave Map Grid ==================== -->
+
+                    </div>
+
+
+                    <!-- Selected Grave Details -->
+                    <div class="col-xl-5">
+
+                        <!-- ==================== SECTION: Selected Grave Details ==================== -->
+                        <section data-page-section="grave-details">
+                            <div class="details-card">
+
+                                <h5 class="fw-bold mb-3" id="detail-title">
+                                    Grave Details
+                                </h5>
+
+
+                                <p class="text-muted small" id="detail-placeholder">
+                                    Select a grave from the map to see its information here.
+                                </p>
+
+
+                                <div id="grave-details" style="display:none;">
+
+                                    <div class="row g-3">
+
+                                        <div class="col-6">
+                                            <div class="detail-label">Grave ID</div>
+                                            <div class="detail-value" id="detail-id">—</div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <div class="detail-label">Status</div>
+                                            <div class="detail-value" id="detail-status">—</div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <div class="detail-label">Section</div>
+                                            <div class="detail-value" id="detail-section">—</div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <div class="detail-label">Stored Row / Column</div>
+                                            <div class="detail-value" id="detail-position">—</div>
+                                        </div>
+
+                                    </div>
+
+
+                                    <hr>
+
+
+                                    <h6 class="fw-bold">
+                                        Deceased Person
+                                    </h6>
+
+                                    <p class="mb-1" id="detail-person">
+                                        No active burial record.
+                                    </p>
+
+                                    <p class="text-muted small mb-1" id="detail-birth"></p>
+
+                                    <p class="text-muted small mb-1" id="detail-death"></p>
+
+
+                                    <hr>
+
+
+                                    <h6 class="fw-bold">
+                                        Burial Information
+                                    </h6>
+
+                                    <p class="small mb-1" id="detail-burial-date"></p>
+
+                                    <p class="small mb-1" id="detail-period"></p>
+
+                                    <p class="small mb-1" id="detail-end-date"></p>
+
+                                    <p class="small mb-2" id="detail-remaining"></p>
+
+
+                                    <div class="detail-label">
+                                        Grave Notes
+                                    </div>
+
+                                    <p class="small" id="detail-notes">
+                                        None
+                                    </p>
+
+
+                                    <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                        <a href="#"
+                                           id="edit-grave-link"
+                                           class="btn btn-sm btn-outline-success">
+
+                                            Edit Grave
+
+                                        </a>
+
+
+                                        <a href="#"
+                                           id="edit-burial-link"
+                                           class="btn btn-sm btn-outline-primary"
+                                           style="display:none;">
+
+                                            Edit Burial
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </section>
+                        <!-- ==================== END SECTION: Selected Grave Details ==================== -->
+
+                    </div>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="text-center py-5">
+
+                    <h5>No graves have been added yet.</h5>
+
+                    <p class="text-muted">
+                        Add your first grave to start building the map.
+                    </p>
+
+                    <a href="{% url 'grave_create' %}" class="btn btn-success">
+                        Add First Grave
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Interactive Graveyard Map ==================== -->
+
+
+    <!-- ==================== SECTION: Dashboard Overview Statistics ==================== -->
+    <section data-page-section="statistics">
+        <!-- Dashboard Statistics -->
+        <div class="mb-3">
+
+            <h4 class="section-title">
+                Dashboard Overview
+            </h4>
+
+        </div>
+
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="stat-card">
+                    <div class="stat-label">Total Graves</div>
+                    <div class="stat-number">{{ total_graves }}</div>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="stat-card">
+                    <div class="stat-label">Available Graves</div>
+                    <div class="stat-number text-success">{{ available_graves }}</div>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="stat-card">
+                    <div class="stat-label">Occupied Graves</div>
+                    <div class="stat-number text-danger">{{ occupied_graves }}</div>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="stat-card">
+                    <div class="stat-label">Deceased People</div>
+                    <div class="stat-number">{{ total_deceased }}</div>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="stat-card">
+                    <div class="stat-label">Total Burials</div>
+                    <div class="stat-number">{{ total_burials }}</div>
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="stat-card">
+                    <div class="stat-label">Active Burials</div>
+                    <div class="stat-number">{{ active_burials }}</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Dashboard Overview Statistics ==================== -->
+
+
+    <!-- ==================== SECTION: Quick Actions ==================== -->
+    <section data-page-section="quick-actions">
+        <!-- Quick Actions -->
+        <div class="mb-3">
+
+            <h4 class="section-title">
+                Quick Actions
+            </h4>
+
+        </div>
+
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'deceased_create' %}" class="quick-action">
+                    <div class="fs-4 mb-2">＋</div>
+                    Add Deceased Person
+                    <div class="small text-muted mt-1">Create a person record</div>
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'grave_create' %}" class="quick-action">
+                    <div class="fs-4 mb-2">▦</div>
+                    Add Grave
+                    <div class="small text-muted mt-1">Register a new grave</div>
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'burial_create' %}" class="quick-action">
+                    <div class="fs-4 mb-2">＋</div>
+                    Add Burial Record
+                    <div class="small text-muted mt-1">Record a burial period</div>
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'burial_list' %}" class="quick-action">
+                    <div class="fs-4 mb-2">☷</div>
+                    View Burial Records
+                    <div class="small text-muted mt-1">Review existing records</div>
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'booking_list' %}" class="quick-action">
+                    <div class="fs-4 mb-2">✉</div>
+                    Booking Requests
+                    <div class="small text-muted mt-1">Approve or reject bookings</div>
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'burial_history' %}" class="quick-action">
+                    <div class="fs-4 mb-2">⌛</div>
+                    Burial History
+                    <div class="small text-muted mt-1">Old and archived burials</div>
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+                <a href="{% url 'payment_list' %}" class="quick-action">
+                    <div class="fs-4 mb-2">＄</div>
+                    Payments
+                    <div class="small text-muted mt-1">Money received</div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Quick Actions ==================== -->
+
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+
+    function setText(id, value) {
+        document.getElementById(id).textContent = value || '';
+    }
+
+
+    function showGraveDetails(button) {
+
+        document.querySelectorAll('.grave-tile').forEach(function(tile) {
+            tile.classList.remove('selected');
+        });
+
+        button.classList.add('selected');
+
+        const data = button.dataset;
+
+
+        setText('detail-title', 'Grave ' + data.graveId);
+
+        setText('detail-id', data.graveId);
+
+        setText('detail-status', data.status);
+
+        setText('detail-section', data.section || 'Not specified');
+
+        setText(
+            'detail-position',
+            (data.row || '—') + ' / ' + (data.column || '—')
+        );
+
+
+        setText('detail-person', data.person || 'No active burial record');
+
+        setText('detail-birth', data.birth ? 'Birth: ' + data.birth : '');
+
+        setText('detail-death', data.death ? 'Death: ' + data.death : '');
+
+
+        setText(
+            'detail-burial-date',
+            data.burialDate ? 'Burial date: ' + data.burialDate : ''
+        );
+
+        setText(
+            'detail-period',
+            data.period ? 'Burial period: ' + data.period + ' year(s)' : ''
+        );
+
+        setText(
+            'detail-end-date',
+            data.endDate ? 'End date: ' + data.endDate : ''
+        );
+
+
+        let remainingText = '';
+
+        if (data.remaining !== '') {
+
+            const days = Number(data.remaining);
+
+            if (days < 0) {
+                remainingText = Math.abs(days) + ' days past end date';
+            }
+
+            else if (days === 0) {
+                remainingText = 'Ends today';
+            }
+
+            else {
+                remainingText = days + ' days remaining';
+            }
+
+        }
+
+
+        setText('detail-remaining', remainingText);
+
+        setText('detail-notes', data.notes || 'No notes');
+
+
+        document.getElementById('detail-placeholder').style.display = 'none';
+
+        document.getElementById('grave-details').style.display = 'block';
+
+
+        document.getElementById('edit-grave-link').href =
+            '/graves/' + data.gravePk + '/edit/';
+
+
+        const burialLink = document.getElementById('edit-burial-link');
+
+
+        if (data.burialPk) {
+
+            burialLink.href = '/burials/' + data.burialPk + '/edit/';
+
+            burialLink.style.display = 'inline-block';
+
+        }
+
+        else {
+
+            burialLink.style.display = 'none';
+
+        }
+
+    }
+
+</script>
+{% endblock %}

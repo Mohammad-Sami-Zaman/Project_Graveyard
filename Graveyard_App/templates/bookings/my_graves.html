@@ -1,0 +1,70 @@
+{% extends 'Auth/auth_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bookings/my_graves.css' %}">
+{% endblock %}
+
+{% block title %}My Graves{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- ==================== SECTION: Page Heading ==================== -->
+    <section data-page-section="page-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="fw-bold mb-0">My Graves</h2>
+            <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+        </div>
+
+        <p class="text-muted">Graves created from your approved bookings.</p>
+    </section>
+    <!-- ==================== END SECTION: Page Heading ==================== -->
+
+    <!-- ==================== SECTION: My Graves Cards ==================== -->
+    <section data-page-section="graves-grid">
+        <div class="row g-3">
+            {% for b in bookings %}
+            {% with burial=b.burial %}
+            {% if burial %}
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold">{{ burial.deceased_person.full_name }}</h5>
+                        <p class="text-muted mb-2">Grave {{ burial.grave.grave_id }} &middot; Section {{ burial.grave.section }}</p>
+
+                        <table class="table table-sm table-borderless mb-0">
+                            <tr><td class="text-muted">Burial date</td><td>{{ burial.burial_date|date:"d M Y" }}</td></tr>
+                            <tr><td class="text-muted">Period ends</td><td>{{ burial.end_date|date:"d M Y" }}</td></tr>
+                            <tr>
+                                <td class="text-muted">Days left</td>
+                                <td>
+                                    {% if burial.status != 'Active' %}Closed
+                                    {% elif burial.days_left < 0 %}<span class="text-danger">Ended - please contact the office to renew</span>
+                                    {% else %}{{ burial.days_left }}{% endif %}
+                                </td>
+                            </tr>
+                            <tr><td class="text-muted">Total fee</td><td>{{ burial.fee }}</td></tr>
+                            <tr><td class="text-muted">Paid</td><td>{{ burial.total_paid }}</td></tr>
+                            <tr>
+                                <td class="text-muted">Balance</td>
+                                <td class="{% if burial.balance > 0 %}text-danger{% endif %} fw-bold">{{ burial.balance }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endwith %}
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No graves yet. Once the administration approves a booking, it appears here.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- ==================== END SECTION: My Graves Cards ==================== -->
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   deceased/deceased_form.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.deceased-form-heading {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+.deceased-form-subtitle {
+    color: var(--gy-muted);
+    font-size: 14px;
+}
+
+.deceased-form .form-label {
+    font-weight: 600;
+    color: var(--gy-text);
+}
+
+.deceased-form .form-control,
+.deceased-form .form-select {
+    border-radius: 9px;
+    border-color: var(--gy-border);
+    padding: 10px 12px;
+}
+
+.deceased-form .form-control:focus,
+.deceased-form .form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem hsla(152, 69%, 55%, 0.12);
+}
+
+.field-error {
+    color: hsl(354, 62%, 72%);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.section-heading {
+    color: hsl(152, 62%, 72%);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--gy-border);
+    padding-bottom: 9px;
+    margin: 22px 0 16px;
+}
+
+.section-description {
+    color: var(--gy-muted);
+    font-size: 13px;
+    margin-top: -8px;
+    margin-bottom: 16px;
+}
+
+.burial-info-box {
+    background: var(--gy-surface-2);
+    border: 1px solid var(--gy-border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.deceased-form-heading {
+    font-family: var(--gy-font-display);
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+.deceased-form-subtitle,
+.section-description {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 16px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+    letter-spacing: 0.06em;
+}
+
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 176, 106, 0.4), transparent);
+}
+
+/* the burial information box reads like an engraved plaque */
+.burial-info-box {
+    position: relative;
+    border: 1px solid rgba(212, 176, 106, 0.3);
+    border-left: 3px solid var(--gy-gold);
+    background: var(--gy-gold-tint);
+    border-radius: 12px;
+}
+
+/* photo preview: a cameo portrait */
+.deceased-form img {
+    border-radius: 50% !important;
+    border: 2px solid rgba(212, 176, 106, 0.5);
+    box-shadow: 0 0 22px rgba(212, 176, 106, 0.2);
+    filter: sepia(0.25) saturate(0.85);
+}

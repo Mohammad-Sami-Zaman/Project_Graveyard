@@ -1,0 +1,247 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/family_graves/admin_family_grave_approve.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <!-- ==================== SECTION: Request Information ==================== -->
+            <section data-page-section="request-info">
+                <!-- Request Information -->
+                <div class="card border-0 shadow-sm mb-4">
+
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0">Review Family Grave Request</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Customer</small>
+                                <h6>{{ family_request.customer.username }}</h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Family Name</small>
+                                <h6>{{ family_request.family_name }}</h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Graves Requested</small>
+                                <h6>{{ family_request.requested_graves }}</h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Preferred Section</small>
+                                <h6>
+                                    {{ family_request.preferred_section|default:"Any Section" }}
+                                </h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Contact Number</small>
+                                <h6>{{ family_request.contact_number }}</h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Submitted Date</small>
+                                <h6>{{ family_request.created_at|date:"d M Y" }}</h6>
+                            </div>
+
+                            <div class="col-12">
+                                <small class="text-muted">Customer Notes</small>
+                                <p>{{ family_request.notes|default:"No additional notes." }}</p>
+                            </div>
+
+                            <div class="col-12">
+                                <small class="text-muted">Current Status</small>
+                                <br>
+                                {% if family_request.status == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif family_request.status == 'Approved' %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% elif family_request.status == 'Rejected' %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ family_request.status }}</span>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <!-- ==================== END SECTION: Request Information ==================== -->
+
+
+            <!-- ==================== SECTION: Allocate Family Graves ==================== -->
+            <section data-page-section="allocate-graves">
+                <!-- Approve and Allocate -->
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-success text-white py-3">
+                        <h5 class="mb-0">Allocate Family Graves</h5>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        {% if family_request.status == 'Pending' %}
+
+                            <p class="text-muted">
+                                Select exactly
+                                <strong>{{ family_request.requested_graves }}</strong>
+                                available graves for this family.
+                            </p>
+
+                            <div class="alert alert-info">
+                                Available graves: {{ available_grave_count }}
+                            </div>
+
+                            <!-- ==================== SECTION: Approve and Allocate Form ==================== -->
+                            <section data-page-section="approve-form">
+                                <form method="POST"
+                                      action="{% url 'admin_family_grave_approve' family_request.pk %}">
+                                    {% csrf_token %}
+
+                                    {% if form.non_field_errors %}
+                                        <div class="alert alert-danger">
+                                            {{ form.non_field_errors }}
+                                        </div>
+                                    {% endif %}
+
+                                    {% if form.errors %}
+                                        <div class="alert alert-danger">
+                                            <strong>Please correct the following errors:</strong>
+                                            {{ form.errors }}
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="mb-4">
+
+                                        <label class="form-label fw-semibold">
+                                            Select Available Graves
+                                        </label>
+
+                                        {{ form.graves }}
+
+                                        {% for error in form.graves.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ error }}
+                                            </div>
+                                        {% endfor %}
+
+                                        <small class="text-muted">
+                                            Select exactly {{ family_request.requested_graves }}
+                                            grave(s). You can select multiple graves.
+                                        </small>
+
+                                    </div>
+
+                                    <div class="mb-4">
+
+                                        <label class="form-label fw-semibold">
+                                            Admin Note
+                                        </label>
+
+                                        {{ form.admin_note }}
+
+                                        {% for error in form.admin_note.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ error }}
+                                            </div>
+                                        {% endfor %}
+
+                                    </div>
+
+                                    <div class="alert alert-warning">
+                                        Please verify the selected grave IDs before approval.
+                                        Once approved, the selected graves will be allocated
+                                        to this family group.
+                                    </div>
+
+                                    <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                                        <a href="{% url 'admin_family_grave_requests' %}"
+                                           class="btn btn-outline-secondary">
+                                            Back
+                                        </a>
+
+                                        <button type="submit"
+                                                name="approve"
+                                                class="btn btn-success">
+                                            <i class="bi bi-check-circle"></i>
+                                            Approve & Allocate Graves
+                                        </button>
+
+                                    </div>
+
+                                </form>
+                            </section>
+                            <!-- ==================== END SECTION: Approve and Allocate Form ==================== -->
+
+                            <hr class="my-4">
+
+                            <!-- ==================== SECTION: Reject Request Form ==================== -->
+                            <section data-page-section="reject-form">
+                                <!-- Reject Request -->
+                                <form method="POST"
+                                      action="{% url 'admin_family_grave_reject' family_request.pk %}"
+                                      onsubmit="return confirm('Are you sure you want to reject this request?');">
+
+                                    {% csrf_token %}
+
+                                    <label class="form-label fw-semibold">
+                                        Rejection Note
+                                    </label>
+
+                                    <textarea name="admin_note"
+                                              class="form-control mb-3"
+                                              rows="3"
+                                              placeholder="Enter the reason for rejection..."
+                                              required></textarea>
+
+                                    <button type="submit" class="btn btn-outline-danger">
+                                        <i class="bi bi-x-circle"></i>
+                                        Reject Request
+                                    </button>
+
+                                </form>
+                            </section>
+                            <!-- ==================== END SECTION: Reject Request Form ==================== -->
+
+                        {% else %}
+
+                            <div class="alert alert-info mb-0">
+                                This request has already been {{ family_request.status|lower }}.
+                                It cannot be approved or rejected again.
+                            </div>
+
+                            <a href="{% url 'admin_family_grave_requests' %}"
+                               class="btn btn-outline-secondary mt-3">
+                                Back to Requests
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+                </div>
+            </section>
+            <!-- ==================== END SECTION: Allocate Family Graves ==================== -->
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

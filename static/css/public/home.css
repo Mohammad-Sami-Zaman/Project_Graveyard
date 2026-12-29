@@ -1,0 +1,420 @@
+/* ==========================================================================
+   public/home.html - public landing page: hero, about, services,
+   how it works, map call to action and contact.
+   ========================================================================== */
+
+
+/* ---------- Shared section look ---------- */
+.public-section {
+    padding: 70px 0;
+    scroll-margin-top: 80px;
+}
+
+.section-eyebrow,
+.hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gy-gold);
+}
+
+.section-heading {
+    font-family: var(--gy-font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 36px);
+    letter-spacing: 0.04em;
+    color: #f4ead2;
+    margin-bottom: 16px;
+}
+
+.section-text {
+    color: var(--gy-text-soft);
+    line-height: 1.75;
+    font-size: 16px;
+}
+
+.section-intro {
+    max-width: 720px;
+}
+
+.service-lock-inline {
+    color: var(--gy-ember);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ---------- Hero ---------- */
+.public-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0 max(23vw, 260px);
+}
+
+/* Real photo of a Muslim graveyard (see static/images/muslim-graveyard-hero_CREDIT.txt).
+   It sits at the bottom of the hero behind the content, is darkened to match
+   the night theme, and fades into the sky so the moon, stars and fireflies of
+   the background animation stay visible above it. */
+.public-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(21, 24, 28, 0.82) 0%, rgba(21, 24, 28, 0.6) 40%, rgba(7, 10, 14, 0.12) 65%, rgba(7, 10, 14, 0.3) 100%),
+        linear-gradient(180deg, rgba(7, 10, 14, 0.45) 0%, rgba(7, 10, 14, 0.05) 70%, rgba(7, 10, 14, 0.3) 100%),
+        url("../../images/muslim-graveyard-hero.jpg") center 70% / cover no-repeat;
+    filter: saturate(0.85) brightness(0.95);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 12%, #000 42%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, transparent 12%, #000 42%, #000 90%, transparent 100%);
+    animation: gy-fade-in 1.6s ease both;
+}
+
+.public-hero > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-family: var(--gy-font-display);
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    color: #f4ead2;
+    text-shadow: 0 0 30px rgba(212, 176, 106, 0.18);
+    margin-bottom: 20px;
+    animation: gy-fade-up 1s var(--gy-ease) both;
+}
+
+.hero-text {
+    font-family: var(--gy-font-serif);
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--gy-text-soft);
+    max-width: 620px;
+    margin-bottom: 28px;
+    animation: gy-fade-up 1s var(--gy-ease) 0.15s both;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    animation: gy-fade-up 1s var(--gy-ease) 0.3s both;
+}
+
+.hero-note {
+    margin-top: 22px;
+    color: var(--gy-muted);
+    font-size: 15px;
+}
+
+.hero-note a {
+    color: var(--gy-gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-note a:hover {
+    text-decoration: underline;
+}
+
+/* headstone-shaped stats panel */
+.hero-stone {
+    position: relative;
+    padding: 40px 30px 30px;
+    border-radius: 200px 200px 20px 20px / 110px 110px 20px 20px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 176, 106, 0.10), transparent 60%),
+        linear-gradient(180deg, rgba(54, 64, 74, 0.92), rgba(32, 38, 44, 0.94));
+    border: 1px solid var(--gy-border-strong);
+    box-shadow: var(--gy-shadow-lg), 0 0 80px rgba(143, 193, 232, 0.06);
+    text-align: center;
+    animation: gy-tomb-rise 1.2s var(--gy-ease) both;
+}
+
+.hero-stone-title {
+    font-family: var(--gy-font-display);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--gy-gold);
+    margin: 18px 0 22px;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.hero-stat {
+    padding: 16px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--gy-border);
+}
+
+.hero-stat-value {
+    display: block;
+    font-family: var(--gy-font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gy-text);
+}
+
+.hero-stat-label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gy-muted);
+}
+
+.hero-stat.available .hero-stat-value { color: var(--gy-moss); }
+.hero-stat.booked .hero-stat-value    { color: var(--gy-ember); }
+.hero-stat.occupied .hero-stat-value  { color: var(--gy-blood); }
+
+.hero-stone-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--gy-gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-stone-link:hover {
+    color: #ecd08f;
+}
+
+
+/* ---------- About cards ---------- */
+.about-card,
+.contact-card,
+.step-card,
+.service-card {
+    height: 100%;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    box-shadow: var(--gy-shadow);
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease, box-shadow var(--gy-mid) ease;
+}
+
+.about-card:hover,
+.contact-card:hover,
+.step-card:hover,
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 176, 106, 0.35);
+    box-shadow: var(--gy-glow-gold), var(--gy-shadow);
+}
+
+.about-card i,
+.contact-card i {
+    font-size: 26px;
+    color: var(--gy-gold);
+}
+
+.about-card h3,
+.contact-card h3 {
+    font-family: var(--gy-font-display);
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--gy-text);
+    margin: 12px 0 8px;
+}
+
+.about-card p,
+.contact-card p {
+    color: var(--gy-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-card {
+    text-align: center;
+}
+
+.contact-card a {
+    color: var(--gy-gold);
+    text-decoration: none;
+    word-break: break-word;
+}
+
+
+/* ---------- Service cards ---------- */
+.service-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50% 50% 10px 10px;
+    font-size: 22px;
+    color: var(--gy-gold);
+    background: var(--gy-gold-tint);
+    border: 1px solid rgba(212, 176, 106, 0.3);
+}
+
+.service-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.service-badge.locked {
+    color: var(--gy-ember);
+    background: var(--gy-ember-tint);
+    border: 1px solid rgba(240, 162, 74, 0.3);
+}
+
+.service-badge.open {
+    color: var(--gy-moss);
+    background: var(--gy-moss-tint);
+    border: 1px solid rgba(127, 191, 152, 0.3);
+}
+
+.service-title {
+    font-family: var(--gy-font-display);
+    font-size: 19px;
+    letter-spacing: 0.03em;
+    color: #f4ead2;
+    margin-bottom: 10px;
+}
+
+.service-text {
+    color: var(--gy-text-soft);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.service-requirements {
+    margin: 6px 0 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed var(--gy-border-strong);
+    flex-grow: 1;
+}
+
+.service-requirements-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gy-muted);
+    margin-bottom: 8px;
+}
+
+.service-requirements ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--gy-text-soft);
+    font-size: 14px;
+}
+
+.service-requirements li {
+    margin-bottom: 4px;
+}
+
+.service-button {
+    margin-top: auto;
+}
+
+
+/* ---------- How it works ---------- */
+.step-card {
+    text-align: center;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-family: var(--gy-font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1408;
+    background: var(--gy-gold);
+    box-shadow: var(--gy-glow-gold);
+    margin-bottom: 14px;
+}
+
+.step-title {
+    font-family: var(--gy-font-display);
+    font-size: 17px;
+    color: var(--gy-text);
+    margin-bottom: 8px;
+}
+
+.step-text {
+    color: var(--gy-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ---------- Map call to action ---------- */
+.map-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 36px 40px;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(127, 191, 152, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(54, 64, 74, 0.9), rgba(32, 38, 44, 0.92));
+    border: 1px solid rgba(212, 176, 106, 0.3);
+    box-shadow: var(--gy-shadow-lg);
+}
+
+.map-cta-title {
+    font-family: var(--gy-font-display);
+    font-size: 24px;
+    color: #f4ead2;
+    margin-bottom: 8px;
+}
+
+.map-cta-text {
+    color: var(--gy-text-soft);
+    margin: 0;
+    max-width: 620px;
+}
+
+@media (max-width: 575px) {
+    .public-section {
+        padding: 50px 0;
+    }
+
+    .map-cta {
+        padding: 28px 24px;
+    }
+}

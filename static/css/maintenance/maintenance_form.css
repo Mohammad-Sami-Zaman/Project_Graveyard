@@ -1,0 +1,348 @@
+
+/* ==========================================================================
+   GRAVE MAINTENANCE FORM
+   Light Mode and Dark Mode
+   ========================================================================== */
+
+
+/* =========================================================
+   PAGE WRAPPER
+========================================================= */
+
+.maintenance-wrapper {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HEADER BANNER - COMMON STYLING
+========================================================= */
+
+.maintenance-header {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 28px;
+    padding-bottom: 40px !important;
+    margin-bottom: 25px;
+
+    border: 1px solid var(--gy-border-strong);
+    box-shadow: var(--gy-shadow-lg);
+}
+
+.maintenance-header h4 {
+    font-family: var(--gy-font-display);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.maintenance-header p {
+    margin-bottom: 0;
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 16px;
+}
+
+.maintenance-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30px;
+
+    background: url("../../images/graveyard-skyline.svg")
+        bottom center / auto 100% repeat-x;
+
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   LIGHT MODE HEADER
+   Soft Sage Green + Dark Text
+
+   Supports both:
+   data-theme="light"
+   data-bs-theme="light"
+========================================================= */
+
+:is(
+    html[data-theme="light"],
+    html[data-bs-theme="light"]
+) .maintenance-wrapper .maintenance-header {
+    background-color: #EAF0E5 !important;
+
+    background-image:
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(255, 255, 255, 0.65),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #EAF0E5,
+            #DCE7D6
+        ) !important;
+
+    color: #202B21 !important;
+
+    border: 1px solid #C8D4C1 !important;
+
+    box-shadow: 0 5px 20px rgba(40, 65, 40, 0.08) !important;
+}
+
+:is(
+    html[data-theme="light"],
+    html[data-bs-theme="light"]
+) .maintenance-wrapper .maintenance-header h4 {
+    color: #202B21 !important;
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+:is(
+    html[data-theme="light"],
+    html[data-bs-theme="light"]
+) .maintenance-wrapper .maintenance-header p {
+    color: #465747 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+:is(
+    html[data-theme="light"],
+    html[data-bs-theme="light"]
+) .maintenance-wrapper .maintenance-header i {
+    color: #344B36 !important;
+}
+
+:is(
+    html[data-theme="light"],
+    html[data-bs-theme="light"]
+) .maintenance-wrapper .maintenance-header::after {
+    opacity: 0.22;
+}
+
+
+/* =========================================================
+   DARK MODE HEADER
+   Deep Navy + Cream Text
+
+   Supports both:
+   data-theme="dark"
+   data-bs-theme="dark"
+========================================================= */
+
+:is(
+    html[data-theme="dark"],
+    html[data-bs-theme="dark"]
+) .maintenance-wrapper .maintenance-header {
+    background-color: #24303B !important;
+
+    background-image:
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(143, 193, 232, 0.16),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #24303B,
+            #151C23
+        ) !important;
+
+    color: #f4ead2 !important;
+
+    border: 1px solid var(--gy-border-strong) !important;
+    box-shadow: var(--gy-shadow-lg) !important;
+}
+
+:is(
+    html[data-theme="dark"],
+    html[data-bs-theme="dark"]
+) .maintenance-wrapper .maintenance-header h4 {
+    color: #f4ead2 !important;
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+:is(
+    html[data-theme="dark"],
+    html[data-bs-theme="dark"]
+) .maintenance-wrapper .maintenance-header p {
+    color: #d0d5da !important;
+    opacity: 1 !important;
+}
+
+:is(
+    html[data-theme="dark"],
+    html[data-bs-theme="dark"]
+) .maintenance-wrapper .maintenance-header i {
+    color: #e0bf7a !important;
+}
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.maintenance-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: var(--gy-shadow);
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================================================
+   FORM LABELS
+========================================================= */
+
+.form-label {
+    font-weight: 600;
+    color: var(--gy-text);
+    margin-bottom: 8px;
+}
+
+.required-mark {
+    color: var(--gy-blood);
+}
+
+
+/* =========================================================
+   FORM INPUTS
+========================================================= */
+
+.maintenance-card .form-control,
+.maintenance-card .form-select {
+    border-radius: 8px;
+    padding: 11px 13px;
+    border-color: var(--gy-border);
+    background-color: var(--gy-surface);
+    color: var(--gy-text);
+}
+
+.maintenance-card .form-control:focus,
+.maintenance-card .form-select:focus {
+    border-color: var(--gy-gold-strong);
+    box-shadow: 0 0 0 0.2rem hsla(150, 32%, 55%, 0.12);
+}
+
+
+/* =========================================================
+   HELP TEXT
+========================================================= */
+
+.help-text {
+    font-size: 13px;
+    color: var(--gy-muted);
+    margin-top: 6px;
+}
+
+
+/* =========================================================
+   INFORMATION BOX
+========================================================= */
+
+.info-box {
+    background: var(--gy-gold-tint);
+    border-left: 4px solid var(--gy-gold);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    color: var(--gy-text);
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.btn-submit {
+    background: linear-gradient(
+        180deg,
+        #e0bf7a,
+        var(--gy-gold) 55%,
+        var(--gy-gold-strong)
+    );
+
+    color: #1a1408;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+
+    transition:
+        box-shadow var(--gy-mid) ease,
+        transform var(--gy-fast) ease;
+}
+
+.btn-submit:hover {
+    color: #1a1408;
+    box-shadow: 0 0 24px rgba(212, 176, 106, 0.35);
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.btn-cancel {
+    background: var(--gy-surface-2);
+    border: 1px solid var(--gy-border-strong);
+    color: var(--gy-text);
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-cancel:hover {
+    background: hsla(135, 25%, 50%, 0.18);
+    color: var(--gy-text);
+}
+
+
+/* =========================================================
+   FORM ERRORS
+========================================================= */
+
+.errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    padding-left: 18px;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .maintenance-card {
+        padding: 18px;
+    }
+
+    .maintenance-header {
+        padding: 20px;
+        padding-bottom: 35px !important;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions a,
+    .form-actions button {
+        width: 100%;
+        text-align: center;
+    }
+
+}

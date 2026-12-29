@@ -1,0 +1,156 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/maintenance/my_maintenance_requests.css' %}">
+{% endblock %}
+
+{% block title %}My Maintenance Requests{% endblock %}
+
+{% block page_title %}My Maintenance Requests{% endblock %}
+
+
+
+{% block content %}
+<div class="container-fluid px-0 maintenance-page">
+
+    <!-- ==================== SECTION: Page Heading ==================== -->
+    <section data-page-section="page-heading">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">My Maintenance Requests</h4>
+                <p class="text-muted mb-0">
+                    View and track your grave maintenance requests.
+                </p>
+            </div>
+
+            <a href="{% url 'maintenance_request_create' %}"
+               class="btn btn-success">
+                + New Maintenance Request
+            </a>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Heading ==================== -->
+
+
+    <!-- ==================== SECTION: Flash Messages ==================== -->
+    <section data-page-section="flash-messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Flash Messages ==================== -->
+
+
+    <!-- ==================== SECTION: Maintenance Request Cards ==================== -->
+    <section data-page-section="requests-list">
+        {% if maintenance_requests %}
+
+            <div class="mb-3 text-muted">
+                Total Requests: <strong>{{ maintenance_requests|length }}</strong>
+            </div>
+
+            {% for item in maintenance_requests %}
+
+                <div class="request-card">
+
+                    <div class="request-header">
+                        <div>
+                            <h5 class="request-title">
+                                Maintenance Request #{{ item.pk }}
+                            </h5>
+                            <small class="text-muted">
+                                Submitted: {{ item.created_at|date:"d M Y, h:i A" }}
+                            </small>
+                        </div>
+
+                        <span class="status-badge
+                            {% if item.status == 'Pending' %}status-pending
+                            {% elif item.status == 'Approved' %}status-approved
+                            {% elif item.status == 'In Progress' %}status-in-progress
+                            {% elif item.status == 'Completed' %}status-completed
+                            {% elif item.status == 'Rejected' %}status-rejected
+                            {% endif %}">
+                            {{ item.status }}
+                        </span>
+                    </div>
+
+                    <hr>
+
+                    <div class="request-info">
+                        <strong>Grave:</strong>
+                        {{ item.grave.grave_id }}
+                    </div>
+
+                    <div class="request-info">
+                        <strong>Section:</strong>
+                        {{ item.grave.section }}
+                    </div>
+
+                    <div class="request-info">
+                        <strong>Category:</strong>
+                        {{ item.get_category_display }}
+                    </div>
+
+                    <div class="request-info">
+                        <strong>Description:</strong>
+                        <p class="mb-0 mt-1">{{ item.description }}</p>
+                    </div>
+
+                    {% if item.image %}
+                        <div>
+                            <strong>Uploaded Image:</strong><br>
+                            <a href="{{ item.image.url }}" target="_blank">
+                                <img src="{{ item.image.url }}"
+                                     class="request-image"
+                                     alt="Maintenance request image">
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    {% if item.admin_note %}
+                        <div class="alert alert-light border mt-3 mb-0">
+                            <strong>Admin Note:</strong>
+                            <p class="mb-0">{{ item.admin_note }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div class="text-muted mt-3">
+                        <small>
+                            Last Updated:
+                            {{ item.updated_at|date:"d M Y, h:i A" }}
+                        </small>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <h5>No Maintenance Requests Found</h5>
+                <p class="text-muted">
+                    You have not submitted any maintenance requests yet.
+                </p>
+
+                <a href="{% url 'maintenance_request_create' %}"
+                   class="btn btn-success mt-2">
+                    Submit Your First Request
+                </a>
+            </div>
+
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Maintenance Request Cards ==================== -->
+
+</div>
+{% endblock %}

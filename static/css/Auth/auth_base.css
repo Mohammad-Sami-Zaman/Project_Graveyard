@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Auth/auth_base.html - shell for login, register and the customer portal.
+   Centered content floating above the moonlit cemetery.
+   ========================================================================== */
+
+body {
+    min-height: 100vh;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 15px 200px;
+}
+
+/* ---------- The auth card: a headstone-shaped slab ---------- */
+.auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    padding: 44px 40px 38px;
+    border-radius: 220px 220px 22px 22px / 120px 120px 22px 22px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 176, 106, 0.10), transparent 60%),
+        linear-gradient(180deg, rgba(54, 64, 74, 0.92), rgba(32, 38, 44, 0.94));
+    border: 1px solid var(--gy-border-strong);
+    box-shadow:
+        var(--gy-shadow-lg),
+        0 0 80px rgba(143, 193, 232, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: gy-tomb-rise 1.2s var(--gy-ease) both;
+}
+
+/* weathered stone grain */
+.auth-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* animated gilded rim */
+.auth-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent 20%, rgba(212, 176, 106, 0.75), transparent 45%, transparent 70%, rgba(143, 193, 232, 0.5), transparent 95%);
+    background-size: 300% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gy-border-trace 9s linear infinite;
+    pointer-events: none;
+}
+
+.auth-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-title {
+    font-family: var(--gy-font-display);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f4ead2;
+    animation: gy-text-glow 5s ease-in-out infinite;
+}
+
+.auth-card .text-muted {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 16px;
+}
+
+.form-control,
+.form-select {
+    min-height: 50px;
+    border-radius: 12px;
+}
+
+.btn-auth {
+    min-height: 50px;
+    border-radius: 12px;
+    font-family: var(--gy-font-display);
+    font-weight: 700 !important;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.auth-link {
+    color: var(--gy-gold) !important;
+}
+
+.auth-link:hover {
+    color: #ecd08f !important;
+    text-shadow: 0 0 12px rgba(212, 176, 106, 0.5);
+}
+
+/* emblem above the title (the original ⚘ flower) */
+.auth-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--gy-gold);
+    background: radial-gradient(circle, rgba(212, 176, 106, 0.18), transparent 70%);
+    border: 1px solid rgba(212, 176, 106, 0.35);
+    animation: gy-float 5s var(--gy-ease-soft) infinite, gy-candle-glow 3.5s ease-in-out infinite;
+}
+
+@media (max-width: 575px) {
+    .auth-card {
+        padding: 36px 22px 28px;
+        border-radius: 140px 140px 18px 18px / 80px 80px 18px 18px;
+    }
+}

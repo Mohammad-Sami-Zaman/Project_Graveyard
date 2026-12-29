@@ -1,0 +1,488 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}Customer Dashboard | Graveyard Management{% endblock %}
+
+{% block page_title %}Customer Dashboard{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Project/customer_dashboard.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container customer-dashboard">
+
+    <!-- =====================================================
+         WELCOME PANEL
+    ====================================================== -->
+
+    <section data-page-section="welcome" class="welcome-panel">
+
+        <h1>
+            Welcome,
+
+            {% if request.user.first_name %}
+                {{ request.user.first_name }}
+            {% else %}
+                {{ request.user.username }}
+            {% endif %}
+
+        </h1>
+
+        <p class="muted mb-0">
+            Welcome to the Digital Graveyard Management System.
+            You can explore grave availability, locate registered graves,
+            and view available public burial information from this dashboard.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         GRAVE STATISTICS
+    ====================================================== -->
+
+    <section data-page-section="statistics" class="stats-grid">
+
+        <!-- Total Graves -->
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Total Graves
+            </span>
+
+            <strong class="stat-number">
+                {{ total_graves }}
+            </strong>
+
+            <p class="muted mt-2 mb-0">
+                Total graves registered in the system.
+            </p>
+
+        </div>
+
+
+        <!-- Available Graves -->
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Available Graves
+            </span>
+
+            <strong class="stat-number available">
+                {{ available_graves }}
+            </strong>
+
+            <p class="muted mt-2 mb-0">
+                Graves currently marked as available.
+            </p>
+
+        </div>
+
+
+        <!-- Occupied Graves -->
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Occupied Graves
+            </span>
+
+            <strong class="stat-number occupied">
+                {{ occupied_graves }}
+            </strong>
+
+            <p class="muted mt-2 mb-0">
+                Graves currently marked as occupied.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FIND A GRAVE SEARCH
+    ====================================================== -->
+
+    <section data-page-section="grave-search" class="content-panel">
+
+        <h2 class="panel-title">
+            Find a Grave
+        </h2>
+
+        <p class="muted">
+            Search using a deceased person's name, grave ID, or section.
+            For example, you can search for GR-A01 or Section A.
+        </p>
+
+        <form
+            method="get"
+            action="{% url 'customer_grave_search' %}"
+            class="search-form"
+        >
+
+            <input
+                type="search"
+                name="q"
+                class="search-input"
+                placeholder="Enter name, grave ID, or section..."
+                aria-label="Search for a grave"
+                required
+            >
+
+            <button type="submit" class="btn-green">
+
+                <span aria-hidden="true">⌕</span>
+
+                Search Graves
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================================
+         EXPLORE THE GRAVEYARD / CUSTOMER ACTIONS
+    ====================================================== -->
+
+    <section data-page-section="quick-actions" class="content-panel">
+
+        <h2 class="panel-title">
+            Explore the Graveyard
+        </h2>
+
+        <p class="muted">
+            Use these options to find grave locations, check availability,
+            manage bookings, and submit service requests.
+        </p>
+
+
+        <div class="action-grid">
+
+
+            <!-- =============================================
+                 INTERACTIVE GRAVEYARD MAP
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    🗺️
+                </div>
+
+                <h3>
+                    Interactive Graveyard Map
+                </h3>
+
+                <p>
+                    Browse graves by section. Select a grave to see its
+                    availability and public burial details.
+                </p>
+
+                <a href="{% url 'customer_graveyard' %}" class="btn-green">
+                    View Graveyard Map
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 GRAVE SEARCH
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    🔎
+                </div>
+
+                <h3>
+                    Search Grave Records
+                </h3>
+
+                <p>
+                    Find a registered grave using a person's name,
+                    grave identification number, or section.
+                </p>
+
+                <a href="{% url 'customer_grave_search' %}" class="btn-outline">
+                    Open Grave Search
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 BOOK A GRAVE
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    📝
+                </div>
+
+                <h3>
+                    Book a Grave
+                </h3>
+
+                <p>
+                    Send a request for an available grave. The administration
+                    will approve or reject it.
+                </p>
+
+                <a href="{% url 'booking_create' %}" class="btn-green">
+                    Book a Grave
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 MY BOOKINGS
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    📋
+                </div>
+
+                <h3>
+                    My Bookings
+                </h3>
+
+                <p>
+                    Follow your requests.
+
+                    {% if pending_bookings %}
+                        You have <strong>{{ pending_bookings }}</strong> pending.
+                    {% endif %}
+
+                </p>
+
+                <a href="{% url 'my_bookings' %}" class="btn-outline">
+                    View My Bookings
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 MY GRAVES
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    🪦
+                </div>
+
+                <h3>
+                    My Graves
+                </h3>
+
+                <p>
+                    See your approved graves, burial period and fees.
+                </p>
+
+                <a href="{% url 'my_graves' %}" class="btn-outline">
+                    View My Graves
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 FAMILY GRAVE REQUEST
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    👨‍👩‍👧‍👦
+                </div>
+
+                <h3>
+                    Request Family Graves
+                </h3>
+
+                <p>
+                    Request multiple graves for your family in a preferred
+                    section. The administration will review your request
+                    and allocate suitable graves.
+                </p>
+
+                <a href="{% url 'family_grave_request_create' %}" class="btn-green">
+
+                    <i class="bi bi-people-fill"></i>
+
+                    Submit Family Request
+
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 MY FAMILY GRAVE REQUESTS
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    📋
+                </div>
+
+                <h3>
+                    My Family Grave Requests
+                </h3>
+
+                <p>
+                    Track your family grave requests, check approval status,
+                    and view the grave IDs allocated by the administration.
+                </p>
+
+                <a href="{% url 'my_family_grave_requests' %}" class="btn-outline">
+
+                    <i class="bi bi-list-check"></i>
+
+                    View Family Requests
+
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 REQUEST GRAVE MAINTENANCE
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    🛠️
+                </div>
+
+                <h3>
+                    Request Grave Maintenance
+                </h3>
+
+                <p>
+                    Submit a maintenance request for your registered grave.
+                    You can request cleaning, grass cutting, repair and other services.
+                </p>
+
+                <a href="{% url 'maintenance_request_create' %}" class="btn-green">
+
+                    <i class="bi bi-tools"></i>
+
+                    Request Maintenance
+
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 MY MAINTENANCE REQUESTS
+            ============================================== -->
+
+            <div class="action-card">
+
+                <div class="action-icon" aria-hidden="true">
+                    📑
+                </div>
+
+                <h3>
+                    My Maintenance Requests
+                </h3>
+
+                <p>
+                    View your submitted maintenance requests and check
+                    their current status and administrator feedback.
+                </p>
+
+                <a href="{% url 'my_maintenance_requests' %}" class="btn-outline">
+
+                    <i class="bi bi-list-check"></i>
+
+                    View My Requests
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT THIS PORTAL
+    ====================================================== -->
+
+    <section data-page-section="portal-info" class="content-panel">
+
+        <h2 class="panel-title">
+            About This Portal
+        </h2>
+
+        <p class="muted">
+            This portal provides customers with an overview of graveyard
+            availability and access to selected public grave information.
+        </p>
+
+        <ul class="information-list">
+
+            <li>
+                Check the number of available and occupied graves.
+            </li>
+
+            <li>
+                Browse registered grave locations by section.
+            </li>
+
+            <li>
+                Search for deceased persons using public records.
+            </li>
+
+            <li>
+                View burial dates and burial period information when available.
+            </li>
+
+            <li>
+                Submit and track grave maintenance requests.
+            </li>
+
+            <li>
+                Request multiple graves for family use.
+            </li>
+
+            <li>
+                Track family grave requests and allocated grave IDs.
+            </li>
+
+        </ul>
+
+        <p class="muted mb-0">
+            For corrections, burial record assistance, or other inquiries,
+            please contact the graveyard administration.
+        </p>
+
+    </section>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+
+{% extends 'master/base-form.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/graves/grave_form.css' %}">
+{% endblock %}
+
+{% block title %}
+    {% if grave %}Edit Grave{% else %}Add New Grave{% endif %}
+{% endblock %}
+
+{% block form_width %}form-wide{% endblock %}
+
+{% block navbar_action %}
+    <a href="{% url 'grave_list' %}" class="btn btn-outline-success btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>
+        Back to Graves
+    </a>
+{% endblock %}
+
+{% block form_content %}
+<!-- ==================== SECTION: Form Heading ==================== -->
+<section data-page-section="form-heading">
+    <div class="text-center mb-4">
+        <div class="mb-3">
+            {% if grave %}
+                <i class="bi bi-pencil-square text-success" style="font-size: 2.5rem;"></i>
+            {% else %}
+                <i class="bi bi-geo-alt text-success" style="font-size: 2.5rem;"></i>
+            {% endif %}
+        </div>
+
+        <h3 class="fw-bold">
+            {% if grave %}Edit Grave{% else %}Add New Grave{% endif %}
+        </h3>
+
+        <p class="text-muted">
+            {% if grave %}
+                Update the grave's location and details.
+            {% else %}
+                Enter the location and details of the new grave.
+            {% endif %}
+        </p>
+    </div>
+</section>
+<!-- ==================== END SECTION: Form Heading ==================== -->
+
+<!-- ==================== SECTION: Grave Form ==================== -->
+<section data-page-section="grave-form">
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label for="{{ form.grave_id.id_for_label }}" class="form-label fw-semibold">
+                    Grave ID
+                </label>
+                {{ form.grave_id }}
+                {% for error in form.grave_id.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6">
+                <label for="{{ form.section.id_for_label }}" class="form-label fw-semibold">
+                    Section
+                </label>
+                {{ form.section }}
+                {% for error in form.section.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6">
+                <label for="{{ form.row.id_for_label }}" class="form-label fw-semibold">
+                    Row
+                </label>
+                {{ form.row }}
+                {% for error in form.row.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6">
+                <label for="{{ form.column.id_for_label }}" class="form-label fw-semibold">
+                    Column
+                </label>
+                {{ form.column }}
+                {% for error in form.column.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <!-- Price per year -->
+            <div class="col-md-6">
+                <label for="{{ form.price_per_year.id_for_label }}" class="form-label fw-semibold">
+                    Price per Year
+                </label>
+
+                {{ form.price_per_year }}
+
+                {% for error in form.price_per_year.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-12">
+                <label for="{{ form.status.id_for_label }}" class="form-label fw-semibold">
+                    Status
+                </label>
+                {{ form.status }}
+                {% for error in form.status.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+                <div class="form-text">
+                    Grave availability should match its active burial records.
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label for="{{ form.notes.id_for_label }}" class="form-label fw-semibold">
+                    Notes (Optional)
+                </label>
+                {{ form.notes }}
+                {% for error in form.notes.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <button type="submit" class="btn btn-success flex-fill">
+                <i class="bi bi-check-circle me-1"></i>
+                {% if grave %}Update Grave{% else %}Save Grave{% endif %}
+            </button>
+
+            <a href="{% url 'grave_list' %}" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </div>
+    </form>
+</section>
+<!-- ==================== END SECTION: Grave Form ==================== -->
+{% endblock %}

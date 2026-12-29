@@ -1,0 +1,35 @@
+/* ==========================================================================
+   graves/grave_history.html
+   ========================================================================== */
+/* Grave history */
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* page title engraved with a soft glow */
+[data-page-section] > h1,
+[data-page-section] h2.fw-bold,
+[data-page-section] h3.fw-bold,
+[data-page-section] h4.fw-bold {
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+/* first column (IDs / names) reads like an inscription */
+.table tbody td:first-child {
+    font-weight: 600;
+    color: #f1ece0;
+}
+
+/* search / filter bars */
+form .form-control[type="search"],
+form input[name="q"],
+form input[name="search"] {
+    padding-left: 14px;
+}
+
+.table .btn-sm {
+    transition: transform var(--gy-fast) ease;
+}
+
+.table .btn-sm:hover {
+    transform: translateY(-2px);
+}

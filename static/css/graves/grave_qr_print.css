@@ -1,0 +1,50 @@
+/* ==========================================================================
+   graves/grave_qr_print.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .card,
+    .card * {
+        visibility: visible;
+    }
+
+    .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    button,
+    a {
+        display: none !important;
+    }
+
+    img {
+        width: 250px !important;
+        height: 250px !important;
+    }
+
+}
+
+/* ---------- Graveyard enhancements (screen only - print stays clean) ---------- */
+
+@media screen {
+    .card img {
+        padding: 12px;
+        background: #f6f1df;               /* QR codes need a light background to scan */
+        border-radius: 12px;
+        box-shadow: 0 0 0 1px rgba(212, 176, 106, 0.5), 0 0 40px rgba(212, 176, 106, 0.2);
+        animation: gy-candle-glow 3.5s ease-in-out infinite;
+    }
+}

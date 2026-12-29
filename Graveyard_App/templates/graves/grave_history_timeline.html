@@ -1,0 +1,232 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/graves/grave_history_timeline.css' %}">
+{% endblock %}
+
+{% block title %}Digital Grave History Timeline{% endblock %}
+
+{% block page_title %}Digital Grave History Timeline{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-0">
+
+    <!-- ==================== SECTION: Page Header ==================== -->
+    <section data-page-section="page-heading">
+        <!-- Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Digital Grave History Timeline</h4>
+                <p class="text-muted mb-0">
+                    Complete historical records of this grave.
+                </p>
+            </div>
+
+            <a href="{% url 'grave_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Graves
+            </a>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Header ==================== -->
+
+    <!-- ==================== SECTION: Grave Information ==================== -->
+    <section data-page-section="grave-info">
+        <!-- Grave Information -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                    <div>
+                        <h4 class="fw-bold mb-2">
+                            Grave ID: {{ grave.grave_id }}
+                        </h4>
+
+                        <div class="text-muted">
+                            Section: {{ grave.section }}
+                            <span class="mx-2">|</span>
+                            Row: {{ grave.row }}
+                            <span class="mx-2">|</span>
+                            Column: {{ grave.column }}
+                        </div>
+                    </div>
+
+                    <div>
+                        {% if grave.status == 'Occupied' %}
+                            <span class="badge rounded-pill text-bg-danger px-3 py-2">
+                                Occupied
+                            </span>
+                        {% else %}
+                            <span class="badge rounded-pill text-bg-success px-3 py-2">
+                                Available
+                            </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Grave Information ==================== -->
+
+    <!-- ==================== SECTION: Statistics Cards ==================== -->
+    <section data-page-section="statistics">
+        <!-- Statistics -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4 col-xl-2">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Total Events</div>
+                        <h3 class="fw-bold mb-0">{{ total_events }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Burials</div>
+                        <h3 class="fw-bold text-primary mb-0">{{ total_burials }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Payments</div>
+                        <h3 class="fw-bold text-success mb-0">{{ total_payments }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Renewals</div>
+                        <h3 class="fw-bold text-warning mb-0">{{ total_renewals }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Bookings</div>
+                        <h3 class="fw-bold text-info mb-0">{{ total_bookings }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-xl-2">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Total Paid</div>
+                        <h5 class="fw-bold text-success mb-0 mt-2">
+                            {{ total_paid }}
+                        </h5>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Statistics Cards ==================== -->
+
+    <!-- ==================== SECTION: History Timeline ==================== -->
+    <section data-page-section="timeline">
+        <!-- Timeline -->
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Complete Grave History
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                {% if timeline_events %}
+
+                    <div class="timeline">
+
+                        {% for event in timeline_events %}
+
+                            <div class="timeline-item">
+
+                                <div class="timeline-icon bg-{{ event.color }}">
+                                    <i class="bi {{ event.icon }}"></i>
+                                </div>
+
+                                <div class="timeline-content">
+
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+
+                                        <h6 class="fw-bold mb-0">
+                                            {{ event.title }}
+                                        </h6>
+
+                                        <span class="badge text-bg-light border">
+                                            {{ event.event_type }}
+                                        </span>
+
+                                    </div>
+
+                                    <div class="text-muted small mb-2">
+                                        <i class="bi bi-calendar3 me-1"></i>
+                                        {{ event.event_date|date:"d M Y" }}
+                                    </div>
+
+                                    <p class="mb-2">
+                                        {{ event.description }}
+                                    </p>
+
+                                    {% if event.details %}
+                                        <ul class="small text-muted mb-0">
+                                            {% for detail in event.details %}
+                                                <li>{{ detail }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="text-center py-5">
+                        <i class="bi bi-clock-history display-4 text-muted"></i>
+
+                        <h5 class="mt-3 fw-semibold">
+                            No History Available
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            No burial, payment, renewal or booking records
+                            have been found for this grave.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: History Timeline ==================== -->
+
+</div>
+
+
+{% endblock %}

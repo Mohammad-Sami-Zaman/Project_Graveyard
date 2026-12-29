@@ -1,0 +1,289 @@
+
+{% with current_url=request.resolver_match.url_name %}
+
+{% if user.is_authenticated %}
+
+    <!-- =====================================================
+         ADMIN NAVIGATION
+    ====================================================== -->
+    {% if user.role == 'Admin' %}
+
+        <!-- MAIN MENU -->
+        <section data-page-section="nav-main-menu">
+            <div class="sidebar-label">Main Menu</div>
+
+            <nav class="nav flex-column">
+                <a href="{% url 'dashboard' %}"
+                   class="nav-link {% if current_url == 'dashboard' %}active{% endif %}">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </nav>
+        </section>
+
+        <!-- STAFF MANAGEMENT -->
+        <section data-page-section="nav-staff-management">
+            <div class="sidebar-label">Staff Management</div>
+
+            <nav class="nav flex-column">
+
+                <a href="{% url 'staff_create' %}"
+                   class="nav-link {% if current_url == 'staff_create' %}active{% endif %}">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Add Staff</span>
+                </a>
+
+                <a href="{% url 'staff_list' %}"
+                   class="nav-link {% if current_url == 'staff_list' %}active{% endif %}">
+                    <i class="bi bi-people"></i>
+                    <span>Staff List</span>
+                </a>
+
+                <a href="{% url 'admin_task_management' %}"
+                   class="nav-link {% if current_url == 'admin_task_management' %}active{% endif %}">
+                    <i class="bi bi-list-task"></i>
+                    <span>Task Management</span>
+                </a>
+
+                <!-- SALARY MANAGEMENT -->
+                <a href="{% url 'staff_salary_management' %}"
+                   class="nav-link {% if current_url == 'staff_salary_management' or current_url == 'staff_salary_update' %}active{% endif %}">
+                    <i class="bi bi-wallet2"></i>
+                    <span>Salary Management</span>
+                </a>
+
+                <a href="{% url 'staff_payment_management' %}"
+                   class="nav-link {% if current_url == 'staff_payment_management' %}active{% endif %}">
+                    <i class="bi bi-cash-stack"></i>
+                    <span>Staff Payments</span>
+                </a>
+
+                <a href="{% url 'staff_payment_history' %}"
+                   class="nav-link {% if current_url == 'staff_payment_history' %}active{% endif %}">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Salary Payment History</span>
+                </a>
+
+            </nav>
+        </section>
+
+        <!-- RECORD MANAGEMENT -->
+        <section data-page-section="nav-record-management">
+            <div class="sidebar-label">Record Management</div>
+
+            <nav class="nav flex-column">
+
+                <a href="{% url 'deceased_list' %}"
+                   class="nav-link {% if current_url == 'deceased_list' or current_url == 'deceased_create' or current_url == 'deceased_update' %}active{% endif %}">
+                    <i class="bi bi-people"></i>
+                    <span>Departed People</span>
+                </a>
+
+                <a href="{% url 'grave_list' %}"
+                   class="nav-link {% if current_url == 'grave_list' or current_url == 'grave_create' or current_url == 'grave_update' or current_url == 'grave_history' or current_url == 'grave_history_timeline' %}active{% endif %}">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>Graves</span>
+                </a>
+
+                <a href="{% url 'burial_list' %}"
+                   class="nav-link {% if current_url == 'burial_list' or current_url == 'burial_create' or current_url == 'burial_update' %}active{% endif %}">
+                    <i class="bi bi-journal-text"></i>
+                    <span>Burial Records</span>
+                </a>
+
+                <a href="{% url 'burial_history' %}"
+                   class="nav-link {% if current_url == 'burial_history' or current_url == 'burial_detail' or current_url == 'burial_renew' or current_url == 'burial_archive' %}active{% endif %}">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Burial History</span>
+                </a>
+
+            </nav>
+        </section>
+
+        <!-- SERVICE MANAGEMENT -->
+        <section data-page-section="nav-service">
+            <div class="sidebar-label">Service Management</div>
+
+            <nav class="nav flex-column">
+
+                <a href="{% url 'booking_list' %}"
+                   class="nav-link {% if current_url == 'booking_list' or current_url == 'booking_detail' or current_url == 'booking_approve' or current_url == 'booking_reject' or current_url == 'booking_cancel' or current_url == 'booking_delete' or current_url == 'reservation_complete' %}active{% endif %}">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Bookings</span>
+                </a>
+
+                <a href="{% url 'admin_family_grave_requests' %}"
+                   class="nav-link {% if current_url == 'admin_family_grave_requests' or current_url == 'admin_family_grave_approve' or current_url == 'admin_family_grave_reject' or current_url == 'admin_family_grave_detail' %}active{% endif %}">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Family Grave Requests</span>
+                </a>
+
+                <a href="{% url 'payment_list' %}"
+                   class="nav-link {% if current_url == 'payment_list' or current_url == 'payment_create' %}active{% endif %}">
+                    <i class="bi bi-cash-coin"></i>
+                    <span>Payments</span>
+                </a>
+
+                <a href="{% url 'admin_maintenance_list' %}"
+                   class="nav-link {% if current_url == 'admin_maintenance_list' or current_url == 'admin_maintenance_detail' or current_url == 'admin_maintenance_delete' %}active{% endif %}">
+                    <i class="bi bi-tools"></i>
+                    <span>Maintenance Requests</span>
+                </a>
+
+            </nav>
+        </section>
+
+
+    <!-- =====================================================
+         STAFF NAVIGATION
+    ====================================================== -->
+    {% elif user.role == 'Staff' %}
+
+        <section data-page-section="nav-staff-main">
+            <div class="sidebar-label">Staff Menu</div>
+
+            <nav class="nav flex-column">
+
+                <a href="{% url 'staff_dashboard' %}"
+                   class="nav-link {% if current_url == 'staff_dashboard' %}active{% endif %}">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>My Dashboard</span>
+                </a>
+
+                <a href="{% url 'admin_task_management' %}"
+                   class="nav-link {% if current_url == 'admin_task_management' %}active{% endif %}">
+                    <i class="bi bi-list-task"></i>
+                    <span>Task Management</span>
+                </a>
+
+                <!-- MY SALARY -->
+                <a href="{% url 'staff_salary_history' %}"
+                   class="nav-link {% if current_url == 'staff_salary_history' %}active{% endif %}">
+                    <i class="bi bi-wallet2"></i>
+                    <span>My Salary History</span>
+                </a>
+
+            </nav>
+        </section>
+
+
+    <!-- =====================================================
+         CUSTOMER NAVIGATION
+    ====================================================== -->
+    {% elif user.role == 'Customer' %}
+
+        <section data-page-section="nav-customer-main">
+            <div class="sidebar-label">Customer Menu</div>
+
+            <nav class="nav flex-column">
+
+                <a href="{% url 'customer_dashboard' %}"
+                   class="nav-link {% if current_url == 'customer_dashboard' %}active{% endif %}">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>My Dashboard</span>
+                </a>
+
+                <a href="{% url 'customer_graveyard' %}"
+                   class="nav-link {% if current_url == 'customer_graveyard' or current_url == 'customer_grave_search' %}active{% endif %}">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>Browse Graves</span>
+                </a>
+
+                <a href="{% url 'my_graves' %}"
+                   class="nav-link {% if current_url == 'my_graves' %}active{% endif %}">
+                    <i class="bi bi-bookmark-check"></i>
+                    <span>My Graves</span>
+                </a>
+
+            </nav>
+        </section>
+
+        <!-- CUSTOMER SERVICES -->
+        <section data-page-section="nav-customer-services">
+            <div class="sidebar-label">My Services</div>
+
+            <nav class="nav flex-column">
+
+                <a href="{% url 'booking_create' %}"
+                   class="nav-link {% if current_url == 'booking_create' %}active{% endif %}">
+                    <i class="bi bi-calendar-plus"></i>
+                    <span>Book a Grave</span>
+                </a>
+
+                <a href="{% url 'my_bookings' %}"
+                   class="nav-link {% if current_url == 'my_bookings' or current_url == 'customer_booking_cancel' %}active{% endif %}">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>My Bookings</span>
+                </a>
+
+                <a href="{% url 'my_family_grave_requests' %}"
+                   class="nav-link {% if current_url == 'my_family_grave_requests' or current_url == 'customer_family_grave_detail' or current_url == 'family_grave_request_cancel' %}active{% endif %}">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Family Grave Requests</span>
+                </a>
+
+                <a href="{% url 'family_grave_request_create' %}"
+                   class="nav-link {% if current_url == 'family_grave_request_create' %}active{% endif %}">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Request Family Graves</span>
+                </a>
+
+                <a href="{% url 'my_maintenance_requests' %}"
+                   class="nav-link {% if current_url == 'my_maintenance_requests' or current_url == 'customer_maintenance_detail' %}active{% endif %}">
+                    <i class="bi bi-tools"></i>
+                    <span>My Maintenance Requests</span>
+                </a>
+
+                <a href="{% url 'maintenance_request_create' %}"
+                   class="nav-link {% if current_url == 'maintenance_request_create' %}active{% endif %}">
+                    <i class="bi bi-wrench-adjustable"></i>
+                    <span>Request Maintenance</span>
+                </a>
+
+            </nav>
+        </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         ACCOUNT / LOGOUT
+    ====================================================== -->
+    <section data-page-section="nav-account">
+        <div class="sidebar-label">Account</div>
+
+        <nav class="nav flex-column">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="nav-link border-0 bg-transparent w-100 text-start">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </nav>
+    </section>
+
+{% else %}
+
+    <!-- GUEST NAVIGATION -->
+    <section data-page-section="nav-guest">
+        <div class="sidebar-label">Account</div>
+
+        <nav class="nav flex-column">
+            <a href="{% url 'login' %}" class="nav-link">
+                <i class="bi bi-box-arrow-in-right"></i>
+                <span>Login</span>
+            </a>
+
+            <a href="{% url 'register' %}" class="nav-link">
+                <i class="bi bi-person-plus"></i>
+                <span>Register</span>
+            </a>
+        </nav>
+    </section>
+
+{% endif %}
+
+{% endwith %}

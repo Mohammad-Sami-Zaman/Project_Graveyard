@@ -1,0 +1,473 @@
+
+{% extends 'Auth/auth_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bookings/booking_form.css' %}">
+{% endblock %}
+
+{% block title %}Book a Grave{% endblock %}
+
+{% block content %}
+
+<div class="container py-4" style="max-width: 760px;">
+
+    <!-- ==================== SECTION: Page Heading ==================== -->
+    <section data-page-section="page-heading">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h2 class="fw-bold mb-0">Book a Grave</h2>
+
+            <a href="{% url 'customer_dashboard' %}"
+               class="btn btn-outline-secondary btn-sm">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Page Heading ==================== -->
+
+
+    <!-- ==================== SECTION: Flash Messages ==================== -->
+    <section data-page-section="flash-messages">
+        {% include 'master/messages.html' %}
+    </section>
+    <!-- ==================== END SECTION: Flash Messages ==================== -->
+
+
+    <!-- ==================== SECTION: Booking Form Card ==================== -->
+    <section data-page-section="booking-form">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <p class="text-muted">
+                    Fill in the details below. The administration will check your
+                    request and approve or reject it.
+                </p>
+
+                <form method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="row g-3">
+
+                        {% for field in form %}
+
+                            {% if field.name != 'period_years' and field.name != 'period_option' and field.name != 'custom_years' %}
+
+                                <div class="{% if field.name == 'grave' or field.name == 'deceased_name' or field.name == 'notes' or field.name == 'document_type' or field.name == 'document' or field.name == 'extra_document' %}col-12{% else %}col-md-6{% endif %}">
+
+                                    <label for="{{ field.id_for_label }}"
+                                           class="form-label fw-semibold">
+                                        {{ field.label }}
+                                    </label>
+
+
+                                    {% if field.name == 'document_type' %}
+
+                                        <p class="text-muted small mb-2">
+                                            <i class="bi bi-shield-lock me-1"></i>
+
+                                            Please attach a document about the deceased person,
+                                            such as the NID, birth certificate or death certificate.
+
+                                            Only the administration can see it.
+                                        </p>
+
+                                    {% endif %}
+
+
+                                    {{ field }}
+
+
+                                    <!-- MAIN DOCUMENT PREVIEW -->
+                                    {% if field.name == 'document' %}
+
+                                        <div id="document-preview-container"
+                                             class="booking-preview-container mt-3"
+                                             style="display: none;">
+
+                                            <p class="small fw-semibold mb-2">
+                                                Document Preview
+                                            </p>
+
+                                            <a id="document-preview-link"
+                                               href="#"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+
+                                                <img id="document-preview-image"
+                                                     src=""
+                                                     class="booking-form-preview-image"
+                                                     alt="Uploaded document preview">
+
+                                            </a>
+
+                                            <p class="text-muted small mt-2 mb-0">
+                                                Click the image to view full size.
+                                            </p>
+
+                                        </div>
+
+                                        <div id="document-pdf-message"
+                                             class="small text-muted mt-2"
+                                             style="display: none;">
+                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                            PDF document selected.
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <!-- EXTRA DOCUMENT PREVIEW -->
+                                    {% if field.name == 'extra_document' %}
+
+                                        <div id="extra-document-preview-container"
+                                             class="booking-preview-container mt-3"
+                                             style="display: none;">
+
+                                            <p class="small fw-semibold mb-2">
+                                                Extra Document Preview
+                                            </p>
+
+                                            <a id="extra-document-preview-link"
+                                               href="#"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+
+                                                <img id="extra-document-preview-image"
+                                                     src=""
+                                                     class="booking-form-preview-image"
+                                                     alt="Extra uploaded document preview">
+
+                                            </a>
+
+                                            <p class="text-muted small mt-2 mb-0">
+                                                Click the image to view full size.
+                                            </p>
+
+                                        </div>
+
+                                        <div id="extra-document-pdf-message"
+                                             class="small text-muted mt-2"
+                                             style="display: none;">
+                                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                                            PDF document selected.
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    {% if field.help_text %}
+                                        <div class="form-text">
+                                            {{ field.help_text }}
+                                        </div>
+                                    {% endif %}
+
+
+                                    {% for error in field.errors %}
+
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+
+                        <!-- ==================== SECTION: Burial Duration ==================== -->
+                        <div class="col-md-6">
+
+                            <label for="id_period_option"
+                                   class="form-label fw-semibold">
+                                Burial Period
+                            </label>
+
+                            {{ form.period_option }}
+
+                            {% for error in form.period_option.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                        <!-- ==================== END SECTION: Burial Duration ==================== -->
+
+
+                        <!-- ==================== SECTION: Custom Years ==================== -->
+                        <div class="col-md-6"
+                             id="custom-years-container"
+                             style="display:none;">
+
+                            <label for="id_custom_years"
+                                   class="form-label fw-semibold">
+                                Enter Number of Years
+                            </label>
+
+                            {{ form.custom_years }}
+
+                            {% for error in form.custom_years.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                        <!-- ==================== END SECTION: Custom Years ==================== -->
+
+
+                        {{ form.period_years }}
+
+                        {% for error in form.period_years.errors %}
+                            <div class="col-12 text-danger small">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+
+                        <!-- ==================== SECTION: Fee Calculation ==================== -->
+                        <div class="col-12">
+
+                            <section data-page-section="fee-calculation">
+
+                                <div class="bg-light border rounded p-3">
+
+                                    <h6 class="fw-bold mb-2">
+                                        Booking Fee Calculation
+                                    </h6>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">
+                                            Price per year
+                                        </span>
+
+                                        <strong id="price-per-year">
+                                            ৳0.00
+                                        </strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">
+                                            Selected years
+                                        </span>
+
+                                        <strong id="selected-years">
+                                            1 Year
+                                        </strong>
+                                    </div>
+
+                                    <hr>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <span class="fw-bold">
+                                            Total Amount
+                                        </span>
+
+                                        <h4 class="text-success fw-bold mb-0"
+                                            id="total-fee">
+                                            ৳0.00
+                                        </h4>
+
+                                    </div>
+
+                                    <small class="text-muted d-block mt-2">
+                                        Total = Grave price per year × selected years.
+                                    </small>
+
+                                </div>
+
+                            </section>
+
+                        </div>
+                        <!-- ==================== END SECTION: Fee Calculation ==================== -->
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit"
+                            class="btn btn-success w-100 mt-4">
+
+                        <i class="bi bi-send me-1"></i>
+                        Send Booking Request
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ==================== END SECTION: Booking Form Card ==================== -->
+
+</div>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+
+    // =====================================================
+    // BOOKING FEE CALCULATION
+    // =====================================================
+
+    const graveSelect = document.getElementById('id_grave');
+    const periodSelect = document.getElementById('id_period_option');
+    const customYears = document.getElementById('id_custom_years');
+    const customContainer = document.getElementById('custom-years-container');
+    const hiddenYears = document.getElementById('id_period_years');
+
+    const priceDisplay = document.getElementById('price-per-year');
+    const yearsDisplay = document.getElementById('selected-years');
+    const totalDisplay = document.getElementById('total-fee');
+
+
+    function calculateFee() {
+
+        const selectedOption = graveSelect.options[graveSelect.selectedIndex];
+
+        const yearlyPrice = selectedOption
+            ? parseFloat(selectedOption.dataset.price || 0)
+            : 0;
+
+        let years = 1;
+
+        if (periodSelect.value === 'custom') {
+
+            customContainer.style.display = 'block';
+
+            years = parseInt(customYears.value) || 0;
+
+        } else {
+
+            customContainer.style.display = 'none';
+
+            years = parseInt(periodSelect.value) || 1;
+
+        }
+
+        hiddenYears.value = years;
+
+        const total = yearlyPrice * years;
+
+        priceDisplay.textContent =
+            '৳' + yearlyPrice.toLocaleString('en-BD', {
+                minimumFractionDigits: 2
+            });
+
+        yearsDisplay.textContent =
+            years + (years === 1 ? ' Year' : ' Years');
+
+        totalDisplay.textContent =
+            '৳' + total.toLocaleString('en-BD', {
+                minimumFractionDigits: 2
+            });
+
+    }
+
+
+    graveSelect.addEventListener('change', calculateFee);
+    periodSelect.addEventListener('change', calculateFee);
+    customYears.addEventListener('input', calculateFee);
+
+    calculateFee();
+
+
+    // =====================================================
+    // DOCUMENT IMAGE PREVIEW
+    // =====================================================
+
+    function setupDocumentPreview(inputId, prefix) {
+
+        const fileInput = document.getElementById(inputId);
+
+        const previewContainer = document.getElementById(
+            prefix + '-preview-container'
+        );
+
+        const previewImage = document.getElementById(
+            prefix + '-preview-image'
+        );
+
+        const previewLink = document.getElementById(
+            prefix + '-preview-link'
+        );
+
+        const pdfMessage = document.getElementById(
+            prefix + '-pdf-message'
+        );
+
+        if (!fileInput || !previewContainer) {
+            return;
+        }
+
+        let currentObjectURL = null;
+
+        fileInput.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (currentObjectURL) {
+                URL.revokeObjectURL(currentObjectURL);
+                currentObjectURL = null;
+            }
+
+            previewContainer.style.display = 'none';
+            pdfMessage.style.display = 'none';
+
+            if (!file) {
+                return;
+            }
+
+            if (file.type.startsWith('image/')) {
+
+                currentObjectURL = URL.createObjectURL(file);
+
+                previewImage.src = currentObjectURL;
+                previewLink.href = currentObjectURL;
+
+                previewContainer.style.display = 'block';
+
+            } else if (file.type === 'application/pdf') {
+
+                pdfMessage.style.display = 'block';
+
+            }
+
+        });
+
+    }
+
+
+    setupDocumentPreview('id_document', 'document');
+
+    setupDocumentPreview('id_extra_document', 'extra-document');
+
+
+});
+
+</script>
+<!-- ==================== END JAVASCRIPT ==================== -->
+
+{% endblock %}

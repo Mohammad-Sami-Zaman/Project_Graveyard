@@ -1,0 +1,311 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/maintenance/maintenance_form.css' %}">
+{% endblock %}
+
+{% block title %}Submit Maintenance Request{% endblock %}
+
+{% block page_title %}Grave Maintenance Request{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================================================
+     TEMPORARY LIGHT MODE HEADER STYLING
+========================================================= -->
+
+<style>
+
+    /* LIGHT MODE HEADER BACKGROUND */
+
+    html[data-theme="light"] .maintenance-header {
+        background: #DCE7D6 !important;
+        background-image: none !important;
+
+        color: #202B21 !important;
+
+        border: 1px solid #C8D4C1 !important;
+
+        box-shadow: 0 5px 20px rgba(40, 65, 40, 0.08) !important;
+    }
+
+
+    /* LIGHT MODE HEADING */
+
+    html[data-theme="light"] .maintenance-header h4 {
+        color: #202B21 !important;
+        animation: none !important;
+        text-shadow: none !important;
+    }
+
+
+    /* LIGHT MODE DESCRIPTION */
+
+    html[data-theme="light"] .maintenance-header p {
+        color: #465747 !important;
+        opacity: 1 !important;
+        text-shadow: none !important;
+    }
+
+
+    /* LIGHT MODE ICON */
+
+    html[data-theme="light"] .maintenance-header i {
+        color: #344B36 !important;
+    }
+
+
+    /* LIGHT MODE SKYLINE */
+
+    html[data-theme="light"] .maintenance-header::after {
+        opacity: 0.22 !important;
+    }
+
+</style>
+
+
+<div class="container-fluid px-0">
+
+    <div class="maintenance-wrapper">
+
+        <!-- ==================== SECTION: Header Banner ==================== -->
+        <section data-page-section="page-header">
+
+            <div class="maintenance-header">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div>
+                        <i class="bi bi-tools fs-1"></i>
+                    </div>
+
+                    <div>
+                        <h4>Request Grave Maintenance</h4>
+
+                        <p>
+                            Submit a maintenance request for your registered grave.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==================== END SECTION: Header Banner ==================== -->
+
+
+        <!-- ==================== SECTION: Maintenance Form Card ==================== -->
+        <section data-page-section="form-card">
+
+            <div class="maintenance-card">
+
+                <div class="mb-4">
+
+                    <h5 class="fw-bold mb-1">
+                        <i class="bi bi-clipboard-check me-2 text-success"></i>
+                        Maintenance Information
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        Please provide accurate information about the problem.
+                    </p>
+
+                </div>
+
+
+                <!-- ==================== SECTION: Important Information Box ==================== -->
+                <section data-page-section="info-box">
+
+                    <div class="info-box">
+
+                        <div class="d-flex gap-2">
+
+                            <i class="bi bi-info-circle-fill text-success fs-5"></i>
+
+                            <div>
+
+                                <strong>Important Information</strong>
+
+                                <p class="mb-0 small mt-1">
+                                    Only graves associated with your approved or
+                                    completed bookings can be selected.
+                                    Your request will be reviewed by the administrator.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- ==================== END SECTION: Important Information Box ==================== -->
+
+
+                <!-- ==================== SECTION: Maintenance Form ==================== -->
+                <section data-page-section="maintenance-form">
+
+                    <form method="POST"
+                          enctype="multipart/form-data"
+                          novalidate>
+
+                        {% csrf_token %}
+
+
+                        <!-- GENERAL ERRORS -->
+                        {% if form.non_field_errors %}
+
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- GRAVE -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.grave.id_for_label }}"
+                                   class="form-label">
+
+                                Select Grave
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            {{ form.grave }}
+
+                            {% if form.grave.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.grave.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="help-text">
+                                Select the grave where maintenance is required.
+                            </div>
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.category.id_for_label }}"
+                                   class="form-label">
+
+                                Maintenance Category
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            {{ form.category }}
+
+                            {% if form.category.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.category.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="help-text">
+                                Choose the type of maintenance service you need.
+                            </div>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.description.id_for_label }}"
+                                   class="form-label">
+
+                                Problem Description
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            {{ form.description }}
+
+                            {% if form.description.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.description.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="help-text">
+                                Describe the maintenance problem in at least 10 characters.
+                            </div>
+
+                        </div>
+
+
+                        <!-- IMAGE -->
+                        <div class="mb-4">
+
+                            <label for="{{ form.image.id_for_label }}"
+                                   class="form-label">
+
+                                Upload Problem Image
+                                <span class="text-muted fw-normal">(Optional)</span>
+
+                            </label>
+
+                            {{ form.image }}
+
+                            {% if form.image.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.image.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="help-text">
+                                Accepted formats: JPG, PNG, WEBP. Maximum size: 5 MB.
+                            </div>
+
+                        </div>
+
+
+                        <hr class="my-4">
+
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex justify-content-end gap-2 form-actions">
+
+                            <a href="{% url 'my_maintenance_requests' %}"
+                               class="btn-cancel">
+
+                                <i class="bi bi-x-circle me-1"></i>
+                                Cancel
+
+                            </a>
+
+
+                            <button type="submit" class="btn-submit">
+
+                                <i class="bi bi-send me-2"></i>
+                                Submit Request
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+                <!-- ==================== END SECTION: Maintenance Form ==================== -->
+
+            </div>
+
+        </section>
+        <!-- ==================== END SECTION: Maintenance Form Card ==================== -->
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/graves/grave_qr_print.css' %}">
+{% endblock %}
+
+{% block title %}Grave QR Code{% endblock %}
+
+{% block page_title %}Grave QR Code{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center p-4">
+
+                    <!-- ==================== SECTION: QR Heading ==================== -->
+                    <section data-page-section="qr-heading">
+                        <h4 class="fw-bold mb-2">
+                            Grave Identification QR Code
+                        </h4>
+
+                        <p class="text-muted mb-4">
+                            Scan this QR code to view grave information.
+                        </p>
+                    </section>
+                    <!-- ==================== END SECTION: QR Heading ==================== -->
+
+                    <!-- ==================== SECTION: QR Code Image ==================== -->
+                    <section data-page-section="qr-image">
+                        <div class="border rounded-3 p-4 mb-4">
+
+                            {% if grave.qr_code %}
+
+                                <img
+                                    src="{{ grave.qr_code.url }}"
+                                    alt="Grave QR Code"
+                                    class="img-fluid"
+                                    style="width: 250px; height: 250px;"
+                                >
+
+                            {% else %}
+
+                                <div class="alert alert-warning">
+                                    QR Code has not been generated.
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+                    </section>
+                    <!-- ==================== END SECTION: QR Code Image ==================== -->
+
+                    <!-- ==================== SECTION: Grave Information ==================== -->
+                    <section data-page-section="grave-info">
+                        <div class="mb-4">
+
+                            <h5 class="fw-bold">
+                                Grave ID: {{ grave.grave_id }}
+                            </h5>
+
+                            <p class="mb-1">
+                                <strong>Section:</strong>
+                                {{ grave.section }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Row:</strong>
+                                {{ grave.row }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Column:</strong>
+                                {{ grave.column }}
+                            </p>
+
+                        </div>
+
+                        {% if qr_url %}
+                            <p class="small text-muted text-break">
+                                QR URL: {{ qr_url }}
+                            </p>
+                        {% endif %}
+                    </section>
+                    <!-- ==================== END SECTION: Grave Information ==================== -->
+
+                    <!-- ==================== SECTION: Print / Back Buttons ==================== -->
+                    <section data-page-section="qr-actions">
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+
+                            <button
+                                type="button"
+                                onclick="window.print()"
+                                class="btn btn-primary"
+                            >
+                                <i class="fas fa-print me-1"></i>
+                                Print QR Code
+                            </button>
+
+                            <a
+                                href="{% url 'grave_list' %}"
+                                class="btn btn-secondary"
+                            >
+                                Back to Graves
+                            </a>
+
+                        </div>
+                    </section>
+                    <!-- ==================== END SECTION: Print / Back Buttons ==================== -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}

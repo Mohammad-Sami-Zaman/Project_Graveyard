@@ -1,0 +1,129 @@
+/* ==========================================================================
+   graves/grave_history_timeline.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.timeline {
+    position: relative;
+    padding-left: 42px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: hsla(210, 25%, 50%, 0.18);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-icon {
+    position: absolute;
+    left: -42px;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border: 3px solid var(--gy-border);
+    box-shadow: 0 0 0 1px hsla(210, 14%, 55%, 0.35);
+}
+
+.timeline-content {
+    background: var(--gy-surface-2);
+    border: 1px solid var(--gy-border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+@media (max-width: 576px) {
+    .timeline {
+        padding-left: 38px;
+    }
+
+    .timeline-icon {
+        left: -38px;
+    }
+
+    .timeline-content {
+        padding: 14px;
+    }
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* the timeline is a candle-lit path through the years */
+.timeline::before {
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(212, 176, 106, 0.7) 8%, rgba(212, 176, 106, 0.25) 92%, transparent);
+    box-shadow: 0 0 10px rgba(212, 176, 106, 0.35);
+}
+
+.timeline-item {
+    animation: gy-fade-up 0.7s var(--gy-ease) both;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.10s; }
+.timeline-item:nth-child(2) { animation-delay: 0.22s; }
+.timeline-item:nth-child(3) { animation-delay: 0.34s; }
+.timeline-item:nth-child(4) { animation-delay: 0.46s; }
+.timeline-item:nth-child(5) { animation-delay: 0.58s; }
+.timeline-item:nth-child(n+6) { animation-delay: 0.70s; }
+
+.timeline-icon {
+    border: 2px solid var(--gy-bg);
+    box-shadow: 0 0 0 1px rgba(212, 176, 106, 0.45), 0 0 14px rgba(212, 176, 106, 0.25);
+    animation: gy-pulse-ring 2.8s ease-out infinite;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+    animation-delay: -1.4s;
+}
+
+.timeline-content {
+    position: relative;
+    background: linear-gradient(180deg, rgba(50, 59, 69, 0.85), rgba(34, 40, 47, 0.88));
+    border-color: var(--gy-border);
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease, box-shadow var(--gy-mid) ease;
+}
+
+/* little arrow pointing at the timeline */
+.timeline-content::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 12px;
+    width: 12px;
+    height: 12px;
+    transform: rotate(45deg);
+    background: rgba(50, 59, 69, 0.95);
+    border-left: 1px solid var(--gy-border);
+    border-bottom: 1px solid var(--gy-border);
+}
+
+.timeline-content:hover {
+    transform: translateX(6px);
+    border-color: rgba(212, 176, 106, 0.4);
+    box-shadow: var(--gy-shadow);
+}
+
+.timeline-content h5,
+.timeline-content h6 {
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+}

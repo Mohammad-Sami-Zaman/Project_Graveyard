@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Global animations: keyframes and the scroll-reveal system.
+   graveyard.js adds .gy-reveal to cards, tables and panels, then flips
+   .is-visible on as they rise into view, like mist lifting off stone.
+   ========================================================================== */
+
+@keyframes gy-fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gy-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes gy-rise-from-mist {
+    0%   { opacity: 0; transform: translateY(28px) scale(0.98); filter: blur(6px); }
+    60%  { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes gy-tomb-rise {
+    0%   { opacity: 0; transform: translateY(26px) scaleY(0.85); transform-origin: bottom; }
+    70%  { opacity: 1; transform: translateY(-3px) scaleY(1.02); }
+    100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes gy-alert-in {
+    from { opacity: 0; transform: translateX(-14px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gy-sheen {
+    from { left: -120%; }
+    to   { left: 160%; }
+}
+
+@keyframes gy-ripple {
+    to { transform: scale(4); opacity: 0; }
+}
+
+@keyframes gy-shimmer-bg {
+    from { background-position: 0% 0; }
+    to   { background-position: 200% 0; }
+}
+
+@keyframes gy-flicker {
+    0%, 100% { opacity: 1;    transform: scale(1)    translateY(0); }
+    20%      { opacity: 0.86; transform: scale(0.97) translateY(0.5px); }
+    40%      { opacity: 1;    transform: scale(1.03) translateY(-0.5px); }
+    60%      { opacity: 0.9;  transform: scale(0.98) translateY(0); }
+    80%      { opacity: 1;    transform: scale(1.02) translateY(-0.5px); }
+}
+
+@keyframes gy-candle-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(240, 162, 74, 0.35), 0 0 22px rgba(212, 176, 106, 0.18); }
+    50%      { box-shadow: 0 0 16px rgba(240, 162, 74, 0.55), 0 0 34px rgba(212, 176, 106, 0.28); }
+}
+
+@keyframes gy-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+@keyframes gy-pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(212, 176, 106, 0.45); }
+    100% { box-shadow: 0 0 0 14px rgba(212, 176, 106, 0); }
+}
+
+@keyframes gy-twinkle {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
+}
+
+@keyframes gy-moon-breathe {
+    0%, 100% { box-shadow: 0 0 60px 18px rgba(232, 226, 205, 0.18), 0 0 140px 60px rgba(143, 193, 232, 0.08); }
+    50%      { box-shadow: 0 0 80px 24px rgba(232, 226, 205, 0.26), 0 0 180px 80px rgba(143, 193, 232, 0.12); }
+}
+
+@keyframes gy-fog-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes gy-firefly {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    25%  { transform: translate3d(var(--dx1), var(--dy1), 0); }
+    50%  { transform: translate3d(var(--dx2), var(--dy2), 0); opacity: 0.35; }
+    75%  { transform: translate3d(var(--dx3), var(--dy3), 0); opacity: 1; }
+    100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes gy-bat-fly {
+    0%   { transform: translate3d(-10vw, 0, 0) scale(var(--s, 1)); opacity: 0; }
+    8%   { opacity: 0.9; }
+    50%  { transform: translate3d(50vw, -6vh, 0) scale(var(--s, 1)); }
+    92%  { opacity: 0.9; }
+    100% { transform: translate3d(112vw, 4vh, 0) scale(var(--s, 1)); opacity: 0; }
+}
+
+@keyframes gy-bat-wing {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(0.35); }
+}
+
+@keyframes gy-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes gy-shooting-star {
+    0%   { transform: translate3d(0, 0, 0) rotate(-24deg); opacity: 0; }
+    5%   { opacity: 1; }
+    100% { transform: translate3d(-520px, 230px, 0) rotate(-24deg); opacity: 0; }
+}
+
+@keyframes gy-text-glow {
+    0%, 100% { text-shadow: 0 0 14px rgba(212, 176, 106, 0.15); }
+    50%      { text-shadow: 0 0 26px rgba(212, 176, 106, 0.38); }
+}
+
+@keyframes gy-border-trace {
+    from { background-position: 0% 50%; }
+    to   { background-position: 300% 50%; }
+}
+
+/* ---------- Scroll reveal ---------- */
+.gy-reveal.gy-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+    transition:
+        opacity 0.9s var(--gy-ease),
+        transform 0.9s var(--gy-ease),
+        filter 0.9s var(--gy-ease);
+    transition-delay: var(--gy-delay, 0ms);
+}
+
+.gy-reveal.gy-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+/* table rows rise one after another */
+.gy-row-reveal {
+    opacity: 0;
+    animation: gy-fade-up 0.6s var(--gy-ease) forwards;
+    animation-delay: var(--gy-delay, 0ms);
+}
+
+/* page content entrance */
+.gy-page-enter {
+    animation: gy-rise-from-mist 1s var(--gy-ease) both;
+}
+
+/* utility hooks for templates */
+.gy-float   { animation: gy-float 5s var(--gy-ease-soft) infinite; }
+.gy-flicker { animation: gy-flicker 2.8s steps(1, end) infinite; }
+.gy-glow-text { animation: gy-text-glow 4s ease-in-out infinite; }
+
+/* ---------- Respect reduced-motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .gy-reveal,
+    .gy-row-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .gy-fog,
+    .gy-fireflies,
+    .gy-bats,
+    .gy-shooting-star {
+        display: none !important;
+    }
+}

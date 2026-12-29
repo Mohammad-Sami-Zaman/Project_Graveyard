@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Global base: page background, typography, scrollbars, selection.
+   Loaded by every layout (master/base, master/base-form, Auth/auth_base).
+   ========================================================================== */
+
+[data-bs-theme="dark"] {
+    --bs-body-bg:            var(--gy-bg);
+    --bs-body-color:         var(--gy-text);
+    --bs-emphasis-color:     #f4efe3;
+    --bs-secondary-color:    var(--gy-muted);
+    --bs-tertiary-color:     var(--gy-faint);
+    --bs-secondary-bg:       var(--gy-surface-2);
+    --bs-tertiary-bg:        rgba(44, 53, 62, 0.55);
+    --bs-border-color:       var(--gy-border);
+    --bs-border-color-translucent: var(--gy-border);
+    --bs-heading-color:      #f1ece0;
+    --bs-link-color:         var(--gy-gold);
+    --bs-link-hover-color:   #ecd08f;
+    --bs-link-color-rgb:     212, 176, 106;
+    --bs-link-hover-color-rgb: 236, 208, 143;
+    --bs-primary:            var(--gy-gold);
+    --bs-primary-rgb:        212, 176, 106;
+    --bs-success-rgb:        127, 191, 152;
+    --bs-danger-rgb:         212, 106, 110;
+    --bs-warning-rgb:        240, 162, 74;
+    --bs-info-rgb:           143, 193, 232;
+    --bs-secondary-rgb:      143, 154, 161;
+    --bs-dark-rgb:           12, 17, 22;
+    --bs-light-rgb:          30, 39, 48;
+    --bs-primary-text-emphasis: #ecd08f;
+    --bs-success-text-emphasis: #a6dcba;
+    --bs-danger-text-emphasis:  #f0a2a5;
+    --bs-warning-text-emphasis: #f7c88e;
+    --bs-info-text-emphasis:    #b8dbf5;
+    --bs-primary-bg-subtle:  var(--gy-gold-tint);
+    --bs-success-bg-subtle:  var(--gy-moss-tint);
+    --bs-danger-bg-subtle:   var(--gy-blood-tint);
+    --bs-warning-bg-subtle:  var(--gy-ember-tint);
+    --bs-info-bg-subtle:     var(--gy-spirit-tint);
+    --bs-primary-border-subtle: rgba(212, 176, 106, 0.35);
+    --bs-success-border-subtle: rgba(127, 191, 152, 0.35);
+    --bs-danger-border-subtle:  rgba(212, 106, 110, 0.35);
+    --bs-warning-border-subtle: rgba(240, 162, 74, 0.35);
+    --bs-info-border-subtle:    rgba(143, 193, 232, 0.35);
+    --bs-font-sans-serif:    var(--gy-font-body);
+    --bs-border-radius:      var(--gy-radius-sm);
+    --bs-focus-ring-color:   rgba(212, 176, 106, 0.28);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--gy-night);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--gy-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--gy-text);
+    background:
+        radial-gradient(1200px 700px at 78% -10%, rgba(143, 193, 232, 0.10), transparent 60%),
+        radial-gradient(900px 600px at 10% 110%, rgba(79, 143, 106, 0.12), transparent 60%),
+        linear-gradient(180deg, #1b2632 0%, #1d2731 45%, #171f28 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ---- Headings carry the engraved-stone serif ---- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--gy-font-display);
+    color: #f1ece0;
+    letter-spacing: 0.02em;
+    font-weight: 600;
+}
+
+h1, .h1 {
+    text-shadow: 0 2px 18px rgba(212, 176, 106, 0.18);
+}
+
+p {
+    color: var(--gy-text-soft);
+}
+
+a {
+    color: var(--gy-gold);
+    text-decoration-color: rgba(212, 176, 106, 0.35);
+    text-underline-offset: 3px;
+    transition: color var(--gy-fast) ease;
+}
+
+a:hover {
+    color: #ecd08f;
+}
+
+small, .small {
+    color: inherit;
+}
+
+hr {
+    border-color: var(--gy-border-strong);
+    opacity: 1;
+}
+
+::selection {
+    background: rgba(212, 176, 106, 0.35);
+    color: #fff;
+}
+
+/* ---- Scrollbars ---- */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gy-stone-light) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--gy-stone-light), var(--gy-stone));
+    border-radius: 999px;
+    border: 2px solid var(--gy-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gy-gold-strong);
+}
+
+/* ---- Keyboard focus ---- */
+:focus-visible {
+    outline: 2px solid var(--gy-gold);
+    outline-offset: 2px;
+}
+
+/* ---- Utility colours re-mapped for the dark theme ---- */
+.bg-white,
+.bg-body,
+.bg-light {
+    background-color: var(--gy-surface) !important;
+}
+
+.bg-light-subtle,
+.bg-body-tertiary,
+.bg-body-secondary {
+    background-color: var(--gy-surface-2) !important;
+}
+
+.text-dark,
+.text-black,
+.link-dark {
+    color: var(--gy-text) !important;
+}
+
+.text-muted,
+.text-secondary,
+.text-body-secondary {
+    color: var(--gy-muted) !important;
+}
+
+.text-success { color: var(--gy-moss) !important; }
+.text-danger  { color: var(--gy-blood) !important; }
+.text-warning { color: var(--gy-ember) !important; }
+.text-info    { color: var(--gy-spirit) !important; }
+.text-primary { color: var(--gy-gold) !important; }
+
+.border,
+.border-top,
+.border-bottom,
+.border-start,
+.border-end {
+    border-color: var(--gy-border) !important;
+}
+
+.shadow,
+.shadow-sm {
+    box-shadow: var(--gy-shadow) !important;
+}
+
+/* ---- Decorative helpers that any template can use ---- */
+.gy-title {
+    font-family: var(--gy-font-display);
+    letter-spacing: 0.04em;
+}
+
+.gy-serif {
+    font-family: var(--gy-font-serif);
+}
+
+.gy-divider {
+    height: 1px;
+    border: 0;
+    margin: 24px 0;
+    background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.45), transparent);
+}
+
+.gy-epitaph {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    color: var(--gy-muted);
+}
+
+/* ---- Printing: back to ink on paper ---- */
+@media print {
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .card,
+    .content-card {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+
+    h1, h2, h3, h4, h5, h6, p, td, th, span, div {
+        color: #000 !important;
+        text-shadow: none !important;
+    }
+}

@@ -1,0 +1,98 @@
+/* ==========================================================================
+   master/nav.html - sidebar navigation links.
+   Active link carries a small candle flame; hover slides the link aside.
+   ========================================================================== */
+
+.sidebar-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 12px 10px;
+    font-family: var(--gy-font-display);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gy-faint);
+}
+
+.sidebar-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gy-border-strong), transparent);
+}
+
+.sidebar .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    color: var(--gy-muted);
+    font-size: 14px;
+    transition: color var(--gy-fast) ease, background-color var(--gy-mid) ease,
+                border-color var(--gy-mid) ease, transform var(--gy-mid) var(--gy-ease);
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+    color: var(--gy-faint);
+    transition: color var(--gy-fast) ease, transform var(--gy-mid) var(--gy-ease);
+}
+
+.sidebar .nav-link:hover {
+    color: var(--gy-text);
+    background: rgba(255, 255, 255, 0.035);
+    border-color: var(--gy-border);
+    transform: translateX(4px);
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--gy-gold);
+    transform: scale(1.15);
+}
+
+.sidebar .nav-link.active {
+    color: #f6e6bf;
+    font-weight: 600;
+    background: linear-gradient(90deg, rgba(212, 176, 106, 0.16), rgba(212, 176, 106, 0.02));
+    border-color: rgba(212, 176, 106, 0.28);
+    box-shadow: inset 0 0 20px rgba(212, 176, 106, 0.06);
+}
+
+.sidebar .nav-link.active i {
+    color: var(--gy-gold);
+}
+
+/* candle flame marker on the active link */
+.sidebar .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    width: 6px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, #fff6d0, var(--gy-ember) 65%, transparent 72%);
+    box-shadow: 0 0 10px rgba(240, 162, 74, 0.8);
+    animation: gy-flicker 1.6s infinite;
+}
+
+.sidebar form .nav-link {
+    cursor: pointer;
+}
+
+.sidebar form .nav-link:hover {
+    color: #f0a2a5;
+}
+
+.sidebar form .nav-link:hover i {
+    color: var(--gy-blood);
+}

@@ -1,0 +1,254 @@
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff/admin_task_management.css' %}">
+{% endblock %}
+
+{% block title %}Staff Task Management | Digital Graveyard Management{% endblock %}
+
+{% block content %}
+
+
+<div class="container task-page">
+
+    <!-- ==================== SECTION: Page Header ==================== -->
+    <section data-page-section="page-heading">
+        <!-- PAGE HEADER -->
+        <div class="task-header">
+            <h3 class="mb-2">Staff Task Management</h3>
+            <p class="text-muted mb-0">
+                Create tasks, assign responsibilities and monitor staff progress.
+            </p>
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Header ==================== -->
+
+    <!-- ==================== SECTION: Flash Messages ==================== -->
+    <section data-page-section="flash-messages">
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Flash Messages ==================== -->
+
+    <!-- ==================== SECTION: Task Statistics Cards ==================== -->
+    <section data-page-section="task-statistics">
+        <!-- TASK STATISTICS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="task-stat-card">
+                    <p class="text-muted mb-2">Total Tasks</p>
+                    <h3>{{ total_tasks }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="task-stat-card">
+                    <p class="text-muted mb-2">Pending</p>
+                    <h3>{{ pending_tasks }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="task-stat-card">
+                    <p class="text-muted mb-2">In Progress</p>
+                    <h3>{{ in_progress_tasks }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="task-stat-card">
+                    <p class="text-muted mb-2">Completed</p>
+                    <h3>{{ completed_tasks }}</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Task Statistics Cards ==================== -->
+
+    <!-- ==================== SECTION: Create Task Form ==================== -->
+    <section data-page-section="create-task">
+        <!-- CREATE TASK FORM -->
+        <div class="task-panel">
+
+            <h5>Create and Assign New Task</h5>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Task Title</label>
+                        {{ form.title }}
+
+                        {% for error in form.title.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Assign To Staff</label>
+                        {{ form.assigned_to }}
+
+                        {% for error in form.assigned_to.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Task Description</label>
+                        {{ form.description }}
+
+                        {% for error in form.description.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Priority</label>
+                        {{ form.priority }}
+
+                        {% for error in form.priority.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Deadline</label>
+                        {{ form.deadline }}
+
+                        {% for error in form.deadline.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="task-submit-btn">
+                        Assign Task
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Create Task Form ==================== -->
+
+    <!-- ==================== SECTION: Assigned Task List ==================== -->
+    <section data-page-section="task-list">
+        <!-- ASSIGNED TASK LIST -->
+        <div class="task-panel">
+
+            <h5>All Assigned Tasks</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover task-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Task</th>
+                            <th>Assigned To</th>
+                            <th>Priority</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Assigned By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for task in tasks %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>
+                                    <strong>{{ task.title }}</strong>
+                                    <div class="small text-muted">
+                                        {{ task.description|truncatewords:10 }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ task.assigned_to.get_full_name|default:task.assigned_to.username }}
+                                </td>
+
+                                <td>
+                                    <span class="priority priority-{{ task.priority|lower }}">
+                                        {{ task.priority }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if task.deadline %}
+                                        {{ task.deadline|date:"d M Y" }}
+                                    {% else %}
+                                        <span class="text-muted">Not set</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if task.status == 'Pending' %}
+                                        <span class="task-status status-pending">
+                                            Pending
+                                        </span>
+
+                                    {% elif task.status == 'In Progress' %}
+                                        <span class="task-status status-progress">
+                                            In Progress
+                                        </span>
+
+                                    {% elif task.status == 'Completed' %}
+                                        <span class="task-status status-completed">
+                                            Completed
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if task.assigned_by %}
+                                        {{ task.assigned_by.get_full_name|default:task.assigned_by.username }}
+                                    {% else %}
+                                        <span class="text-muted">Unavailable</span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    No tasks have been assigned yet.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Assigned Task List ==================== -->
+
+</div>
+
+{% endblock %}

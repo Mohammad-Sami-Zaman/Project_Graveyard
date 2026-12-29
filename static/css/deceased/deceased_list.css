@@ -1,0 +1,31 @@
+/* ==========================================================================
+   deceased/deceased_list.html
+   ========================================================================== */
+/* Deceased people list */
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* portraits of the departed: round cameo frames with a sepia wash */
+.table img,
+.table .rounded-circle {
+    border: 2px solid rgba(212, 176, 106, 0.45);
+    box-shadow: 0 0 14px rgba(212, 176, 106, 0.18);
+    filter: sepia(0.3) saturate(0.8);
+    transition: filter var(--gy-mid) ease, transform var(--gy-mid) var(--gy-ease);
+}
+
+.table tr:hover img {
+    filter: none;
+    transform: scale(1.08);
+}
+
+/* placeholder avatar when there is no photo */
+.table .rounded-circle:not(img) {
+    background: linear-gradient(180deg, #3a4550, #222a32) !important;
+    color: var(--gy-gold) !important;
+}
+
+.table tbody td:first-child {
+    font-weight: 600;
+    color: #f1ece0;
+}

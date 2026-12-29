@@ -1,0 +1,110 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/family_graves/family_grave_request.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+                <!-- ==================== SECTION: Card Header ==================== -->
+                <section data-page-section="card-header">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0">Request Family Graves</h4>
+                    </div>
+                </section>
+                <!-- ==================== END SECTION: Card Header ==================== -->
+
+                <div class="card-body p-4">
+                    <!-- ==================== SECTION: Intro Text and Messages ==================== -->
+                    <section data-page-section="intro-messages">
+                        <p class="text-muted mb-4">
+                            Submit a request for multiple family graves.
+                            The Admin will review your request and allocate
+                            suitable available graves.
+                        </p>
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </section>
+                    <!-- ==================== END SECTION: Intro Text and Messages ==================== -->
+
+                    <!-- ==================== SECTION: Family Grave Request Form ==================== -->
+                    <section data-page-section="request-form">
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="mb-3">
+                                <label class="form-label">Family Name</label>
+                                {{ form.family_name }}
+                                {{ form.family_name.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Number of Graves Required</label>
+                                {{ form.requested_graves }}
+                                {{ form.requested_graves.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Preferred Section</label>
+                                {{ form.preferred_section }}
+                                {{ form.preferred_section.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Contact Number</label>
+                                {{ form.contact_number }}
+                                {{ form.contact_number.errors }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Additional Notes</label>
+                                {{ form.notes }}
+                                {{ form.notes.errors }}
+                            </div>
+
+                            <div class="alert alert-info">
+                                <strong>Note:</strong>
+                                Submitting this request does not automatically
+                                reserve any graves. Allocation will take place
+                                after Admin approval.
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="{% url 'my_family_grave_requests' %}"
+                                   class="btn btn-outline-secondary">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="btn btn-primary">
+                                    Submit Request
+                                </button>
+                            </div>
+
+                        </form>
+                    </section>
+                    <!-- ==================== END SECTION: Family Grave Request Form ==================== -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+/* ==========================================================================
+   graves/grave_qr_detail.html
+   ========================================================================== */
+/* Public grave QR page */
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* the public QR page is a memorial card for visitors */
+.card {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card h3,
+.card h4,
+.card h5 {
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+}
+
+.card .fas,
+.card .bi {
+    color: var(--gy-gold);
+    margin-right: 4px;
+}
+
+.card img {
+    border-radius: 12px;
+    background: #f6f1df;
+    padding: 8px;
+    box-shadow: 0 0 30px rgba(212, 176, 106, 0.2);
+}

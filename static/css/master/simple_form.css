@@ -1,0 +1,31 @@
+/* ==========================================================================
+   master/simple_form.html - generic Django form rendered inside base-form.
+   Auto-rendered fields get the same carved-stone treatment.
+   ========================================================================== */
+
+.form-card form p,
+.form-card form > div {
+    margin-bottom: 16px;
+}
+
+.form-card form p label,
+.form-card form > div > label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.form-card form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]),
+.form-card form select,
+.form-card form textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+}
+
+.form-card form input[type="checkbox"],
+.form-card form input[type="radio"] {
+    accent-color: var(--gy-gold);
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}

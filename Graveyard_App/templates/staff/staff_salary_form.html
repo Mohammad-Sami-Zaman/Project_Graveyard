@@ -1,0 +1,89 @@
+
+{% extends 'master/base-form.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block form_content %}
+
+<div class="container-fluid px-0">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-xl-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-transparent py-3">
+                    <h5 class="fw-bold mb-0">
+                        Staff Salary Information
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted">
+                            Staff Member
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="{{ staff.get_full_name|default:staff.username }}"
+                               readonly>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-4">
+
+                            <label for="{{ form.monthly_salary.id_for_label }}"
+                                   class="form-label fw-semibold">
+                                Monthly Salary (BDT)
+                            </label>
+
+                            {{ form.monthly_salary }}
+
+                            {% for error in form.monthly_salary.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                            <small class="text-muted">
+                                Enter the fixed monthly salary for this staff member.
+                            </small>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-2 flex-wrap">
+
+                            <a href="{% url 'staff_salary_management' %}"
+                               class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>
+                                Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Save Salary
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

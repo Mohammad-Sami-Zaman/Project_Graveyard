@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Project/dashboard.html
+   ========================================================================== */
+
+
+/* ---------- Page styles moved out of the template (re-coloured for the night theme) ---------- */
+
+.dashboard-heading {
+    color: var(--gy-text);
+    font-weight: 700;
+}
+
+.stat-card {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 14px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.stat-label {
+    color: var(--gy-muted);
+    font-size: 14px;
+}
+
+.stat-number {
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--gy-text);
+    margin: 8px 0 0;
+}
+
+.map-section {
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--gy-text);
+    margin-bottom: 18px;
+}
+
+.grave-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 100px));
+    gap: 12px;
+}
+
+.grave-tile {
+    min-height: 84px;
+    border: 2px solid transparent;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: .15s ease;
+    overflow-wrap: anywhere;
+}
+
+.grave-tile.available {
+    background: hsla(137, 47%, 50%, 0.18);
+    color: hsl(142, 62%, 72%);
+    border-color: hsla(137, 45%, 58%, 0.35);
+}
+
+.grave-tile.occupied {
+    background: hsla(3, 60%, 50%, 0.18);
+    color: hsl(0, 58%, 72%);
+    border-color: hsla(3, 60%, 58%, 0.35);
+}
+
+.grave-tile.booked {
+    background: hsla(36, 60%, 50%, 0.18);
+    color: hsl(31, 62%, 72%);
+    border-color: #f2d09a;
+}
+
+.grave-tile.selected {
+    background: hsla(216, 60%, 50%, 0.18);
+    border-color: #3578db;
+    color: hsl(215, 62%, 72%);
+}
+
+.grave-tile:hover {
+    background: #3578db;
+    border-color: #245cae;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.53);
+}
+
+.grave-id {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.grave-status {
+    font-size: 11px;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--gy-muted);
+    margin-bottom: 20px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    margin-right: 5px;
+}
+
+.details-card {
+    background: var(--gy-surface-2);
+    border: 1px solid var(--gy-border);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 180px;
+}
+
+.detail-label {
+    color: var(--gy-muted);
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.detail-value {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.quick-action {
+    display: block;
+    background: var(--gy-surface);
+    border: 1px solid var(--gy-border);
+    border-radius: 12px;
+    padding: 18px;
+    color: var(--gy-text);
+    text-decoration: none;
+    font-weight: 600;
+    height: 100%;
+    transition: .15s ease;
+}
+
+.quick-action:hover {
+    border-color: var(--gy-border-strong);
+    background: var(--gy-surface-2);
+    color: hsl(142, 49%, 72%);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+    .grave-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .grave-tile {
+        min-height: 70px;
+    }
+
+    .map-section {
+        padding: 14px;
+    }
+}
+
+/* ---------- Graveyard enhancements ---------- */
+
+.dashboard-heading {
+    font-size: 30px;
+    animation: gy-text-glow 6s ease-in-out infinite;
+}
+
+/* stat cards: small stone tablets with a candle line on top */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(52, 62, 72, 0.88), rgba(34, 40, 47, 0.9));
+    border-radius: var(--gy-radius);
+    box-shadow: var(--gy-shadow);
+    transition: transform var(--gy-mid) var(--gy-ease), box-shadow var(--gy-mid) ease, border-color var(--gy-mid) ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gy-gold), transparent);
+    opacity: 0.6;
+}
+
+.stat-card::after {
+    /* faint headstone watermark */
+    content: "";
+    position: absolute;
+    right: 16px;
+    bottom: -14px;
+    width: 64px;
+    height: 80px;
+    border-radius: var(--gy-radius-tomb);
+    border: 2px solid rgba(212, 176, 106, 0.12);
+    transition: transform var(--gy-slow) var(--gy-ease);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 176, 106, 0.35);
+    box-shadow: var(--gy-shadow-lg), 0 0 30px rgba(212, 176, 106, 0.08);
+}
+
+.stat-card:hover::after {
+    transform: translateY(-8px);
+}
+
+.stat-label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.stat-number {
+    font-size: 34px;
+}
+
+/* map card */
+.map-section {
+    background: linear-gradient(180deg, rgba(44, 53, 62, 0.86), rgba(30, 36, 42, 0.9));
+    border-radius: var(--gy-radius-lg);
+    box-shadow: var(--gy-shadow-lg);
+    backdrop-filter: blur(10px);
+}
+
+.section-title {
+    font-family: var(--gy-font-display);
+    letter-spacing: 0.06em;
+    color: #f1ece0;
+}
+
+.map-legend {
+    color: var(--gy-muted);
+}
+
+.legend-dot {
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+}
+
+/* ---- Grave tiles become headstones that rise out of the ground ---- */
+.grave-grid {
+    grid-template-columns: repeat(3, minmax(0, 104px));
+    gap: 14px 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid rgba(79, 143, 106, 0.25);   /* grass line */
+}
+
+.grave-tile {
+    position: relative;
+    min-height: 96px;
+    border-width: 1px;
+    border-radius: 52px 52px 8px 8px / 40px 40px 8px 8px;
+    background: linear-gradient(180deg, #3a4550, #222a32 70%, #1a2027) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 18px -10px rgba(0, 0, 0, 0.9);
+    animation: gy-tomb-rise 0.8s var(--gy-ease) both;
+    transition: transform var(--gy-mid) var(--gy-ease), box-shadow var(--gy-mid) ease, border-color var(--gy-mid) ease;
+}
+
+.grave-tile:nth-child(1) { animation-delay: 0.05s; }
+.grave-tile:nth-child(2) { animation-delay: 0.12s; }
+.grave-tile:nth-child(3) { animation-delay: 0.19s; }
+.grave-tile:nth-child(4) { animation-delay: 0.26s; }
+.grave-tile:nth-child(5) { animation-delay: 0.33s; }
+.grave-tile:nth-child(6) { animation-delay: 0.40s; }
+.grave-tile:nth-child(7) { animation-delay: 0.47s; }
+.grave-tile:nth-child(8) { animation-delay: 0.54s; }
+.grave-tile:nth-child(9) { animation-delay: 0.61s; }
+.grave-tile:nth-child(n+10) { animation-delay: 0.68s; }
+
+/* engraved cross above the ID */
+.grave-tile::before {
+    content: "\271D";
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0.55;
+}
+
+/* status lamp at the foot of each stone */
+.grave-tile::after {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    width: 22px;
+    height: 3px;
+    margin-left: -11px;
+    border-radius: 3px;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+    opacity: 0.85;
+}
+
+.grave-tile.available {
+    color: var(--gy-moss);
+    border-color: rgba(127, 191, 152, 0.35);
+}
+
+.grave-tile.occupied {
+    color: var(--gy-blood);
+    border-color: rgba(212, 106, 110, 0.4);
+}
+
+.grave-tile.booked {
+    color: var(--gy-ember);
+    border-color: rgba(240, 162, 74, 0.45);
+}
+
+.grave-tile.booked::after {
+    animation: gy-twinkle 1.6s ease-in-out infinite;
+}
+
+.grave-tile:hover {
+    color: var(--gy-spirit);
+    border-color: var(--gy-spirit);
+    transform: translateY(-6px);
+    box-shadow: var(--gy-glow-spirit), 0 18px 26px -12px rgba(0, 0, 0, 0.9);
+}
+
+.grave-tile.selected {
+    color: #d6ecfb;
+    border-color: var(--gy-spirit);
+    background: linear-gradient(180deg, #3d5466, #24323e 70%, #1a242d) !important;
+    box-shadow: var(--gy-glow-spirit);
+    transform: translateY(-4px);
+}
+
+.grave-id {
+    font-family: var(--gy-font-display);
+    letter-spacing: 0.04em;
+    color: #ece6d6;
+}
+
+.grave-status {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* grave details panel: a lit memorial plaque */
+.details-card {
+    position: sticky;
+    top: 96px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(143, 193, 232, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(50, 59, 69, 0.9), rgba(34, 40, 47, 0.92));
+    border: 1px solid var(--gy-border-strong);
+    border-radius: var(--gy-radius);
+    box-shadow: var(--gy-shadow);
+}
+
+.details-card h5,
+.details-card h4 {
+    font-family: var(--gy-font-display);
+    color: var(--gy-gold);
+}
+
+.detail-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    color: var(--gy-text);
+}
+
+/* quick actions */
+.quick-action {
+    position: relative;
+    overflow: hidden;
+    color: var(--gy-text);
+    background: linear-gradient(180deg, rgba(48, 57, 66, 0.85), rgba(34, 40, 47, 0.88));
+    border: 1px solid var(--gy-border);
+    border-radius: var(--gy-radius);
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease, box-shadow var(--gy-mid) ease;
+}
+
+.quick-action > div:first-child {
+    color: var(--gy-gold);
+    transition: transform var(--gy-mid) var(--gy-ease);
+}
+
+.quick-action:hover {
+    color: #fff;
+    background: linear-gradient(180deg, rgba(44, 54, 64, 0.9), rgba(38, 45, 52, 0.92));
+    border-color: rgba(212, 176, 106, 0.45);
+    box-shadow: var(--gy-glow-gold);
+    transform: translateY(-4px);
+}
+
+.quick-action:hover > div:first-child {
+    transform: rotate(90deg) scale(1.15);
+}

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Auth/register.html - account creation page.
+   Wider headstone; fields rise in sequence.
+   ========================================================================== */
+
+.auth-card {
+    max-width: 680px;
+}
+
+form .mb-3,
+form .mb-4,
+form .row {
+    animation: gy-fade-up 0.6s var(--gy-ease) both;
+}
+
+form > .mb-3:nth-of-type(1) { animation-delay: 0.30s; }
+form > .mb-3:nth-of-type(2) { animation-delay: 0.38s; }
+form > .row                 { animation-delay: 0.46s; }
+form > .mb-3:nth-of-type(3) { animation-delay: 0.54s; }
+form > .mb-3:nth-of-type(4) { animation-delay: 0.62s; }
+form > .mb-3:nth-of-type(5) { animation-delay: 0.70s; }
+form > .mb-4                { animation-delay: 0.78s; }
+
+form .btn-auth {
+    animation: gy-fade-up 0.6s var(--gy-ease) both;
+    animation-delay: 0.9s;
+}
+
+.form-text {
+    font-size: 12px;
+}
+
+[data-page-section="auth-header"] .text-center::after,
+.auth-card > .text-center:first-child::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 1px;
+    margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gy-gold), transparent);
+}

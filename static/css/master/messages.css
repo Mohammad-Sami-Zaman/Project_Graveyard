@@ -1,0 +1,29 @@
+/* ==========================================================================
+   master/messages.html - flash messages partial.
+   Styled like notes pinned to a stone, sliding in from the left.
+   ========================================================================== */
+
+[data-page-section="flash-messages"] .alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 46px;
+}
+
+[data-page-section="flash-messages"] .alert::before {
+    font-family: "bootstrap-icons";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    content: "\F431";              /* info-circle */
+    color: var(--gy-spirit);
+}
+
+[data-page-section="flash-messages"] .alert-success::before { content: "\F26B"; color: var(--gy-moss); }   /* check-circle */
+[data-page-section="flash-messages"] .alert-danger::before  { content: "\F337"; color: var(--gy-blood); }  /* exclamation-octagon */
+[data-page-section="flash-messages"] .alert-warning::before { content: "\F33B"; color: var(--gy-ember); }  /* exclamation-triangle */
+
+[data-page-section="flash-messages"] .alert:nth-child(2) { animation-delay: 0.1s; }
+[data-page-section="flash-messages"] .alert:nth-child(3) { animation-delay: 0.2s; }

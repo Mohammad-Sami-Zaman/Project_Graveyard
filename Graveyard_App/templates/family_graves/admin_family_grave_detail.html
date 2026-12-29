@@ -1,0 +1,264 @@
+```django
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/family_graves/admin_family_grave_detail.css' %}">
+{% endblock %}
+
+{% block title %}Family Grave Request Details | Digital Graveyard Management{% endblock %}
+
+{% block content %}
+
+
+<div class="container detail-page">
+
+    <!-- ==================== SECTION: Page Header ==================== -->
+    <section data-page-section="page-heading">
+        <!-- PAGE HEADER -->
+        <div class="detail-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h3 class="mb-2">Family Grave Request Details</h3>
+
+                    <p class="text-muted mb-0">
+                        View the submitted request and its processing information.
+                    </p>
+                </div>
+
+                <a href="{% url 'admin_family_grave_requests' %}"
+                   class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Requests
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Page Header ==================== -->
+
+
+    <!-- ==================== SECTION: Request Status ==================== -->
+    <section data-page-section="request-status">
+        <!-- REQUEST STATUS -->
+        <div class="detail-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <h5 class="mb-0">Request Status</h5>
+
+                {% if family_request.status == 'Pending' %}
+                    <span class="badge bg-warning text-dark fs-6">
+                        Pending
+                    </span>
+
+                {% elif family_request.status == 'Approved' %}
+                    <span class="badge bg-success fs-6">
+                        Approved
+                    </span>
+
+                {% elif family_request.status == 'Rejected' %}
+                    <span class="badge bg-danger fs-6">
+                        Rejected
+                    </span>
+
+                {% elif family_request.status == 'Cancelled' %}
+                    <span class="badge bg-secondary fs-6">
+                        Cancelled
+                    </span>
+
+                {% else %}
+                    <span class="badge bg-info fs-6">
+                        {{ family_request.status }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Request Status ==================== -->
+
+
+    <!-- ==================== SECTION: Request Information ==================== -->
+    <section data-page-section="request-info">
+        <!-- CUSTOMER AND REQUEST INFORMATION -->
+        <div class="detail-card">
+
+            <h5 class="mb-4">Request Information</h5>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="detail-label">Family Name</div>
+                    <div class="detail-value">
+                        {{ family_request.family_name }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Customer Username</div>
+                    <div class="detail-value">
+                        {{ family_request.customer.username }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Contact Number</div>
+                    <div class="detail-value">
+                        {{ family_request.contact_number }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Number of Graves Requested</div>
+                    <div class="detail-value">
+                        {{ family_request.requested_graves }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Preferred Section</div>
+                    <div class="detail-value">
+                        {{ family_request.preferred_section|default:"Any Section" }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Request Date</div>
+                    <div class="detail-value">
+                        {{ family_request.created_at|date:"d M Y, h:i A" }}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Request Information ==================== -->
+
+
+    <!-- ==================== SECTION: Allocated Family Graves ==================== -->
+    <section data-page-section="allocated-graves">
+        <!-- APPROVED GRAVES -->
+        {% if family_request.status == 'Approved' %}
+
+            <div class="detail-card">
+
+                <h5 class="mb-3">Allocated Family Graves</h5>
+
+                {% if family_group and family_group.graves.all %}
+
+                    <p class="text-muted">
+                        The following graves were allocated to this family:
+                    </p>
+
+                    <div>
+                        {% for grave in family_group.graves.all %}
+
+                            <span class="grave-item">
+                                {{ grave.grave_id }}
+                            </span>
+
+                        {% empty %}
+
+                            <p class="text-muted mb-0">
+                                No graves are currently associated with this group.
+                            </p>
+
+                        {% endfor %}
+                    </div>
+
+                {% else %}
+
+                    <p class="text-muted mb-0">
+                        No allocated family grave group was found.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+    </section>
+    <!-- ==================== END SECTION: Allocated Family Graves ==================== -->
+
+
+    <!-- ==================== SECTION: Admin Processing Information ==================== -->
+    <section data-page-section="admin-processing">
+        <!-- ADMIN PROCESSING INFORMATION -->
+        <div class="detail-card">
+
+            <h5 class="mb-4">Admin Processing Information</h5>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="detail-label">Reviewed By</div>
+                    <div class="detail-value">
+
+                        {% if family_request.reviewed_by %}
+                            {{ family_request.reviewed_by.get_full_name|default:family_request.reviewed_by.username }}
+                        {% else %}
+                            Not reviewed yet
+                        {% endif %}
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Review Date</div>
+                    <div class="detail-value">
+
+                        {% if family_request.reviewed_at %}
+                            {{ family_request.reviewed_at|date:"d M Y, h:i A" }}
+                        {% else %}
+                            Not available
+                        {% endif %}
+
+                    </div>
+                </div>
+
+                <div class="col-12">
+
+                    <div class="detail-label">Admin Note</div>
+
+                    <div class="detail-value">
+
+                        {% if family_request.admin_note %}
+                            {{ family_request.admin_note|linebreaksbr }}
+                        {% else %}
+                            <span class="text-muted">No admin note provided.</span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Admin Processing Information ==================== -->
+
+
+    <!-- ==================== SECTION: Footer Actions ==================== -->
+    <section data-page-section="page-footer">
+        <!-- FOOTER -->
+        <div class="text-end">
+
+            <a href="{% url 'admin_family_grave_requests' %}"
+               class="btn btn-secondary">
+                Back to Request List
+            </a>
+
+        </div>
+    </section>
+    <!-- ==================== END SECTION: Footer Actions ==================== -->
+
+</div>
+
+{% endblock %}
+```

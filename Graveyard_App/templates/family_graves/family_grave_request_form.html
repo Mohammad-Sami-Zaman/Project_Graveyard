@@ -1,0 +1,493 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/family_graves/family_grave_request_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- ==================== SECTION: Page Heading ==================== -->
+            <section data-page-section="page-heading">
+                <div class="mb-4">
+                    <h3 class="fw-bold">Family Grave Request</h3>
+
+                    <p class="text-muted">
+                        Select the graves you want for your family. The management
+                        team will review your request before approving the allocation.
+                    </p>
+                </div>
+            </section>
+            <!-- ==================== END SECTION: Page Heading ==================== -->
+
+            <!-- ==================== SECTION: Request Form Card ==================== -->
+            <section data-page-section="request-form">
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white py-3">
+                        <h5 class="fw-bold mb-0">Request Information</h5>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form method="POST" id="familyGraveForm">
+
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+
+                            <!-- ==================== SECTION: Family Name Field ==================== -->
+                            <section data-page-section="field-family-name">
+                                <!-- FAMILY NAME -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Family Name
+                                    </label>
+
+                                    {{ form.family_name }}
+
+                                    {% for error in form.family_name.errors %}
+                                        <div class="text-danger small">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+                            </section>
+                            <!-- ==================== END SECTION: Family Name Field ==================== -->
+
+
+                            <!-- ==================== SECTION: Number of Graves Field ==================== -->
+                            <section data-page-section="field-graves-count">
+                                <!-- NUMBER OF GRAVES -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Number of Graves Required
+                                    </label>
+
+                                    {{ form.requested_graves }}
+
+                                    <small class="text-muted">
+                                        Enter how many graves your family needs.
+                                        Select the same number on the graveyard map.
+                                    </small>
+
+                                    {% for error in form.requested_graves.errors %}
+                                        <div class="text-danger small">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+                            </section>
+                            <!-- ==================== END SECTION: Number of Graves Field ==================== -->
+
+
+                            <!-- ==================== SECTION: Grave Selection ==================== -->
+                            <section data-page-section="grave-selection">
+                                <!-- GRAVE SELECTION -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-semibold d-block">
+                                        Select Graves
+                                    </label>
+
+                                    <a
+                                        href="{% url 'customer_graveyard' %}?select_mode=family"
+                                        id="openGraveMap"
+                                        class="btn btn-outline-primary"
+                                        target="_blank"
+                                    >
+                                        <i class="bi bi-map"></i>
+                                        Open Graveyard Map
+                                    </a>
+
+                                    <div class="mt-3 p-3 bg-light rounded">
+
+                                        <div class="fw-semibold mb-2">
+                                            Selected Graves
+                                        </div>
+
+                                        <div
+                                            id="selectedGravesDisplay"
+                                            class="text-muted small"
+                                        >
+                                            No graves selected yet.
+                                        </div>
+
+                                        <input
+                                            type="hidden"
+                                            name="selected_grave_ids"
+                                            id="selectedGravesInput"
+                                        >
+
+                                        <div
+                                            id="selectionMessage"
+                                            class="text-danger small mt-2"
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+                            </section>
+                            <!-- ==================== END SECTION: Grave Selection ==================== -->
+
+
+                            <!-- ==================== SECTION: Contact and Notes Fields ==================== -->
+                            <section data-page-section="contact-notes">
+                                <!-- CONTACT NUMBER -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Contact Number
+                                    </label>
+
+                                    {{ form.contact_number }}
+
+                                    {% for error in form.contact_number.errors %}
+                                        <div class="text-danger small">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <!-- ADDITIONAL NOTES -->
+
+                                <div class="mb-4">
+
+                                    <label class="form-label fw-semibold">
+                                        Additional Notes
+                                    </label>
+
+                                    {{ form.notes }}
+
+                                    {% for error in form.notes.errors %}
+                                        <div class="text-danger small">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+                            </section>
+                            <!-- ==================== END SECTION: Contact and Notes Fields ==================== -->
+
+
+                            <!-- ==================== SECTION: Information Note ==================== -->
+                            <section data-page-section="info-note">
+                                <!-- INFORMATION -->
+
+                                <div class="alert alert-info">
+
+                                    <i class="bi bi-info-circle"></i>
+
+                                    Submitting this request does not automatically reserve
+                                    any graves. Your request must be approved by the administration.
+
+                                </div>
+                            </section>
+                            <!-- ==================== END SECTION: Information Note ==================== -->
+
+
+                            <!-- ==================== SECTION: Form Buttons ==================== -->
+                            <section data-page-section="form-actions">
+                                <!-- FORM ACTIONS -->
+
+                                <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                                    <a
+                                        href="{% url 'my_family_grave_requests' %}"
+                                        class="btn btn-outline-secondary"
+                                    >
+                                        Cancel
+                                    </a>
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary px-4"
+                                    >
+                                        <i class="bi bi-send"></i>
+                                        Submit Request
+                                    </button>
+
+                                </div>
+                            </section>
+                            <!-- ==================== END SECTION: Form Buttons ==================== -->
+
+                        </form>
+
+                    </div>
+                </div>
+            </section>
+            <!-- ==================== END SECTION: Request Form Card ==================== -->
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- FAMILY GRAVE SELECTION SCRIPT -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('familyGraveForm');
+
+    const requestedGravesInput = document.getElementById(
+        'id_requested_graves'
+    );
+
+    const openMapButton = document.getElementById(
+        'openGraveMap'
+    );
+
+    const selectedGravesInput = document.getElementById(
+        'selectedGravesInput'
+    );
+
+    const selectedGravesDisplay = document.getElementById(
+        'selectedGravesDisplay'
+    );
+
+    const selectionMessage = document.getElementById(
+        'selectionMessage'
+    );
+
+
+    // Check required elements.
+    if (
+        !form ||
+        !requestedGravesInput ||
+        !openMapButton ||
+        !selectedGravesInput ||
+        !selectedGravesDisplay ||
+        !selectionMessage
+    ) {
+
+        console.error(
+            'Family grave form elements could not be found.'
+        );
+
+        return;
+    }
+
+
+    // Clear previous selection.
+    function clearGraveSelection() {
+
+        selectedGravesInput.value = '';
+
+        selectedGravesDisplay.textContent =
+            'No graves selected yet.';
+
+        selectedGravesDisplay.classList.remove('text-success');
+        selectedGravesDisplay.classList.add('text-muted');
+
+        selectionMessage.textContent = '';
+    }
+
+
+    // Open map with the required grave count.
+    openMapButton.addEventListener('click', function (event) {
+
+        const requiredCount = parseInt(
+            requestedGravesInput.value,
+            10
+        );
+
+        if (
+            !Number.isInteger(requiredCount) ||
+            requiredCount < 1
+        ) {
+
+            event.preventDefault();
+
+            selectionMessage.textContent =
+                'Please enter the number of graves required first.';
+
+            requestedGravesInput.focus();
+
+            return;
+        }
+
+        selectionMessage.textContent = '';
+
+        const mapUrl = new URL(
+            openMapButton.href,
+            window.location.origin
+        );
+
+        mapUrl.searchParams.set(
+            'select_mode',
+            'family'
+        );
+
+        mapUrl.searchParams.set(
+            'required_count',
+            requiredCount
+        );
+
+        openMapButton.href = mapUrl.toString();
+
+    });
+
+
+    // Receive selections from another tab.
+    window.addEventListener('storage', function (event) {
+
+        if (
+            event.key !== 'familyGraveSelection' ||
+            !event.newValue
+        ) {
+            return;
+        }
+
+        let selectionData;
+
+        try {
+
+            selectionData = JSON.parse(event.newValue);
+
+        } catch (error) {
+
+            selectionMessage.textContent =
+                'Invalid grave selection received. Please select again.';
+
+            return;
+        }
+
+
+        if (
+            !selectionData ||
+            selectionData.type !== 'family-graves-selected' ||
+            !Array.isArray(selectionData.graveIds)
+        ) {
+            return;
+        }
+
+
+        const graveIds = selectionData.graveIds.map(Number);
+
+
+        // Validate received IDs.
+        if (
+            graveIds.some(function (id) {
+                return !Number.isInteger(id) || id <= 0;
+            }) ||
+            new Set(graveIds).size !== graveIds.length
+        ) {
+
+            clearGraveSelection();
+
+            selectionMessage.textContent =
+                'Invalid grave selection received. Please select again.';
+
+            return;
+        }
+
+
+        const requiredCount = parseInt(
+            requestedGravesInput.value,
+            10
+        );
+
+
+        // Validate requested number.
+        if (
+            !Number.isInteger(requiredCount) ||
+            graveIds.length !== requiredCount
+        ) {
+
+            clearGraveSelection();
+
+            selectionMessage.textContent =
+                'Please select exactly ' + requiredCount + ' graves.';
+
+            return;
+        }
+
+
+        // Store database primary keys.
+        selectedGravesInput.value = graveIds.join(',');
+
+
+        // Display successful selection.
+        selectedGravesDisplay.textContent =
+            graveIds.length + ' graves selected successfully.';
+
+        selectedGravesDisplay.classList.remove('text-muted');
+        selectedGravesDisplay.classList.add('text-success');
+
+        selectionMessage.textContent =
+            'Grave selection completed successfully.';
+
+
+        // Remove the saved selection after receiving it.
+        localStorage.removeItem('familyGraveSelection');
+
+    });
+
+
+    // Clear selection if requested count changes.
+    requestedGravesInput.addEventListener('change', function () {
+
+        clearGraveSelection();
+
+    });
+
+
+    // Validate before submitting.
+    form.addEventListener('submit', function (event) {
+
+        const requiredCount = parseInt(
+            requestedGravesInput.value,
+            10
+        );
+
+        const selectedIds = selectedGravesInput.value
+            .split(',')
+            .filter(function (id) {
+                return id.trim() !== '';
+            });
+
+
+        if (
+            !Number.isInteger(requiredCount) ||
+            requiredCount < 1 ||
+            selectedIds.length !== requiredCount
+        ) {
+
+            event.preventDefault();
+
+            selectionMessage.textContent =
+                'Please select exactly ' +
+                (requiredCount > 0 ? requiredCount : 'the required number of') +
+                ' graves from the graveyard map.';
+
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,353 @@
+/* ==========================================================================
+   master/base.html - staff/admin shell: sidebar, top bar, page area, footer.
+   ========================================================================== */
+
+.app-wrapper {
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar: a dark iron gate on the left ---------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    padding: 24px 16px;
+    overflow-y: auto;
+    z-index: 1030;
+    background:
+        linear-gradient(180deg, rgba(28, 33, 39, 0.96), rgba(23, 27, 31, 0.97)),
+        url("../../images/graveyard-skyline-far.svg") bottom center / 180% auto no-repeat;
+    border-right: 1px solid var(--gy-border);
+    box-shadow: 12px 0 40px -20px rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(14px);
+    animation: gy-sidebar-in 0.9s var(--gy-ease) both;
+}
+
+/* gold hairline that slowly travels down the sidebar edge */
+.sidebar::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: calc(var(--sidebar-width) - 1px);
+    width: 1px;
+    height: 100vh;
+    background: linear-gradient(180deg, transparent, rgba(212, 176, 106, 0.6), transparent);
+    background-size: 100% 40%;
+    background-repeat: no-repeat;
+    animation: gy-edge-travel 7s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes gy-sidebar-in {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes gy-edge-travel {
+    0%   { background-position: 0 -40vh; }
+    100% { background-position: 0 140vh; }
+}
+
+/* ---------- Brand ---------- */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 26px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: var(--gy-text);
+    border-bottom: 1px solid var(--gy-border);
+}
+
+.brand-icon {
+    position: relative;
+    width: 46px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--gy-radius-tomb);
+    background: linear-gradient(180deg, #3a4550, #1f272f);
+    border: 1px solid rgba(212, 176, 106, 0.45);
+    color: var(--gy-gold);
+    font-size: 21px;
+    animation: gy-candle-glow 3.5s ease-in-out infinite;
+    transition: transform var(--gy-mid) var(--gy-ease);
+}
+
+.brand:hover .brand-icon {
+    transform: translateY(-3px) rotate(-3deg);
+}
+
+.brand-icon i {
+    animation: gy-flicker 3s infinite;
+}
+
+.brand-title {
+    font-family: var(--gy-font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    color: #f1ece0;
+}
+
+.brand-subtitle {
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gy-muted);
+}
+
+.sidebar-footer {
+    margin-top: 28px;
+    padding: 16px 12px;
+    border-top: 1px solid var(--gy-border);
+    color: var(--gy-faint);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sidebar-footer i {
+    color: var(--gy-moss);
+}
+
+/* ---------- Main area ---------- */
+.main-area {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+    min-height: 76px;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(26, 31, 36, 0.72);
+    border-bottom: 1px solid var(--gy-border);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    animation: gy-fade-in 0.8s ease both;
+}
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.5), transparent);
+}
+
+.topbar-title {
+    margin: 0;
+    font-family: var(--gy-font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #f1ece0;
+}
+
+.topbar-subtitle {
+    margin-top: 2px;
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gy-muted);
+}
+
+.mobile-menu-btn {
+    display: none;
+}
+
+/* ---------- User chip ---------- */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--gy-border);
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color var(--gy-mid) ease, box-shadow var(--gy-mid) ease;
+}
+
+.user-info:hover {
+    border-color: rgba(212, 176, 106, 0.4);
+    box-shadow: var(--gy-glow-gold);
+}
+
+.user-avatar {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--gy-font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: #1a1408;
+    background: radial-gradient(circle at 35% 30%, #f1d699, var(--gy-gold) 60%, var(--gy-gold-strong));
+}
+
+.user-avatar::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gy-moss);
+    border: 2px solid var(--gy-bg);
+    animation: gy-pulse-ring 2.4s ease-out infinite;
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gy-text);
+}
+
+.user-role {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gy-gold);
+}
+
+/* ---------- Page content ---------- */
+.page-content {
+    flex: 1;
+    padding: 32px;
+    animation: gy-rise-from-mist 0.9s var(--gy-ease) both;
+    animation-delay: 0.15s;
+}
+
+.page-heading {
+    margin-bottom: 26px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    margin-bottom: 0;
+    color: var(--gy-muted);
+    font-size: 14px;
+}
+
+.content-card {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+    position: relative;
+    padding: 20px 30px;
+    text-align: center;
+    font-family: var(--gy-font-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gy-faint);
+    background: linear-gradient(180deg, transparent, rgba(19, 22, 25, 0.85));
+    border-top: 1px solid var(--gy-border);
+}
+
+.app-footer::before {
+    content: "\2020";  /* dagger / cross */
+    display: block;
+    color: var(--gy-gold);
+    font-style: normal;
+    opacity: 0.7;
+    margin-bottom: 2px;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.4s var(--gy-ease);
+        animation: none;
+    }
+
+    .sidebar::after {
+        display: none;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1020;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        animation: gy-fade-in 0.3s ease both;
+    }
+
+    .main-area {
+        margin-left: 0;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .page-content {
+        padding: 22px 18px;
+    }
+
+    .topbar {
+        padding: 14px 18px;
+    }
+}
+
+@media (max-width: 575px) {
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .user-details {
+        display: none;
+    }
+
+    .user-info {
+        padding: 4px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .app-footer {
+        padding: 16px;
+    }
+}

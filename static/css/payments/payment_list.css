@@ -1,0 +1,20 @@
+/* ==========================================================================
+   payments/payment_list.html
+   ========================================================================== */
+/* Payments list */
+
+/* ---------- Graveyard enhancements ---------- */
+
+/* payments read like an old ledger: gold figures, serif dates */
+.table tbody td:nth-last-child(-n+3) {
+    font-variant-numeric: tabular-nums;
+}
+
+.table tbody td:first-child {
+    font-weight: 600;
+    color: #f1ece0;
+}
+
+.table tbody tr:hover td {
+    color: #fff;
+}

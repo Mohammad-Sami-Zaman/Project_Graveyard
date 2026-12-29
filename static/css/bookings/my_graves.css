@@ -1,0 +1,22 @@
+/* ==========================================================================
+   bookings/my_graves.html
+   ========================================================================== */
+/* Customer: my graves */
+
+/* ---------- Graveyard enhancements ---------- */
+
+.row > [class*="col"] > .card {
+    height: 100%;
+    transition: transform var(--gy-mid) var(--gy-ease), border-color var(--gy-mid) ease, box-shadow var(--gy-mid) ease;
+}
+
+.row > [class*="col"] > .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 176, 106, 0.4);
+    box-shadow: var(--gy-shadow-lg), 0 0 26px rgba(212, 176, 106, 0.08);
+}
+
+.card h5,
+.card h4 {
+    font-family: var(--gy-font-display);
+}
